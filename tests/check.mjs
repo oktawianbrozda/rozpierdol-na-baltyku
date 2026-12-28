@@ -103,3 +103,40 @@ c.start(0);
 c.since -= 21000;
 assert(!c.tick(false).timeout);
 console.log("OK • 10 000 flot, 500 bitew, 300 tekstów, ceny, serie, timer");
+
+import { routeAudio } from "../js/battle-audio.js";
+for (const shooter of [0, 1]) {
+  const attacker = routeAudio(true, shooter, shooter);
+  const defender = routeAudio(true, shooter, 1 - shooter);
+  assert(attacker.fire && attacker.report && attacker.victory);
+  assert(defender.impact && defender.receipt);
+  for (const k of Object.keys(attacker)) {
+    assert.notEqual(attacker[k], defender[k]);
+    for (const me of [0, 1])
+      assert.equal(routeAudio(false, shooter, me)[k], true);
+  }
+}
+
+const host = decks(comments, 19365),
+  guest = decks(comments, 19365);
+for (let i = 0; i < 200; i++) {
+  for (const key of ["miss", "hit", "sink", "victory"]) {
+    if (i % 2 === 0) host("idle");
+    assert.equal(host(key).id, guest(key).id);
+  }
+}
+const assets = read("assets-manifest");
+for (const id of assets.availableShipAudio) {
+  assert(ships.some((ship) => ship.id === id));
+  const mp3 = file(
+    new URL("../" + assets.paths.shipAudio + id + ".mp3", import.meta.url),
+  );
+  assert(mp3.length > 1000);
+}
+for (const name of ["shot", "glass", "boom", "print", "splash", "waves"]) {
+  assert(
+    file(new URL("../assets/audio/sea/" + name + ".mp3", import.meta.url))
+      .length > 1000,
+  );
+}
+console.log("OK • podział dźwięków, zgodność meldunków, efekty MP3");

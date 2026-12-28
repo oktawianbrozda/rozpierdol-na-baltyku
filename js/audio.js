@@ -1,3 +1,12 @@
+let bus,
+  seaVolume,
+  surface,
+  preview,
+  scope = 0,
+  nearby = false,
+  scene = "menu",
+  builtins = new Map(),
+  ready = false;
 let ctx,
   prefs,
   assets,
@@ -13,15 +22,28 @@ export function init(s, a) {
   window.speechSynthesis?.getVoices();
 }
 export function unlock() {
-  if (!ctx && window.AudioContext) {
-    ctx = new AudioContext();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!ctx && AC) {
+    ctx = new AC();
     master = ctx.createDynamicsCompressor();
     master.connect(ctx.destination);
+    bus = ctx.createGain();
+    bus.gain.value = 0.78;
+    bus.connect(master);
+    seaVolume = ctx.createGain();
+    seaVolume.gain.value = 0;
+    seaVolume.connect(bus);
     noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * 5, ctx.sampleRate);
     const data = noiseBuffer.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
   }
-  if (ctx?.state === "suspended") ctx.resume().catch(() => {});
+  if (ctx && ["interrupted", "suspended"].includes(ctx.state))
+    ctx.resume().catch(() => {});
+  if (ctx && !ready) {
+    ready = true;
+    ambience();
+    warm();
+  }
 }
 function burst(f, end, duration, delay = 0, vol = 0.16, type = "sine") {
   if (!ctx) return;
@@ -45,15 +67,38 @@ function burst(f, end, duration, delay = 0, vol = 0.16, type = "sine") {
     s.frequency.exponentialRampToValueAtTime(end, t + duration);
     s.connect(g);
   }
-  g.connect(master);
+  g.connect(bus);
   s.start(t);
   s.stop(t + duration + 0.01);
   return s;
 }
 const hiss = (f, d, t, v) => burst(f, Math.max(100, f / 5), d, t, v, "noise");
-export function beep(kind, t = 0) {
-  if (!ctx || !prefs.sfx) return;
+export function beep(kind, t = 0, volume = 1) {
+  if (!ctx || !prefs.sfx || document.hidden) return;
+  if (builtins.get(kind) instanceof AudioBuffer) {
+    const gain = {
+      shot: 0.88,
+      boom: 0.87,
+      splash: 0.85,
+      print: 0.52,
+      glass: 0.8,
+    }[kind];
+    sample(
+      builtins.get(kind),
+      gain * volume,
+      kind === "print" ? 1 : 0.965 + Math.random() * 0.07,
+      t,
+    );
+    return;
+  }
   switch (kind) {
+    case "print":
+      for (let i = 0; i < 14; i++) hiss(2400, 0.05, t + i * 0.056, 0.08);
+      break;
+    case "sonar":
+      burst(1140, 1080, 0.4, t, 0.12);
+      burst(1140, 1090, 0.6, t + 0.23, 0.045);
+      break;
     case "glass":
       hiss(6800, 0.7, t, 1);
       for (let i = 0; i < 32; i++)
@@ -123,20 +168,15 @@ async function clip(id, ship) {
   return cache.get(url);
 }
 export async function shipSound(id, final) {
-  if (!ctx || !prefs.sfx) return;
+  if (!ctx || !prefs.sfx || document.hidden) return;
+  const token = scope;
   const rate = final ? 0.58 : 1,
     buf = await Promise.race([
       clip(id, true),
       new Promise((r) => setTimeout(r, 160)),
     ]);
-  if (buf) {
-    const s = ctx.createBufferSource();
-    s.buffer = buf;
-    s.playbackRate.value = rate;
-    s.connect(master);
-    s.start();
-    return;
-  }
+  if (token !== scope || !prefs.sfx || document.hidden) return;
+  if (buf) return sample(buf, 1.05, rate);
   const b = (f, end, d, t, v = 0.15, w = "triangle") =>
     burst(f * rate, end * rate, d / rate, t / rate, v, w);
   const h = (f, d, t, v = 0.6) => hiss(f * rate, d / rate, t / rate, v);
@@ -230,10 +270,10 @@ export function silence() {
 }
 export async function speak(c) {
   silence();
-  if (!ctx || !prefs.narrator) return;
+  if (!ctx || !prefs.narrator || document.hidden) return;
   const token = version,
     buf = await clip(c.id, false);
-  if (token !== version) return;
+  if (token !== version || document.hidden || !prefs.narrator) return;
   if (!buf) {
     const v = window.speechSynthesis
       ?.getVoices()
@@ -244,9 +284,28 @@ export async function speak(c) {
       line.lang = "pl-PL";
       line.pitch = 0.84;
       line.rate = 1.1;
+      if (prefs.radioFilter !== "off" && prefs.sfx) {
+        line.onstart = () => {
+          if (version !== token) return;
+          beep("click");
+          radioNoise = hiss(
+            4050,
+            3.8,
+            0,
+            prefs.radioFilter === "heavy" ? 0.052 : 0.018,
+          );
+        };
+        line.onend = () => {
+          if (version !== token) return;
+          radioNoise?.stop();
+          radioNoise = null;
+          beep("click");
+        };
+      }
       window.speechSynthesis.speak(line);
+      return true;
     }
-    return;
+    return false;
   }
   voice = ctx.createBufferSource();
   voice.buffer = buf;
@@ -271,10 +330,103 @@ export async function speak(c) {
       .connect(comp)
       .connect(master);
     beep("click");
-    radioNoise = hiss(4100, buf.duration + 0.1, 0, heavy ? 0.065 : 0.026);
+    if (prefs.sfx)
+      radioNoise = hiss(4100, buf.duration + 0.1, 0, heavy ? 0.065 : 0.026);
     voice.onended = () => {
       if (version === token) beep("click");
     };
   }
   voice.start();
+  return true;
 }
+
+function sample(buf, volume, rate = 1, delay = 0, loop = false) {
+  const s = ctx.createBufferSource(),
+    g = ctx.createGain();
+  s.buffer = buf;
+  s.loop = loop;
+  s.playbackRate.value = rate;
+  g.gain.value = volume;
+  s.connect(g).connect(loop ? seaVolume : bus);
+  s.start(ctx.currentTime + delay);
+  return s;
+}
+async function loadBuiltin(id) {
+  if (builtins.has(id)) return;
+  builtins.set(id, null);
+  try {
+    const res = await fetch("./assets/audio/sea/" + id + ".mp3");
+    if (!res.ok) throw Error();
+    const buf = await ctx.decodeAudioData(await res.arrayBuffer());
+    builtins.set(id, buf);
+    if (id === "waves") {
+      surface = sample(buf, 1, 1, 0, true);
+      ambience();
+    }
+  } catch {
+    builtins.delete(id);
+  }
+}
+export function warm() {
+  if (!ctx || !prefs.sfx) return;
+  for (const k of ["waves", "shot", "splash", "boom", "glass", "print"])
+    loadBuiltin(k);
+  if (scene !== "menu")
+    for (const id of assets.availableShipAudio) clip(id, true);
+}
+function ambience() {
+  if (!ctx) return;
+  const quiet = nearby || document.hidden || !prefs.sfx;
+  seaVolume.gain.setTargetAtTime(
+    quiet ? 0 : scene === "battle" ? 0.038 : scene === "settings" ? 0.05 : 0.11,
+    ctx.currentTime,
+    0.25,
+  );
+  bus.gain.setTargetAtTime(
+    prefs.sfx && !document.hidden ? 0.78 : 0,
+    ctx.currentTime,
+    0.02,
+  );
+}
+export function audioScene(name, shared = false) {
+  scene = name;
+  nearby = shared;
+  if (!prefs.narrator) silence();
+  if (!prefs.sfx || name !== "settings") stopPreview();
+  ambience();
+  warm();
+}
+function stopPreview() {
+  scope++;
+  preview?.stop();
+  preview = null;
+}
+export async function testShip(id, final) {
+  stopPreview();
+  silence();
+  const current = scope;
+  await clip(id, true);
+  if (scope === current) preview = await shipSound(id, final);
+}
+export function stopSounds() {
+  stopPreview();
+  silence();
+  if (!ctx) return;
+  const old = bus;
+  old.gain.setTargetAtTime(0, ctx.currentTime, 0.01);
+  seaVolume.disconnect();
+  bus = ctx.createGain();
+  bus.connect(master);
+  seaVolume.connect(bus);
+  ambience();
+  setTimeout(() => old.disconnect(), 80);
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopSounds();
+    ctx?.suspend().catch(() => {});
+  } else {
+    if (ctx) unlock();
+    ambience();
+  }
+});

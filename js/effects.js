@@ -20,13 +20,13 @@ export function toast(text, p) {
   fx.querySelector(".toast")?.remove();
   overlay("toast", (p ? portrait(p) : "") + escape(text), 2400);
 }
-function notify(push) {
-  queue.push(push);
+function notify(push, audible) {
+  queue.push({ push, audible });
   if (queue.length > 1) return;
   const token = generation;
   function next() {
-    const item = queue[0];
-    beep("push");
+    const { push: item, audible } = queue[0];
+    if (audible) beep("push");
     overlay(
       "push",
       "<small>teraz</small><strong>" + item.title + "</strong>" + item.text,
@@ -47,8 +47,8 @@ function buzz(pattern) {
       navigator.vibrate?.(pattern);
   } catch {}
 }
-export function gull() {
-  beep("gull");
+export function gull(audible = true) {
+  if (audible) beep("gull");
   overlay(
     "gull",
     '<svg viewBox="0 0 100 50"><path d="M0 5Q24 1 49 24Q72 0 100 8L57 34L47 43L41 31Z" fill="#eee" stroke="#264650" stroke-width="3"/></svg>',
@@ -93,15 +93,15 @@ export function crack() {
     2050,
   );
 }
-export function impact(view, r, ship, final, drunk) {
+export function impact(view, r, ship, final, drunk, mix) {
   const cell = view.querySelector('[data-i="' + r.i + '"]'),
     miss = r.kind === "miss";
   cell.classList.add("incoming");
-  beep("shot");
+  if (mix.fire) beep("shot");
   buzz(miss ? 15 : 55);
   const token = generation;
   if (ship) {
-    shipSound(ship.id, final);
+    if (mix.impact) shipSound(ship.id, final);
     view
       .querySelector('[data-hull="' + ship.id + '"]')
       .classList.add("sinking");
@@ -113,7 +113,7 @@ export function impact(view, r, ship, final, drunk) {
   }
   if (drunk) {
     view.classList.add("drunk");
-    gull();
+    gull(mix.report);
   }
   setTimeout(
     () => {
@@ -124,10 +124,10 @@ export function impact(view, r, ship, final, drunk) {
         dot.style.setProperty("--a", j * 30 + "deg");
         cell.append(dot);
       }
-      beep(miss ? "splash" : "boom");
+      if (mix.impact) beep(miss ? "splash" : "boom", 0, ship ? 0.36 : 1);
       if (ship) {
-        notify(ship.push);
-        beep("siren", 0.15);
+        notify(ship.push, mix.impact);
+        if (mix.impact) beep("siren", 0.48);
       }
     },
     final ? 690 : ship ? 360 : 190,

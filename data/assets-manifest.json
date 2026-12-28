@@ -2,7 +2,7 @@
   "useWebpAdmirals": false,
   "useWebpShips": false,
   "useExternalCommentAudio": false,
-  "useExternalShipAudio": false,
+  "useExternalShipAudio": true,
   "paths": {
     "admirals": "assets/admirals/",
     "ships": "assets/ships/",
@@ -10,5 +10,16 @@
     "shipAudio": "assets/audio/ships/"
   },
   "availableCommentAudio": [],
-  "availableShipAudio": []
+  "availableShipAudio": [
+    "rozpierdol",
+    "wpierdol",
+    "gruba_grazyna",
+    "parawan",
+    "kredyt_hipoteczny",
+    "szwagier",
+    "ponton",
+    "kaczucha",
+    "materac",
+    "wiaderko"
+  ]
 }

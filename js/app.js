@@ -32,7 +32,19 @@ import {
   result,
   configure,
 } from "./ui.js";
-import { init, beep, speak, silence, unlock } from "./audio.js";
+import { startUpdates, showUpdates } from "./updates.js";
+import qrcode from "./vendor/qr.js";
+import { routeAudio } from "./battle-audio.js";
+import {
+  init,
+  beep,
+  speak,
+  silence,
+  unlock,
+  audioScene,
+  stopSounds,
+  testShip,
+} from "./audio.js";
 import { impact, toast, clearFx, gull, crack } from "./effects.js";
 
 const settings = {
@@ -71,7 +83,11 @@ document.addEventListener("pointerdown", unlock, { passive: true });
 document.addEventListener("keydown", unlock);
 const draw = decks(comments),
   clock = new Clock();
-let wobble,
+let nearby = false,
+  matchDraw = draw,
+  sharedSeed,
+  curtainPending = false,
+  wobble,
   phase,
   online,
   players,
@@ -96,6 +112,7 @@ let wobble,
   remoteReady,
   again,
   code,
+  revealPending,
   waitingShot,
   queued,
   stamp = 0,
@@ -113,13 +130,14 @@ const send = (type, body = {}) => net?.send({ type, round, ...body });
 function reset() {
   stamp++;
   clearFx();
-  silence();
+  stopSounds();
   boards = [empty(), empty()];
   fleets = [null, null];
   pranks = [false, false];
   wobble = [false, false];
   again = remoteReady = ready = busy = showMine = false;
   report = "";
+  revealPending = false;
   waitingShot = queued = null;
   moveId = 0;
   first = pick([0, 1]);
@@ -129,7 +147,9 @@ function home() {
   $("dialog").close();
   net?.close();
   net = null;
-  online = false;
+  online = nearby = curtainPending = false;
+  matchDraw = draw;
+  audioScene("menu");
   round = 1;
   me = 0;
   players = [];
@@ -143,6 +163,7 @@ function home() {
 }
 function profile(i) {
   phase = "profile";
+  audioScene("profile");
   profileIndex = i;
   avatar =
     i === 0 && admirals[settings.avatar]
@@ -195,6 +216,7 @@ function choose() {
 function curtain(i, next) {
   $("dialog").close();
   phase = "curtain";
+  curtainPending = false;
   showMine = false;
   clearFx();
   silence();
@@ -210,6 +232,9 @@ function curtain(i, next) {
   }, 450);
 }
 function setup(i) {
+  audioScene("setup", nearby);
+  if (online && (!nearby || i === 1)) beep("sonar");
+
   phase = "setup";
   me = i;
   placement(
@@ -233,16 +258,43 @@ function setup(i) {
         curtain(turn, startTurn);
       }
     },
-    beep,
+    nearby ? () => {} : beep,
   );
+}
+function invitation() {
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set("room", code);
+  return url;
+}
+function qrTag() {
+  try {
+    const qr = qrcode(0, "M");
+    qr.addData(invitation().href);
+    qr.make();
+    return (
+      '<div class="room-qr">' +
+      qr.createSvgTag({
+        cellSize: 5,
+        scalable: true,
+        title: "Zeskanuj, aby dołączyć do bitwy",
+      }) +
+      "</div>"
+    );
+  } catch {
+    return "";
+  }
 }
 function lobby() {
   phase = "lobby";
   show(
     top("Rozpierdol online") +
       `<div class="radar"></div><h2>Łączność morska</h2>
- <div class="stack">${btn("create", "Utwórz pokój", "primary")}${btn("join", "Dołącz do pokoju")}</div>
- <p>${firebaseEnabled ? "Firebase • Łączność przez bazę" : "Brak konfiguracji Firebase. Uzupełnij data/online-config.js według README. Gra lokalna działa bez konfiguracji."}</p>`,
+ <div class="stack">
+ ${btn("create", "Utwórz pokój", "primary")}
+ ${btn("nearby", icon("phone") + " Gramy obok siebie " + icon("phone"), "nearby")}
+ <p class="aside">Dwa telefony przy jednym stole. U ciebie huk działa, u rywala plusk albo rozpierdol.</p>
+ ${btn("join", "Dołącz do pokoju")}</div>
+ <p>${firebaseEnabled ? "Masz kod? Dołącz lub zeskanuj QR aparatem telefonu." : "Brak konfiguracji Firebase. Uzupełnij data/online-config.js według README. Gra lokalna działa bez konfiguracji."}</p>`,
     "waiting",
   );
 }
@@ -259,6 +311,10 @@ function room(c) {
     return;
   }
   const self = players[0];
+  sharedSeed = crypto.getRandomValues(new Uint32Array(1))[0];
+  if (!c) matchDraw = decks(comments, sharedSeed);
+  audioScene("room", nearby);
+
   me = c ? 1 : 0;
   players = [];
   players[me] = self;
@@ -274,22 +330,35 @@ function room(c) {
       if (!hello) {
         hello = true;
         show(
-          top("Łączność morska") +
-            `<div class="radar"></div><div class="tag">KOD OPERACJI</div><h2 class="code">${n.slice(0, 3)} ${n.slice(3)}</h2>
- <div class="stack">${btn("copy", "📋 Kopiuj kod", "primary")}${btn("share", "Udostępnij link")}</div><p>Oczekiwanie na drugiego debila…</p><p>Timer ruchu • ${timer ? timer + " s" : "wyłączony"}</p>`,
-          "waiting",
+          top(
+            c ? "Dołączanie" : nearby ? "Gramy obok siebie" : "Łączność morska",
+          ) +
+            (c
+              ? '<div class="radar"></div><h2>Łączę z admirałem…</h2>'
+              : `<div class="tag">KOD OPERACJI</div><h2 class="code">${n.slice(0, 3)} ${n.slice(3)}</h2>
+ ${qrTag()}<p>Zeskanuj aparatem drugiego telefonu</p>
+ <div class="stack">${btn("copy", "📋 Kopiuj kod", "primary")}${btn("share", "Udostępnij link")}</div><p>Oczekiwanie na drugiego debila…</p><small>Timer ruchu • ${timer ? timer + " s" : "wyłączony"}</small>`),
+          "waiting room",
         );
-        send("hello", { nick: self.nick, avatar: self.avatar, timer });
+        send("hello", {
+          nick: self.nick,
+          avatar: self.avatar,
+          timer,
+          nearby,
+          seed: sharedSeed,
+          protocol: 2,
+        });
       }
     },
     data: receive,
     status(up) {
       connected = up;
+      if (phase === "battle") clock.tick(true);
       if (up) $("#lost")?.remove();
       else if (net && phase !== "room" && phase !== "end" && !$("#lost"))
         $("#fx").insertAdjacentHTML(
           "beforeend",
-          '<div id="lost">Utracono łączność. Ponawiam… <button data-act="home">Wyjdź</button></div>',
+          '<div id="lost">Pauza • Czekam na drugi telefon i połączenie… <button data-act="home">Wyjdź</button></div>',
         );
     },
     error(text) {
@@ -299,6 +368,7 @@ function room(c) {
       ) {
         net?.close();
         net = null;
+        $("#lost")?.remove();
         toast(text);
         return;
       }
@@ -316,11 +386,22 @@ function receive(m) {
     admirals[m.avatar] &&
     clean(m.nick)
   ) {
+    if (me === 1) {
+      nearby = m.nearby === true;
+      if (Number.isInteger(m.seed)) matchDraw = decks(comments, m.seed);
+    }
+    if (!m.protocol && nearby) {
+      nearby = false;
+      toast("Starsza wersja gry. Używam pełnego dźwięku.");
+    }
     players[other()] = { nick: clean(m.nick), avatar: m.avatar };
     if (players[0].nick === players[1].nick) players[1].nick += " II";
     if (me === 1) timer = [20, 30, 45].includes(m.timer) ? m.timer : 0;
     toast(
-      "Przeciwnik: " + players[other()].nick + " • Timer " + (timer || "wył."),
+      players[other()].nick +
+        (nearby ? " • Dźwięk podzielony" : " • Pełny dźwięk") +
+        " • Timer " +
+        (timer || "wył."),
     );
     setup(me);
   }
@@ -379,8 +460,10 @@ function receive(m) {
     m.type === "fleet" &&
     (phase === "end" || boards.some((b) => left(b) === 0)) &&
     complete(m.board, ships)
-  )
+  ) {
     fleets[other()] = m.board;
+    if (revealPending && phase === "end" && !again) revealBoards();
+  }
   if (m.type === "again" && ["battle", "end"].includes(phase)) {
     remoteAgain = true;
     if (phase === "end") {
@@ -397,8 +480,16 @@ function beginIfReady() {
   }
 }
 function startTurn() {
-  if (!online) me = turn;
+  if (!online) {
+    me = turn;
+    if (curtainPending) {
+      curtainPending = false;
+      curtain(me, startTurn);
+      return;
+    }
+  }
   phase = "battle";
+  audioScene("battle", nearby);
   busy = false;
   showMine = turn !== me;
   clock.start(timer);
@@ -425,17 +516,55 @@ function battle() {
   const adm = (i) =>
     `<div class="player ${turn === i ? "active" : ""}">${portrait(players[i])}<div><strong>${esc(players[i].nick)}</strong><small>Flota • ${left(boards[i])}/10</small></div></div>`;
   show(
-    top((online ? "Online" : "Lokalnie") + " • Ruch " + (moveId + 1), "quit") +
+    top(
+      (nearby ? "Obok siebie" : online ? "Online" : "Lokalnie") +
+        " • Ruch " +
+        (moveId + 1),
+      "quit",
+    ) +
       `
  <div class="row">${adm(me)}${icon("anchor")}${adm(other())}</div>
  <div class="tension ${t.alarm ? "alarm" : ""}"><div class="row"><small>Wkurwienie sztabu</small><b>${t.label}</b></div><div style="width:${t.percent}%"></div></div>
  <div class="row tabs">${btn("enemy", "Cel wroga", !showMine ? "chosen" : "")}${btn("mine", "Moja flota", showMine ? "chosen" : "")}</div>
- <div class="boards ${showMine ? "mine" : ""}"><section><label>Cel wroga</label>${grid(boards[other()], {}, "enemy")}</section><section><label>Moja flota</label>${grid(boards[me], fleets[me], "mine")}</section></div>
+ <div class="boards ${showMine ? "mine" : ""}"><section><label>Cel wroga</label>${grid(boards[other()], {}, "enemy")}</section><section><label>Moja flota</label>${grid(boards[me], nearby ? {} : fleets[me], "mine")}</section></div>
  <div class="row status"><strong id="status">${turn === me ? (showMine ? "Twój ruch • wybierz cel wroga" : "Twoja tura • wybierz pole") : "Strzela " + esc(players[turn].nick)}</strong><b id="timer"></b></div>
  <div class="report">${icon("radio")}<span id="report" aria-live="polite">${esc(report || "Tu sztab. Flota gotowa do rozpierdolu.")}</span></div>
- ${online ? btn("taunts", "💬 Zaczepki", "small") : ""}`,
+ ${online ? '<div class="row tactics">' + btn("taunts", "💬 Zaczepki", "small") + (nearby ? btn("fleetHold", "Przytrzymaj • flota", "small") : "") + btn("mix", icon(settings.sfx ? "sound" : "mute"), "small", 'aria-label="Dźwięk bitwy"') + "</div>" : ""}`,
     "battle",
   );
+  if (nearby) {
+    const b = $("[data-act=fleetHold]");
+    const hide = () => {
+      if ($("#private-fleet")) $("#private-fleet").remove();
+    };
+    const reveal = () => {
+      if (busy || document.hidden || $("#private-fleet")) return;
+      const sheet = document.createElement("div");
+      sheet.id = "private-fleet";
+      sheet.innerHTML =
+        '<div><div class="tag">Tylko dla twoich oczu</div><h3>Moja flota</h3>' +
+        grid(boards[me], fleets[me], "secret") +
+        "<p>Puść, żeby zasłonić</p></div>";
+      app.append(sheet);
+      setTimeout(() => sheet.remove(), 6000);
+    };
+    b.onpointerdown = (e) => {
+      if (e.isPrimary) {
+        b.setPointerCapture(e.pointerId);
+        reveal();
+      }
+    };
+    b.onpointerup =
+      b.onpointercancel =
+      b.onlostpointercapture =
+      b.onblur =
+        hide;
+    b.onkeydown = (e) => {
+      if (["Enter", " "].includes(e.key)) reveal();
+    };
+    b.onkeyup = hide;
+    b.oncontextmenu = (e) => e.preventDefault();
+  }
   $("#enemy").onpointerdown = (e) => {
     const b = e.target.closest(".cell");
     if (!b || busy || turn !== me) return;
@@ -467,14 +596,15 @@ function fire(i) {
   if (online) {
     busy = true;
     waitingShot = i;
+    beep("shot");
     send("shot", { moveId, i });
     $("#status").textContent = "Pocisk w locie…";
   } else perform(resolve(fleets[other()], boards[other()], i));
 }
-function comment(c) {
+function comment(c, audible = true) {
   report = c.text;
   if ($("#report")) $("#report").textContent = report;
-  speak(c);
+  if (audible) speak(c);
 }
 function perform(r) {
   const shooter = turn,
@@ -488,7 +618,7 @@ function perform(r) {
     final = left(b) === 0;
   const special = category(b, r.kind),
     drunk = b.misses > 0 && b.misses % 5 === 0;
-  const quote = draw(special, (x) =>
+  const quote = matchDraw(special, (x) =>
     r.ship === "kaczucha"
       ? x.includes("kaczk")
       : special === "last_ship"
@@ -506,7 +636,12 @@ function perform(r) {
   battle();
   const view = $(showMine ? "#mine" : "#enemy");
   $("#status").textContent = report;
-  impact(view, r, ship, final, drunk);
+  const mix = routeAudio(nearby, shooter, me);
+  // During an online game the shooter has already fired locally.
+  impact(view, r, ship, final, drunk, {
+    ...mix,
+    fire: mix.fire && !(online && shooter === me),
+  });
   const broken = ship?.size >= 3 && !final;
   if (drunk && shooter === me) wobble[me] = true;
   if (broken && !online) pranks[target] = true;
@@ -517,11 +652,15 @@ function perform(r) {
   if (!final)
     later(
       () => {
-        if (phase === "battle" && thisMove === moveId) comment(quote);
+        if (phase === "battle" && thisMove === moveId)
+          comment(quote, mix.report);
       },
-      broken && online && target === me ? 2020 : 250,
+      broken && online && target === me && !nearby ? 2020 : ship ? 560 : 250,
     );
   if (final) {
+    // The last hit is final. Exchange fleets during the animation so the
+    // post-match view is ready even if the other player exits immediately.
+    if (online) send("fleet", { board: fleets[me] });
     later(() => finish(shooter), 1850);
     return;
   }
@@ -543,20 +682,50 @@ function finish(w) {
   $("dialog").close();
   phase = "end";
   busy = false;
-  if (online) send("fleet", { board: fleets[me] });
-  const win = draw("victory");
-  speak(win);
-  result(players, boards, w, win, () => draw("defeat_zero"));
+  $("#lost")?.remove();
+  if (online && boards.every((b) => left(b) > 0))
+    send("fleet", { board: fleets[me] });
+  const win = matchDraw("victory"),
+    mix = routeAudio(nearby, w, me);
+  if (mix.victory) later(() => speak(win), 650);
+  if (mix.receipt) beep("print", 0.25);
+  result(players, boards, w, win, () => matchDraw("defeat_zero"));
+}
+function revealBoards() {
+  if (!fleets.every(Boolean)) {
+    revealPending = !!net;
+    toast(
+      net
+        ? "Czekam na planszę przeciwnika…"
+        : "Rywal wyszedł przed przesłaniem floty.",
+    );
+    return;
+  }
+  revealPending = false;
+  modal(
+    "Rozmieszczenie flot",
+    players
+      .map(
+        (p, i) =>
+          "<h3>" +
+          esc(p.nick) +
+          "</h3>" +
+          grid(boards[i], fleets[i], "end" + i),
+      )
+      .join(""),
+  );
 }
 function replay() {
   if (!again || (online && !remoteAgain)) return;
   remoteAgain = false;
+  $("dialog").close();
   round++;
   reset();
   if (online) setup(me);
   else curtain(0, () => setup(0));
 }
 function options() {
+  audioScene("settings");
   const toggle = (k, title) =>
     `<label class="row">${title}<input type="checkbox" name="${k}" ${settings[k] ? "checked" : ""}></label>`;
   const select = (k, title, items) =>
@@ -572,11 +741,22 @@ function options() {
  ${select("radioFilter", "Filtr krótkofalówki", { off: "Wyłączony", light: "Lekki", heavy: "Bunkier" })}
  ${toggle("vibration", "Wibracje")}${select("timer", "Timer ruchu", { 0: "Wyłączony", 20: "20 sekund", 30: "30 sekund", 45: "45 sekund" })}
  ${select("theme", "Motyw wizualny", { radar: "Radar NATO", prl: "Parawan PRL", night: "Noktowizor z bazaru", kuter: "Kuter w nocy" })}
- <small>Bez nagrań MP3 narrator używa polskiego głosu urządzenia, jeśli jest dostępny. Filtr działa na MP3.</small>
+ <details class="soundcheck"><summary>Odsłuch • 10 okrętów i radio</summary>
+ <p>Wybierz jednostkę i sprawdź, jak brzmi, kiedy idzie w pizdu.</p>
+ <select id="demoShip" aria-label="Okręt do odsłuchu">${[...ships]
+   .sort((a, b) => (a.id === "kaczucha" ? -1 : b.id === "kaczucha" ? 1 : 0))
+   .map((x) => '<option value="' + x.id + '">' + x.name + "</option>")
+   .join("")}</select>
+ <div class="row">${btn("testShip", "▶ Zatop", "", 'type="button"')}${btn("testSlow", "▶ Killcam", "", 'type="button"')}</div>
+ ${btn("testVoice", icon("radio") + " Test radia", "", 'type="button"')}
+ <p id="voiceInfo" role="status">Bez nagrań MP3 słychać lokalny polski głos telefonu, jeśli jest dostępny. Filtr pasma działa na MP3, szum i przyciski radia także na głosie systemowym.</p></details>
+ <button type="button" class="small" id="updates">Sprawdź aktualizacje</button>
  ${btn("home", "Gotowe", "primary", 'type="button"')}</form>`,
     "settings",
   );
+  showUpdates();
   $("form").onchange = ({ target: t }) => {
+    if (!t.name) return;
     settings[t.name] =
       t.type === "checkbox"
         ? t.checked
@@ -584,12 +764,12 @@ function options() {
           ? +t.value
           : t.value;
     save();
+    audioScene("settings");
     beep("click");
   };
 }
 async function share(copy) {
-  const url = new URL(location.pathname, location.origin);
-  url.searchParams.set("room", code);
+  const url = invitation();
   try {
     if (!copy && navigator.share)
       return await navigator.share({
@@ -622,9 +802,69 @@ document.addEventListener("click", (e) => {
       break;
     case "sound":
       settings.sfx = !settings.sfx;
+      audioScene("menu");
       save();
       b.innerHTML = icon(settings.sfx ? "sound" : "mute");
       break;
+    case "nearby":
+      nearby = true;
+      room("");
+      break;
+    case "mix":
+      modal(
+        "Dźwięk bitwy",
+        "<p>" +
+          (nearby
+            ? "Przy strzale u ciebie gra działo i narrator. Gdy bronisz floty, słychać skutki ataku."
+            : "Oba telefony grają pełny dźwięk.") +
+          "</p>",
+        btn("toggleSfx", "Efekty • " + (settings.sfx ? "wł." : "wył.")) +
+          btn(
+            "toggleVoice",
+            "Narrator • " + (settings.narrator ? "wł." : "wył."),
+          ) +
+          btn("dismiss", "Wracam do gry", "primary"),
+      );
+      break;
+    case "toggleSfx":
+    case "toggleVoice": {
+      const effect = act === "toggleSfx",
+        k = effect ? "sfx" : "narrator";
+      settings[k] = !settings[k];
+      save();
+      audioScene("battle", nearby);
+      b.textContent =
+        (effect ? "Efekty" : "Narrator") +
+        " • " +
+        (settings[k] ? "wł." : "wył.");
+      const control = $("[data-act=mix]");
+      if (control) control.innerHTML = icon(settings.sfx ? "sound" : "mute");
+      break;
+    }
+    case "testShip":
+    case "testSlow":
+      if (!settings.sfx) {
+        toast("Włącz efekty dźwiękowe.");
+        break;
+      }
+      testShip($("#demoShip").value, act === "testSlow");
+      break;
+    case "testVoice": {
+      const info = $("#voiceInfo");
+      if (!settings.narrator) {
+        info.textContent = "Włącz narratora, żeby sprawdzić radio.";
+        break;
+      }
+      stopSounds();
+      const line = comments.sink[7];
+      info.textContent = line.text;
+      speak(line).then((ok) => {
+        if (ok === false)
+          info.textContent =
+            "Brak lokalnego polskiego głosu. Gra nadal wyświetla wszystkie meldunki.";
+      });
+      break;
+    }
     case "settings":
       options();
       break;
@@ -647,6 +887,7 @@ document.addEventListener("click", (e) => {
       choose();
       break;
     case "create":
+      nearby = false;
       room("");
       break;
     case "join":
@@ -727,22 +968,7 @@ document.addEventListener("click", (e) => {
       }
       break;
     case "reveal":
-      if (!fleets.every(Boolean)) {
-        toast("Czekam na planszę przeciwnika…");
-        break;
-      }
-      modal(
-        "Rozmieszczenie flot",
-        players
-          .map(
-            (p, i) =>
-              "<h3>" +
-              esc(p.nick) +
-              "</h3>" +
-              grid(boards[i], fleets[i], "end" + i),
-          )
-          .join(""),
-      );
+      revealBoards();
       break;
     case "again":
       if (online && !net) {
@@ -759,7 +985,7 @@ document.addEventListener("click", (e) => {
 });
 setInterval(() => {
   if (phase !== "battle" || busy || turn !== me) return;
-  const paused = (online && !connected) || (!online && document.hidden);
+  const paused = (online && !connected) || document.hidden;
   const { idle, remaining, timeout } = clock.tick(paused);
   if (paused) return;
   if (idle) {
@@ -776,6 +1002,14 @@ setInterval(() => {
 }, 150);
 setInterval(() => newsTick(draw), 8500);
 document.addEventListener("visibilitychange", () => {
+  $("#private-fleet")?.remove();
+  if (phase === "battle") clock.tick(true);
+  if (phase === "setup" || phase === "battle") {
+    document.documentElement.classList.toggle("obscure", document.hidden);
+    if (!online && document.hidden && phase === "battle" && busy)
+      curtainPending = true;
+  }
+  if (!document.hidden) document.documentElement.classList.remove("obscure");
   if (!online && document.hidden && phase === "battle" && !busy) {
     const d = timer ? Math.max(1, clock.duration - clock.elapsed) : 0;
     curtain(me, () => {
@@ -789,7 +1023,4 @@ if (/^\d{6}$/.test(invite)) {
   online = true;
   profile(0);
 } else invite = null;
-if ("serviceWorker" in navigator)
-  navigator.serviceWorker
-    .register("./sw.js")
-    .catch(() => toast("Tryb offline niedostępny."));
+startUpdates(toast);

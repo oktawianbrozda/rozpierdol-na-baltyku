@@ -1410,3 +1410,116 @@ img {
     gap: 4px;
   }
 }
+.obscure main,
+.obscure dialog {
+  visibility: hidden !important;
+}
+.nearby {
+  color: var(--accent);
+  border-color: var(--accent);
+  min-height: 54px;
+}
+.waiting .aside {
+  font-size: 15px;
+  margin: 0 auto 10px;
+  max-width: 340px;
+}
+.room main {
+  padding-top: max(90px, calc(env(safe-area-inset-top) + 70px));
+  gap: 13px;
+}
+.room .tag:before {
+  display: none;
+}
+.room .code {
+  line-height: 1.04;
+  letter-spacing: 0.025em;
+}
+.room-qr {
+  width: min(235px, 64vw, 30svh);
+  align-self: center;
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.room-qr svg {
+  display: block;
+  width: 100%;
+  shape-rendering: crispEdges;
+}
+.soundcheck {
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.soundcheck summary {
+  font: 20px Title;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--accent);
+}
+.soundcheck p {
+  font-size: 15px;
+  margin: 12px 0;
+}
+.soundcheck .row {
+  margin: 10px 0;
+}
+.soundcheck button {
+  width: 100%;
+  background: var(--bg);
+  font-size: 16px;
+}
+.tactics {
+  gap: 5px;
+}
+.tactics .small {
+  padding: 8px;
+  font-size: clamp(11px, 3vw, 14px);
+  letter-spacing: 0;
+  min-height: 42px;
+}
+.tactics [data-act="fleetHold"] {
+  flex: auto;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  color: var(--accent);
+}
+.tactics [data-act="mix"] {
+  min-width: 40px;
+}
+#private-fleet {
+  position: fixed;
+  inset: 0;
+  z-index: 16;
+  background: var(--bg);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+#private-fleet > div {
+  width: min(92vw, 480px, 70svh);
+  display: grid;
+  gap: 12px;
+}
+#private-fleet p {
+  text-align: center;
+}
+@media (max-height: 700px) {
+  .waiting .radar {
+    height: 94px;
+    width: 94px;
+    margin-top: 55px;
+  }
+  .waiting main {
+    gap: 12px;
+  }
+  .room main {
+    gap: 9px;
+  }
+  .room-qr {
+    width: min(170px, 48vw);
+  }
+}

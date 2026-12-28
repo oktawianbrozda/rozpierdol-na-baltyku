@@ -13,10 +13,13 @@ export function connect(code, hooks) {
     stopped = false,
     up = false,
     last = Date.now(),
+    emissions = 0,
     out = [],
     transport;
   function emit() {
-    if (!stopped) transport?.write({ ack: received, ...out[0] });
+    if (stopped) return;
+    emissions++;
+    transport?.write({ ack: received, visible: !document.hidden, ...out[0] });
   }
   function state(on) {
     if (!stopped && up !== on) {
@@ -30,16 +33,18 @@ export function connect(code, hooks) {
       hooks.error("Przeciwnik opuścił pokój.");
       return;
     }
-    const fresh = !up;
+    const before = emissions;
+    const fresh = !up && p.visible !== false;
     last = Date.now();
-    state(true);
+    state(p.visible !== false);
     const acked = out.length && p.ack === out[0].seq;
     if (acked) out.shift();
     if (p.seq === received + 1 && typeof p.body?.type === "string") {
       received++;
       hooks.data(p.body);
     }
-    if (fresh || acked || p.seq) emit();
+    // A reply sent from hooks.data already carries the acknowledgment.
+    if (before === emissions && (fresh || acked || p.seq)) emit();
   }
   function fail(msg = failText) {
     if (!stopped) hooks.error(msg);
@@ -50,8 +55,9 @@ export function connect(code, hooks) {
     state,
     ready: (n) => {
       if (!stopped) {
+        const before = emissions;
         hooks.room(n);
-        emit();
+        if (before === emissions) emit();
       }
     },
     dead: () => stopped,
@@ -63,7 +69,7 @@ export function connect(code, hooks) {
   }
   const interval = setInterval(pulse, 4000);
   function wake() {
-    if (!document.hidden) pulse();
+    pulse();
   }
   document.addEventListener("visibilitychange", wake);
   window.addEventListener("online", wake);
@@ -142,13 +148,13 @@ function firebaseTransport(code, api) {
       gone = true;
       api.fail("Pokój wygasł lub został zamknięty.");
     };
-    cleanup = () => {
+    cleanup = async () => {
+      // If both leave together give the host first chance to close the room.
+      // Keep listening for revocation in the meantime, even after the UI exits.
+      if (guest && !gone) await new Promise((done) => setTimeout(done, 550));
       unsub.forEach((off) => off());
-      if (gone) dispose();
-      else
-        D.remove(ref(""))
-          .catch(() => {})
-          .finally(dispose);
+      if (!gone) await D.remove(ref("")).catch(() => {});
+      await dispose();
     };
     unsub.push(
       D.onValue(D.ref(db, ".info/connected"), async (snap) => {
