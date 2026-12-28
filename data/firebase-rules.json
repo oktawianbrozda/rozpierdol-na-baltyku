@@ -1,0 +1,15 @@
+{
+ "rules":{
+  "rooms":{"$code":{
+   ".read":"auth != null && (data.child('host').val() == auth.uid || data.child('guest').val() == auth.uid) && data.child('created').val() + 14400000 > now",
+   ".write":"auth != null && $code.matches(/^[0-9]{6}$/) && ((!newData.exists() && (data.child('host').val() == auth.uid || data.child('guest').val() == auth.uid || data.child('created').val() + 14400000 <= now)) || ((!data.exists() || data.child('created').val() + 14400000 <= now) && newData.child('host').val() == auth.uid && newData.child('created').val() == now && !newData.child('guest').exists() && !newData.child('b').exists()))",
+   ".validate":"newData.hasChildren(['host','created'])",
+   "host":{".validate":"newData.isString()"},
+   "created":{".validate":"newData.isNumber()"},
+   "guest":{".write":"auth != null && !data.exists() && newData.val() == auth.uid && data.parent().child('host').val()!=auth.uid && data.parent().child('created').val()+14400000>now"},
+   "a":{".write":"auth != null && data.parent().child('host').val()==auth.uid && data.parent().child('created').val()+14400000>now",".validate":"newData.isString() && newData.val().length<4096"},
+   "b":{".write":"auth != null && data.parent().child('guest').val()==auth.uid && data.parent().child('created').val()+14400000>now",".validate":"newData.isString() && newData.val().length<4096"},
+   "$other":{".validate":false}
+  }}
+ }
+}
