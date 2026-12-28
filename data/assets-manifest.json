@@ -1,0 +1,14 @@
+{
+  "useWebpAdmirals": false,
+  "useWebpShips": false,
+  "useExternalCommentAudio": false,
+  "useExternalShipAudio": false,
+  "paths": {
+    "admirals": "assets/admirals/",
+    "ships": "assets/ships/",
+    "commentAudio": "assets/audio/comments/",
+    "shipAudio": "assets/audio/ships/"
+  },
+  "availableCommentAudio": [],
+  "availableShipAudio": []
+}

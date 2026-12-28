@@ -1,0 +1,50 @@
+[
+  {
+    "id": "janusz",
+    "name": "Admirał Janusz",
+    "look": "Wąs, ciemne okulary, rozpięta koszula",
+    "quote": "Parawan stoi. Granica ustalona."
+  },
+  {
+    "id": "grazyna",
+    "name": "Kapitan Grażyna",
+    "look": "Wałki na głowie, papieros",
+    "quote": "Ja ci zaraz pokażę manewry."
+  },
+  {
+    "id": "seba",
+    "name": "Komandor Seba",
+    "look": "Dres z lampasami, złoty łańcuch",
+    "quote": "Dawaj go na solo."
+  },
+  {
+    "id": "halinka",
+    "name": "Generał Halinka",
+    "look": "Siwe loki, okulary i reklamówka z Biedronki",
+    "quote": "Amunicja była w promocji."
+  },
+  {
+    "id": "mietek",
+    "name": "Bosman Mietek",
+    "look": "Niewyspany po tygodniu na kutrze, wełniana czapka",
+    "quote": "Kurwa, znowu poniedziałek?"
+  },
+  {
+    "id": "mewa",
+    "name": "Admirał Mewa",
+    "look": "Biała mewa w czapce oficerskiej",
+    "quote": "Frytki albo śmierć."
+  },
+  {
+    "id": "bobr",
+    "name": "Kapitan Bóbr",
+    "look": "Bóbr z lornetką, wystające siekacze",
+    "quote": "Tamę postawię choćby na Helu."
+  },
+  {
+    "id": "rybak",
+    "name": "Komandor Rybak",
+    "look": "Wysokie kalosze, wielka broda, podejrzliwy wzrok",
+    "quote": "Coś mi tu, kurwa, nie bierze."
+  }
+]

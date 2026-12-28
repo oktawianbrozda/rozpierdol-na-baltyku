@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#dfedf2"/><stop offset=".45" stop-color="#758b99"/><stop offset=".51" stop-color="#465667"/><stop offset="1" stop-color="#a7b5b7"/></linearGradient>
+ <linearGradient id="skin"><stop stop-color="#ad6750"/><stop offset=".4" stop-color="#ffce93"/><stop offset=".65" stop-color="#df9266"/><stop offset=".66" stop-color="#a4543d"/><stop offset="1" stop-color="#693426"/></linearGradient>
+ <radialGradient id="sun" cx=".28" cy=".2" r=".9"><stop stop-color="#fff3a5"/><stop offset=".4" stop-color="#ffc42a"/><stop offset="1" stop-color="#bf5b00"/></radialGradient>
+ <radialGradient id="sky"><stop stop-color="#80bdb2"/><stop offset="1" stop-color="#142d39"/></radialGradient>
+ </defs><g stroke="#101c27" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="11" width="92" height="78" rx="32" fill="#ef5f24"/><rect x="20" y="26" width="60" height="48" rx="19" fill="#385863"/><rect x="44" y="23" width="14" height="54" rx="4" fill="url(#steel)"/><path d="M8 16L86 85M10 83L91 16" fill="none" stroke="#efcc86" stroke-width="5"/></g></svg>

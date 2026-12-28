@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#dfedf2"/><stop offset=".45" stop-color="#758b99"/><stop offset=".51" stop-color="#465667"/><stop offset="1" stop-color="#a7b5b7"/></linearGradient>
+ <linearGradient id="skin"><stop stop-color="#ad6750"/><stop offset=".4" stop-color="#ffce93"/><stop offset=".65" stop-color="#df9266"/><stop offset=".66" stop-color="#a4543d"/><stop offset="1" stop-color="#693426"/></linearGradient>
+ <radialGradient id="sun" cx=".28" cy=".2" r=".9"><stop stop-color="#fff3a5"/><stop offset=".4" stop-color="#ffc42a"/><stop offset="1" stop-color="#bf5b00"/></radialGradient>
+ <radialGradient id="sky"><stop stop-color="#80bdb2"/><stop offset="1" stop-color="#142d39"/></radialGradient>
+ </defs><g stroke="#101c27" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="14" width="90" height="72" rx="12" fill="#29c8c0"/><rect x="9" y="18" width="18" height="64" rx="9" fill="url(#sun)"/><rect x="31" y="20" width="60" height="13" rx="6" fill="#91ece0"/><rect x="31" y="35" width="60" height="13" rx="6" fill="#91ece0"/><rect x="31" y="50" width="60" height="13" rx="6" fill="#91ece0"/><rect x="31" y="65" width="60" height="13" rx="6" fill="#91ece0"/></g></svg>

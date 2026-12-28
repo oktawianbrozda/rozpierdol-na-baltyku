@@ -1,0 +1,162 @@
+[
+  {
+    "id": "rozpierdol",
+    "name": "ORP Rozpierdol",
+    "size": 4,
+    "priceGrosz": 48000000000,
+    "note": "plus koszt poszukiwania paragonu",
+    "debris": [
+      "blacha",
+      "koło"
+    ],
+    "push": {
+      "title": "ALERT RCB",
+      "text": "Uwaga! Na Bałtyku wykryto maksymalny poziom niekompetencji. Prosimy nie wchodzić do wody."
+    },
+    "audio": "Przesterowany drżący róg okrętowy, wyjąca syrena przeciwlotnicza, chór alarmów samochodowych i potężne basowe jebnięcie."
+  },
+  {
+    "id": "wpierdol",
+    "name": "ORP Wpierdol",
+    "size": 3,
+    "priceGrosz": 1850000,
+    "note": "1.9 TDI bez DPF",
+    "debris": [
+      "tłumik",
+      "olej"
+    ],
+    "push": {
+      "title": "Mechanik Mirek",
+      "text": "Panie, tego to już kurwa nie wyklepiemy."
+    },
+    "audio": "Sekunda zimnego rozruchu 1.9 TDI, chy-chy-chy-WRRUTUTU, wydech strzela jak haubica, metaliczny brzęk tłumika na asfalcie."
+  },
+  {
+    "id": "gruba_grazyna",
+    "name": "ORP Gruba Grażyna",
+    "size": 3,
+    "priceGrosz": 1249900,
+    "note": "turnus w Mielnie + leżak",
+    "debris": [
+      "leżak",
+      "okulary"
+    ],
+    "push": {
+      "title": "Pensjonat Mielno",
+      "text": "Leżak nie wytrzymał. Kaucja przepada. Morze wyszło z basenu."
+    },
+    "audio": "Skrzypienie przeciążonego leżaka, TRZASK plastiku, dokładnie 0,3 s ciszy w locie i tsunami jak po bombie głębinowej."
+  },
+  {
+    "id": "parawan",
+    "name": "ORP Parawan",
+    "size": 2,
+    "priceGrosz": 8999,
+    "note": "",
+    "debris": [
+      "kijek",
+      "pasy"
+    ],
+    "push": {
+      "title": "Straż Miejska",
+      "text": "Zwolniło się 48 m² plaży. Są już pierwsi ranni."
+    },
+    "audio": "Kij smaga palec, łopot tkaniny przy 80 km/h, odwijana sprężyna, urwane „kurwa!” zagłuszone wichurą."
+  },
+  {
+    "id": "kredyt_hipoteczny",
+    "name": "ORP Kredyt Hipoteczny",
+    "size": 2,
+    "priceGrosz": 74000000,
+    "note": "z odsetkami",
+    "debris": [
+      "umowa",
+      "kartka"
+    ],
+    "push": {
+      "title": "Powiadomienie z banku",
+      "text": "Zatwierdzono podwyżkę raty. Saldo: łzy."
+    },
+    "audio": "Dwa irytujące piknięcia odmowy terminala, stalowa klatka zatrzaśnięta, rozsypane groszówki, złowrogi niski akord grozy."
+  },
+  {
+    "id": "szwagier",
+    "name": "ORP Szwagier",
+    "size": 2,
+    "priceGrosz": 3840,
+    "note": "w puszkach + kaucja",
+    "debris": [
+      "puszka",
+      "kapsel"
+    ],
+    "push": {
+      "title": "SMS: Żona",
+      "text": "Miałeś iść tylko po chleb i rybkę, a nie topić ponton."
+    },
+    "audio": "Metaliczne pssyt puszki piwa, gruby bek z radiowym echem, potknięcie o krzesło, kaskada tłuczonych butelek i urwane „spokojnie, trzymam”."
+  },
+  {
+    "id": "ponton",
+    "name": "ORP Ponton",
+    "size": 1,
+    "priceGrosz": 24900,
+    "note": "",
+    "debris": [
+      "zawór",
+      "pompka"
+    ],
+    "push": {
+      "title": "OLX",
+      "text": "Kupujący pyta, czy dziura była już wcześniej."
+    },
+    "audio": "Gumowe błooong, nerwowe szur-puk szur-puk pompki nożnej na pełnej kurwie, strzał pękniętego szwu jak z korkowca."
+  },
+  {
+    "id": "kaczucha",
+    "name": "ORP Kaczucha",
+    "size": 1,
+    "priceGrosz": 1299,
+    "note": "",
+    "debris": [
+      "pióro",
+      "plastik"
+    ],
+    "push": {
+      "title": "Dowództwo kąpieliska",
+      "text": "Żółta jednostka zaginęła. W wannie trzy dni żałoby."
+    },
+    "audio": "Niewinne kwak, paniczne KWAA-KWA-KWA-KWWWRRAAAAK rozjechanej gumowej zabawki, plusk i samotny pisk uciekającego powietrza."
+  },
+  {
+    "id": "materac",
+    "name": "ORP Materac",
+    "size": 1,
+    "priceGrosz": 4990,
+    "note": "",
+    "debris": [
+      "łata",
+      "folia"
+    ],
+    "push": {
+      "title": "WOPR",
+      "text": "Uratowano korek. Reszta płynie do Szwecji."
+    },
+    "audio": "Pffff rozdartego plastiku, przeciągłe pierdnięcie zaworu o oktawę w dół jak puszczony balon, jęk „o kurwa, mój kręgosłup”."
+  },
+  {
+    "id": "wiaderko",
+    "name": "ORP Wiaderko",
+    "size": 1,
+    "priceGrosz": 1450,
+    "note": "",
+    "debris": [
+      "łopatka",
+      "grabki"
+    ],
+    "push": {
+      "title": "Nadzór budowlany",
+      "text": "Budowa zamku z piasku wstrzymana. Deweloper spierdolił."
+    },
+    "audio": "Pusty plastikowy TUNG-TRZASK o głowę, grzechot grabek i łopatki na kamieniach, tępy odgłos mokrego piasku na klacie."
+  }
+]
