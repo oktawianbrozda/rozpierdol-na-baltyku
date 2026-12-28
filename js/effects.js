@@ -1,0 +1,135 @@
+import { $, escape, portrait } from "./ui.js";
+import { beep, shipSound } from "./audio.js";
+const fx = $("#fx");
+let generation = 0,
+  queue = [];
+export function clearFx() {
+  generation++;
+  queue = [];
+  fx.replaceChildren();
+}
+function overlay(cls, body, ms) {
+  const el = document.createElement("div");
+  el.className = cls;
+  el.innerHTML = body;
+  fx.append(el);
+  setTimeout(() => el.remove(), ms);
+  return el;
+}
+export function toast(text, p) {
+  fx.querySelector(".toast")?.remove();
+  overlay("toast", (p ? portrait(p) : "") + escape(text), 2400);
+}
+function notify(push) {
+  queue.push(push);
+  if (queue.length > 1) return;
+  const token = generation;
+  function next() {
+    const item = queue[0];
+    beep("push");
+    overlay(
+      "push",
+      "<small>teraz</small><strong>" + item.title + "</strong>" + item.text,
+      3000,
+    );
+    setTimeout(() => {
+      if (token === generation) {
+        queue.shift();
+        if (queue.length) next();
+      }
+    }, 3050);
+  }
+  next();
+}
+function buzz(pattern) {
+  try {
+    if (JSON.parse(localStorage.getItem("rnb"))?.vibration)
+      navigator.vibrate?.(pattern);
+  } catch {}
+}
+export function gull() {
+  beep("gull");
+  overlay(
+    "gull",
+    '<svg viewBox="0 0 100 50"><path d="M0 5Q24 1 49 24Q72 0 100 8L57 34L47 43L41 31Z" fill="#eee" stroke="#264650" stroke-width="3"/></svg>',
+    2900,
+  );
+}
+export function crack() {
+  beep("glass");
+  buzz([160, 60, 220]);
+  let paths = "";
+  for (let i = 0; i < 19; i++) {
+    const a = (i / 19) * 6.28,
+      pts = [[0, 0]];
+    let x = 0,
+      y = 0;
+    for (let j = 0; j < 14; j++) {
+      const angle = a + Math.random() * 0.48 - 0.24;
+      x += Math.cos(angle) * (j + 1) * 1.5;
+      y += Math.sin(angle) * (j + 1) * 1.5;
+      pts.push([x, y]);
+      if (Math.random() < 0.54)
+        paths +=
+          '<path d="M' +
+          x +
+          " " +
+          y +
+          "l" +
+          (Math.random() * 14 - 7) +
+          " " +
+          (Math.random() * 14 - 7) +
+          ' 3 6" opacity=".55"/>';
+    }
+    paths += '<polyline points="' + pts.join(" ") + '"/>';
+  }
+  overlay(
+    "cracks",
+    '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="white" stroke-width=".16" transform="translate(' +
+      (25 + Math.random() * 50) +
+      ' 39)">' +
+      paths +
+      "</g></svg>",
+    2050,
+  );
+}
+export function impact(view, r, ship, final, drunk) {
+  const cell = view.querySelector('[data-i="' + r.i + '"]'),
+    miss = r.kind === "miss";
+  cell.classList.add("incoming");
+  beep("shot");
+  buzz(miss ? 15 : 55);
+  const token = generation;
+  if (ship) {
+    shipSound(ship.id, final);
+    view
+      .querySelector('[data-hull="' + ship.id + '"]')
+      .classList.add("sinking");
+  }
+  if (final) {
+    view.style.transformOrigin =
+      (r.i % 10) * 10 + 5 + "% " + (Math.floor(r.i / 10) * 10 + 5) + "%";
+    view.classList.add("kill");
+  }
+  if (drunk) {
+    view.classList.add("drunk");
+    gull();
+  }
+  setTimeout(
+    () => {
+      if (token !== generation) return;
+      cell.classList.add(miss ? "splash" : "burst");
+      for (let j = 0; j < 12; j++) {
+        const dot = document.createElement("i");
+        dot.style.setProperty("--a", j * 30 + "deg");
+        cell.append(dot);
+      }
+      beep(miss ? "splash" : "boom");
+      if (ship) {
+        notify(ship.push);
+        beep("siren", 0.15);
+      }
+    },
+    final ? 690 : ship ? 360 : 190,
+  );
+}

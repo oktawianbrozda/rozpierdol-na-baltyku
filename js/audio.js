@@ -1,0 +1,280 @@
+let ctx,
+  prefs,
+  assets,
+  master,
+  voice,
+  version = 0,
+  noiseBuffer,
+  radioNoise;
+const cache = new Map();
+export function init(s, a) {
+  prefs = s;
+  assets = a;
+  window.speechSynthesis?.getVoices();
+}
+export function unlock() {
+  if (!ctx && window.AudioContext) {
+    ctx = new AudioContext();
+    master = ctx.createDynamicsCompressor();
+    master.connect(ctx.destination);
+    noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * 5, ctx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  }
+  if (ctx?.state === "suspended") ctx.resume().catch(() => {});
+}
+function burst(f, end, duration, delay = 0, vol = 0.16, type = "sine") {
+  if (!ctx) return;
+  const t = ctx.currentTime + delay,
+    g = ctx.createGain(),
+    s = type === "noise" ? ctx.createBufferSource() : ctx.createOscillator();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+  if (type === "noise") {
+    s.buffer = noiseBuffer;
+    s.loop = true;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(f, t);
+    filter.frequency.exponentialRampToValueAtTime(end, t + duration);
+    s.connect(filter).connect(g);
+  } else {
+    s.type = type;
+    s.frequency.setValueAtTime(f, t);
+    s.frequency.exponentialRampToValueAtTime(end, t + duration);
+    s.connect(g);
+  }
+  g.connect(master);
+  s.start(t);
+  s.stop(t + duration + 0.01);
+  return s;
+}
+const hiss = (f, d, t, v) => burst(f, Math.max(100, f / 5), d, t, v, "noise");
+export function beep(kind, t = 0) {
+  if (!ctx || !prefs.sfx) return;
+  switch (kind) {
+    case "glass":
+      hiss(6800, 0.7, t, 1);
+      for (let i = 0; i < 32; i++)
+        burst(
+          2300 + Math.random() * 5100,
+          1200,
+          0.34,
+          t + Math.random() * 0.42,
+          0.055,
+        );
+      break;
+    case "splash":
+      hiss(4900, 0.66, t, 0.76);
+      for (let i = 0; i < 12; i++)
+        burst(200 + Math.random() * 500, 1600, 0.14, t + i * 0.025, 0.07);
+      break;
+    case "boom":
+      burst(160, 28, 1.3, t, 0.8);
+      hiss(1550, 1.45, t, 1);
+      hiss(190, 0.95, t + 0.13, 0.9);
+      break;
+    case "shot":
+      burst(90, 31, 0.38, t, 0.5);
+      burst(1350, 250, 0.32, t, 0.1);
+      hiss(2100, 0.21, t, 0.48);
+      break;
+    case "gull":
+      for (let i = 0; i < 3; i++) {
+        burst(1350, 800, 0.41, t + i * 0.24, 0.08, "sawtooth");
+        burst(900, 1730, 0.16, t + i * 0.24, 0.08);
+      }
+      break;
+    case "siren":
+      for (let i = 0; i < 2; i++)
+        burst(415, 980, 0.85, t + i * 0.46, 0.075, "sawtooth");
+      break;
+    case "push":
+      burst(820, 820, 0.22, t, 0.12);
+      burst(1230, 1230, 0.38, t + 0.1, 0.12);
+      break;
+    case "bad":
+      burst(140, 72, 0.25, t, 0.09, "square");
+      break;
+    default:
+      burst(820, 220, 0.065, t, 0.08);
+      hiss(5300, 0.05, t, 0.12);
+  }
+}
+async function clip(id, ship) {
+  const list = ship ? assets.availableShipAudio : assets.availableCommentAudio;
+  if (
+    !(ship ? assets.useExternalShipAudio : assets.useExternalCommentAudio) ||
+    !list.includes(id)
+  )
+    return;
+  const url = assets.paths[ship ? "shipAudio" : "commentAudio"] + id + ".mp3";
+  if (!cache.has(url)) {
+    if (cache.size >= 20) cache.delete(cache.keys().next().value);
+    cache.set(
+      url,
+      fetch(url)
+        .then((r) => (r.ok ? r.arrayBuffer() : null))
+        .then((b) => b && ctx.decodeAudioData(b))
+        .catch(() => null),
+    );
+  }
+  return cache.get(url);
+}
+export async function shipSound(id, final) {
+  if (!ctx || !prefs.sfx) return;
+  const rate = final ? 0.58 : 1,
+    buf = await Promise.race([
+      clip(id, true),
+      new Promise((r) => setTimeout(r, 160)),
+    ]);
+  if (buf) {
+    const s = ctx.createBufferSource();
+    s.buffer = buf;
+    s.playbackRate.value = rate;
+    s.connect(master);
+    s.start();
+    return;
+  }
+  const b = (f, end, d, t, v = 0.15, w = "triangle") =>
+    burst(f * rate, end * rate, d / rate, t / rate, v, w);
+  const h = (f, d, t, v = 0.6) => hiss(f * rate, d / rate, t / rate, v);
+  const repeat = (n, dt, t, fn) => {
+    for (let i = 0; i < n; i++) fn(t + i * dt, i);
+  };
+  switch (id) {
+    case "kaczucha":
+      b(650, 390, 0.22, 0, 0.15, "square");
+      repeat(4, 0.18, 0.28, (t, i) => {
+        b(540 + i * 65, 270, i === 3 ? 0.85 : 0.19, t, 0.16, "sawtooth");
+        b(950, 510, 0.2, t, 0.16);
+      });
+      h(2600, 0.25, 1.38);
+      b(1800, 410, 0.52, 1.5, 0.06);
+      break;
+    case "materac":
+      h(5600, 0.45, 0);
+      b(190, 76, 1.8, 0.18, 0.24, "sawtooth");
+      repeat(14, 0.074, 0.21, (t) => b(143, 102, 0.08, t, 0.14, "square"));
+      b(360, 135, 0.62, 1.35);
+      break;
+    case "ponton":
+      b(420, 60, 0.55, 0, 0.4);
+      repeat(4, 0.23, 0.32, (t) => {
+        h(2900, 0.19, t);
+        b(180, 60, 0.12, t + 0.14);
+      });
+      h(4900, 0.1, 1.36, 1);
+      break;
+    case "wiaderko":
+      b(490, 300, 0.34, 0, 0.46);
+      h(2000, 0.19, 0.16);
+      repeat(10, 0.083, 0.32, (t, i) => b(1800 + (i % 3) * 280, 1200, 0.21, t));
+      h(420, 0.44, 1.23);
+      break;
+    case "parawan":
+      h(3200, 0.12, 0, 1);
+      h(1300, 2.1, 0.12);
+      repeat(15, 0.07, 0.17, (t) => h(740, 0.12, t));
+      b(190, 870, 0.64, 0.65, 0.16, "sawtooth");
+      break;
+    case "szwagier":
+      h(8300, 0.55, 0);
+      b(142, 62, 0.58, 0.3, 0.2, "sawtooth");
+      b(130, 53, 0.54, 0.42, 0.12, "square");
+      b(110, 40, 0.35, 0.9, 0.42);
+      repeat(14, 0.041, 1, (t, i) => b(5200 - i * 140, 2100, 0.42, t, 0.08));
+      break;
+    case "kredyt_hipoteczny":
+      repeat(2, 0.2, 0, (t) => b(1030, 1030, 0.24, t, 0.12, "square"));
+      h(840, 0.28, 0.45);
+      repeat(9, 0.08, 0.56, (t, i) => b(3700 + 130 * i, 3400, 0.3, t, 0.08));
+      [70, 74, 108].forEach((f) => b(f, f, 1.4, 0.74, 0.15, "sawtooth"));
+      break;
+    case "gruba_grazyna":
+      b(650, 1320, 0.65, 0, 0.13, "sawtooth");
+      h(3400, 0.14, 0.67, 1);
+      h(580, 1.2, 1.11, 1);
+      b(120, 25, 1.15, 1.11, 0.8);
+      break;
+    case "wpierdol":
+      repeat(7, 0.13, 0, (t) => {
+        b(115, 38, 0.22, t, 0.28, "sawtooth");
+        h(320, 0.2, t);
+      });
+      b(60, 175, 0.42, 0.86, 0.27, "square");
+      h(700, 0.28, 1.22, 1);
+      b(1240, 210, 0.67, 1.37, 0.19, "square");
+      break;
+    case "rozpierdol":
+      [86, 89, 129].forEach((f) => b(f, f * 0.87, 1.9, 0, 0.21, "sawtooth"));
+      b(320, 1300, 1.7, 0.3, 0.17, "square");
+      repeat(6, 0.16, 0.68, (t) => b(750, 1400, 0.19, t, 0.09, "square"));
+      b(108, 20, 0.89, 1.52, 0.8);
+  }
+}
+export function silence() {
+  version++;
+  if (window.speechSynthesis?.speaking || window.speechSynthesis?.pending)
+    window.speechSynthesis.cancel();
+  if (voice) {
+    voice.onended = null;
+    voice.stop();
+    voice = null;
+  }
+  if (radioNoise) {
+    radioNoise.stop();
+    radioNoise = null;
+  }
+}
+export async function speak(c) {
+  silence();
+  if (!ctx || !prefs.narrator) return;
+  const token = version,
+    buf = await clip(c.id, false);
+  if (token !== version) return;
+  if (!buf) {
+    const v = window.speechSynthesis
+      ?.getVoices()
+      .find((v) => v.lang.startsWith("pl") && v.localService);
+    if (v) {
+      const line = new SpeechSynthesisUtterance(c.text);
+      line.voice = v;
+      line.lang = "pl-PL";
+      line.pitch = 0.84;
+      line.rate = 1.1;
+      window.speechSynthesis.speak(line);
+    }
+    return;
+  }
+  voice = ctx.createBufferSource();
+  voice.buffer = buf;
+  if (prefs.radioFilter === "off") voice.connect(master);
+  else {
+    const high = ctx.createBiquadFilter(),
+      low = ctx.createBiquadFilter(),
+      wave = ctx.createWaveShaper(),
+      comp = ctx.createDynamicsCompressor(),
+      heavy = prefs.radioFilter === "heavy";
+    high.type = "highpass";
+    high.frequency.value = 350;
+    low.type = "lowpass";
+    low.frequency.value = 2800;
+    wave.curve = Float32Array.from({ length: 1025 }, (_, i) =>
+      Math.tanh((i / 512 - 1) * (heavy ? 3 : 1.35)),
+    );
+    voice
+      .connect(high)
+      .connect(low)
+      .connect(wave)
+      .connect(comp)
+      .connect(master);
+    beep("click");
+    radioNoise = hiss(4100, buf.duration + 0.1, 0, heavy ? 0.065 : 0.026);
+    voice.onended = () => {
+      if (version === token) beep("click");
+    };
+  }
+  voice.start();
+}
