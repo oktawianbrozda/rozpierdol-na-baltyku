@@ -73,8 +73,80 @@ function burst(f, end, duration, delay = 0, vol = 0.16, type = "sine") {
   return s;
 }
 const hiss = (f, d, t, v) => burst(f, Math.max(100, f / 5), d, t, v, "noise");
+// Śmieszne wystrzały: syntezowane w przeglądarce, więc bez plików i licencji.
+function wah(f, end, duration, delay, formant, vol = 0.5) {
+  const t = ctx.currentTime + delay,
+    o = ctx.createOscillator(),
+    band = ctx.createBiquadFilter(),
+    g = ctx.createGain();
+  o.type = "sawtooth";
+  o.frequency.setValueAtTime(f, t);
+  o.frequency.exponentialRampToValueAtTime(end, t + duration);
+  band.type = "bandpass";
+  band.Q.value = 3.5;
+  band.frequency.setValueAtTime(formant, t);
+  band.frequency.exponentialRampToValueAtTime(formant * 0.6, t + duration);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+  o.connect(band).connect(g).connect(bus);
+  o.start(t);
+  o.stop(t + duration + 0.02);
+}
+const funny = {
+  korek(t) {
+    burst(240, 900, 0.09, t, 0.55);
+    hiss(3000, 0.05, t, 0.5);
+    hiss(6500, 0.4, t + 0.1, 0.12);
+  },
+  sprezyna(t) {
+    for (let i = 0; i < 9; i++)
+      burst(180 + i * 25, 520 - i * 18, 0.09, t + i * 0.055, 0.22 - i * 0.02, "triangle");
+  },
+  pierd(t) {
+    for (let i = 0; i < 16; i++)
+      wah(105 - i * 2.5 + Math.random() * 22, 62, 0.05, t + i * 0.033, 420, 0.75);
+    wah(70, 190, 0.18, t + 0.55, 500, 0.4);
+  },
+  kwak(t) {
+    wah(520, 300, 0.2, t, 1500, 0.9);
+    wah(470, 260, 0.24, t + 0.22, 1300, 0.8);
+  },
+  kwakwakwa(t) {
+    for (let i = 0; i < 4; i++)
+      wah(640 - i * 55, 360 - i * 40, i === 3 ? 0.34 : 0.1, t + i * 0.12, 1700 - i * 160, 0.85);
+  },
+  gwizdek(t) {
+    burst(400, 1900, 0.42, t, 0.22);
+    burst(1900, 300, 0.3, t + 0.4, 0.16);
+  },
+  klakson(t) {
+    for (const [d, len] of [[0, 0.16], [0.21, 0.42]]) {
+      burst(311, 305, len, t + d, 0.14, "square");
+      burst(392, 385, len, t + d, 0.14, "square");
+    }
+  },
+  trabka(t) {
+    wah(233, 220, 0.2, t, 900, 0.7);
+    wah(220, 208, 0.2, t + 0.22, 850, 0.7);
+    wah(196, 130, 0.55, t + 0.44, 750, 0.7);
+  },
+};
+let lastShot, shotBag = [];
+function shotName() {
+  if (!shotBag.length) {
+    // Torba: wszystkie efekty i dwa zwykłe działa, potem nowe tasowanie.
+    shotBag = [...Object.keys(funny), "dzialo", "dzialo"].sort(() => Math.random() - 0.5);
+    if (shotBag.at(-1) === lastShot) shotBag.reverse();
+  }
+  return (lastShot = shotBag.pop());
+}
 export function beep(kind, t = 0, volume = 1) {
   if (!ctx || !prefs.sfx || document.hidden) return;
+  if (kind === "shot") {
+    const name = shotName();
+    if (funny[name]) return funny[name](t);
+  }
   if (builtins.get(kind) instanceof AudioBuffer) {
     const gain = {
       shot: 0.88,
@@ -256,6 +328,8 @@ export async function shipSound(id, final) {
 }
 export function silence() {
   version++;
+  talking = waiting = null;
+  clearTimeout(watchdog);
   if (window.speechSynthesis?.speaking || window.speechSynthesis?.pending)
     window.speechSynthesis.cancel();
   if (voice) {
@@ -268,11 +342,47 @@ export function silence() {
     radioNoise = null;
   }
 }
+// Komentator nie ucina sam siebie. Czeka tylko jedna, najnowsza kwestia;
+// zatopienie nie da się wypchnąć zwykłym pudłem, a finał przerywa wszystko.
+let talking = null,
+  waiting = null,
+  watchdog;
+const moods = {
+  victory: { priority: 3, rate: 1.16, pitch: 1.12 },
+  last_ship: { priority: 2, rate: 1.04, pitch: 0.82 },
+  sink: { priority: 2, rate: 1.2, pitch: 1.1 },
+  streak_hit_3: { priority: 1, rate: 1.26, pitch: 1.18 },
+  streak_miss_5: { priority: 1, rate: 0.96, pitch: 0.72 },
+  hit: { priority: 1, rate: 1.18, pitch: 1.04 },
+  miss: { priority: 1, rate: 1.06, pitch: 0.86 },
+  idle: { priority: 0, rate: 0.98, pitch: 0.84 },
+};
+const mood = (c) =>
+  moods[c.id.replace(/_\d+$/, "")] || { priority: 1, rate: 1.1, pitch: 0.92 };
+function finished(token) {
+  if (token !== version) return;
+  clearTimeout(watchdog);
+  talking = voice = null;
+  radioNoise?.stop();
+  radioNoise = null;
+  const next = waiting;
+  waiting = null;
+  if (next) speak(next);
+}
 export async function speak(c) {
-  silence();
   if (!ctx || !prefs.narrator || document.hidden) return;
-  const token = version,
-    buf = await clip(c.id, false);
+  const m = mood(c);
+  if (talking && m.priority < 3) {
+    if (m.priority && (!waiting || m.priority >= mood(waiting).priority))
+      waiting = c;
+    return true;
+  }
+  silence();
+  talking = c;
+  const token = version;
+  // Część przeglądarek gubi zdarzenie końca mowy. Bez tego narrator by zamilkł.
+  watchdog = setTimeout(() => finished(token), 3000 + c.text.length * 110);
+  const buf = await clip(c.id, false);
   if (token !== version || document.hidden || !prefs.narrator) return;
   if (!buf) {
     const v = window.speechSynthesis
@@ -282,8 +392,9 @@ export async function speak(c) {
       const line = new SpeechSynthesisUtterance(c.text);
       line.voice = v;
       line.lang = "pl-PL";
-      line.pitch = 0.84;
-      line.rate = 1.1;
+      line.pitch = m.pitch;
+      line.rate = m.rate;
+      line.onend = line.onerror = () => finished(token);
       if (prefs.radioFilter !== "off" && prefs.sfx) {
         line.onstart = () => {
           if (version !== token) return;
@@ -297,18 +408,19 @@ export async function speak(c) {
         };
         line.onend = () => {
           if (version !== token) return;
-          radioNoise?.stop();
-          radioNoise = null;
           beep("click");
+          finished(token);
         };
       }
       window.speechSynthesis.speak(line);
       return true;
     }
+    finished(token);
     return false;
   }
   voice = ctx.createBufferSource();
   voice.buffer = buf;
+  voice.onended = () => finished(token);
   if (prefs.radioFilter === "off") voice.connect(master);
   else {
     const high = ctx.createBiquadFilter(),
@@ -333,7 +445,9 @@ export async function speak(c) {
     if (prefs.sfx)
       radioNoise = hiss(4100, buf.duration + 0.1, 0, heavy ? 0.065 : 0.026);
     voice.onended = () => {
-      if (version === token) beep("click");
+      if (version !== token) return;
+      beep("click");
+      finished(token);
     };
   }
   voice.start();

@@ -39,7 +39,6 @@ import {
   init,
   beep,
   speak,
-  silence,
   unlock,
   audioScene,
   stopSounds,
@@ -218,8 +217,7 @@ function curtain(i, next) {
   phase = "curtain";
   curtainPending = false;
   showMine = false;
-  clearFx();
-  silence();
+  clearFx(true);
   show(
     `<div class="center"><h2>🫡 TAJEMNICA WOJSKOWA</h2>${portrait(players[i])}<p>Przekaż telefon graczowi <strong>${esc(players[i].nick)}</strong>.</p><p>${esc(players[1 - i].nick)}, nie podglądaj, bo cię wypierdolimy z marynarki.</p>
  ${btn("revealTurn", "MAM TELEFON", "primary", "disabled")}${btn("quit", "Wyjdź", "link")}</div>`,
@@ -592,7 +590,6 @@ function fire(i) {
     (online && !connected)
   )
     return;
-  silence();
   if (online) {
     busy = true;
     waitingShot = i;
@@ -612,7 +609,6 @@ function perform(r) {
     b = boards[target];
   if (!r || !apply(b, r, ships)) return;
   busy = true;
-  silence();
   showMine = target === me;
   const ship = ships.find((x) => x.id === r.ship),
     final = left(b) === 0;
@@ -747,7 +743,7 @@ function options() {
    .sort((a, b) => (a.id === "kaczucha" ? -1 : b.id === "kaczucha" ? 1 : 0))
    .map((x) => '<option value="' + x.id + '">' + x.name + "</option>")
    .join("")}</select>
- <div class="row">${btn("testShip", "▶ Zatop", "", 'type="button"')}${btn("testSlow", "▶ Killcam", "", 'type="button"')}</div>
+ <div class="row">${btn("testShip", "▶ Zatop", "", 'type="button"')}${btn("testSlow", "▶ Killcam", "", 'type="button"')}${btn("testShot", "▶ Strzał", "", 'type="button"')}</div>
  ${btn("testVoice", icon("radio") + " Test radia", "", 'type="button"')}
  <p id="voiceInfo" role="status">Bez nagrań MP3 słychać lokalny polski głos telefonu, jeśli jest dostępny. Filtr pasma działa na MP3, szum i przyciski radia także na głosie systemowym.</p></details>
  <button type="button" class="small" id="updates">Sprawdź aktualizacje</button>
@@ -841,6 +837,10 @@ document.addEventListener("click", (e) => {
       if (control) control.innerHTML = icon(settings.sfx ? "sound" : "mute");
       break;
     }
+    case "testShot":
+      if (!settings.sfx) toast("Włącz efekty dźwiękowe.");
+      else beep("shot");
+      break;
     case "testShip":
     case "testSlow":
       if (!settings.sfx) {

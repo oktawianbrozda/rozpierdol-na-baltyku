@@ -2,7 +2,7 @@
   "miss": [
     {
       "id": "miss_001",
-      "text": "Brawo, zajebałeś śledzia."
+      "text": "Strzela! Ależ pięknie! Ależ obok!"
     },
     {
       "id": "miss_002",
@@ -10,7 +10,7 @@
     },
     {
       "id": "miss_003",
-      "text": "Celność polskiej reprezentacji."
+      "text": "Proszę państwa, to poszło w trybuny. Trybuny to morze."
     },
     {
       "id": "miss_004",
@@ -18,7 +18,7 @@
     },
     {
       "id": "miss_005",
-      "text": "Posejdon prosi, żebyś przestał."
+      "text": "Jaki zamach! Jaka technika! Jakie, kurwa, nic!"
     },
     {
       "id": "miss_006",
@@ -26,7 +26,7 @@
     },
     {
       "id": "miss_007",
-      "text": "To był strzał ostrzegawczy. Podobno."
+      "text": "Sam na sam z wodą i wygrywa woda!"
     },
     {
       "id": "miss_008",
@@ -34,7 +34,7 @@
     },
     {
       "id": "miss_009",
-      "text": "Dorsz nie żyje. Rodzina została powiadomiona."
+      "text": "O włos! O bardzo długi włos, taki na cztery kilometry!"
     },
     {
       "id": "miss_010",
@@ -42,7 +42,7 @@
     },
     {
       "id": "miss_011",
-      "text": "Na Helu komuś zgasł grill."
+      "text": "Kibice łapią się za głowy, a śledź za płetwy."
     },
     {
       "id": "miss_012",
@@ -50,7 +50,7 @@
     },
     {
       "id": "miss_013",
-      "text": "Zamknąłeś oczy akurat na najważniejszym etapie."
+      "text": "Pudło stulecia! Trzecie dzisiaj!"
     },
     {
       "id": "miss_014",
@@ -58,7 +58,7 @@
     },
     {
       "id": "miss_015",
-      "text": "Właśnie pogłębiłeś tor wodny do Szwecji."
+      "text": "Niecelnie! Trener już zdejmuje buta."
     },
     {
       "id": "miss_016",
@@ -66,7 +66,7 @@
     },
     {
       "id": "miss_017",
-      "text": "Piękny strzał, gdyby to była wczoraj niedziela i oni tam stali."
+      "text": "Co on zrobił? Nikt nie wie. On też nie."
     },
     {
       "id": "miss_018",
@@ -74,7 +74,7 @@
     },
     {
       "id": "miss_019",
-      "text": "Tam nawet kurwa wodorostów nie ma."
+      "text": "Piłka, znaczy pocisk, mija cel o całe województwo!"
     },
     {
       "id": "miss_020",
@@ -82,7 +82,7 @@
     },
     {
       "id": "miss_021",
-      "text": "Dwa metry w lewo i byłby kuter. Nasz."
+      "text": "Ależ spokój, ależ opanowanie i ależ chujowo."
     },
     {
       "id": "miss_022",
@@ -90,7 +90,7 @@
     },
     {
       "id": "miss_023",
-      "text": "Pocisk wrócił. Nie zastał adresata."
+      "text": "Dośrodkowanie do nikogo! Nikt nie zawiódł, przyjął."
     },
     {
       "id": "miss_024",
@@ -98,7 +98,7 @@
     },
     {
       "id": "miss_025",
-      "text": "O mały włos od kompletnie innego celu."
+      "text": "Znakomita parada Bałtyku! Broni wszystko!"
     },
     {
       "id": "miss_026",
@@ -106,7 +106,7 @@
     },
     {
       "id": "miss_027",
-      "text": "Pół zatoki ma teraz przedziałek."
+      "text": "Komentowałem wiele pudeł, ale to ma własny urok."
     },
     {
       "id": "miss_028",
@@ -114,7 +114,7 @@
     },
     {
       "id": "miss_029",
-      "text": "Trafiłeś prosto między dwie wojny."
+      "text": "I poszłooo! Gdzie? Tego nie obejmują nasze kamery."
     },
     {
       "id": "miss_030",
@@ -122,7 +122,7 @@
     },
     {
       "id": "miss_031",
-      "text": "Ratownik pokazuje ci jeden palec. Nie kciuk."
+      "text": "Sędzia pokazuje: aut. Bardzo, bardzo duży aut."
     },
     {
       "id": "miss_032",
@@ -130,7 +130,7 @@
     },
     {
       "id": "miss_033",
-      "text": "Przeciwnik nawet nie odstawił piwa."
+      "text": "Strzał życia! Niestety życia jakiejś flądry."
     },
     {
       "id": "miss_034",
@@ -138,7 +138,7 @@
     },
     {
       "id": "miss_035",
-      "text": "Tak, ten biały punkt to gówno mewy."
+      "text": "Nie ma! Nie ma! I długo, długo nie będzie!"
     },
     {
       "id": "miss_036",
@@ -284,7 +284,7 @@
   "hit": [
     {
       "id": "hit_001",
-      "text": "O KURWA, DOSTAŁ!"
+      "text": "JEEEST! Proszę państwa, jest trafienie, ja nie wytrzymam!"
     },
     {
       "id": "hit_002",
@@ -292,7 +292,7 @@
     },
     {
       "id": "hit_003",
-      "text": "Szwagier, dawaj silikon!"
+      "text": "Co za wejście w burtę! Palce lizać, kurwa, palce lizać!"
     },
     {
       "id": "hit_004",
@@ -300,7 +300,7 @@
     },
     {
       "id": "hit_005",
-      "text": "Kapitan właśnie zesrał się ze strachu."
+      "text": "Strzela! I JEST! A mówili, że on nie umie!"
     },
     {
       "id": "hit_006",
@@ -308,7 +308,7 @@
     },
     {
       "id": "hit_007",
-      "text": "Jest dziura. Szwagier jedzie z pianką."
+      "text": "Trafiony! Trybuny wstają, teściowa mdleje!"
     },
     {
       "id": "hit_008",
@@ -316,7 +316,7 @@
     },
     {
       "id": "hit_009",
-      "text": "Na pokładzie trwa ewakuacja alkoholu."
+      "text": "Ależ to siadło! Powtórkę poproszę, najlepiej dziesięć razy!"
     },
     {
       "id": "hit_010",
@@ -324,7 +324,7 @@
     },
     {
       "id": "hit_011",
-      "text": "Dziura na wylot. Teraz mają przeciąg."
+      "text": "Uderzenie z dystansu i blacha poszła jak w sobotę wypłata!"
     },
     {
       "id": "hit_012",
@@ -332,7 +332,7 @@
     },
     {
       "id": "hit_013",
-      "text": "Bosman zatyka burtę dupą. Działa średnio."
+      "text": "Jeeeb! Przepraszam widzów, ale inaczej się tego nie da nazwać!"
     },
     {
       "id": "hit_014",
@@ -340,7 +340,7 @@
     },
     {
       "id": "hit_015",
-      "text": "Przebiliśmy kadłub i normę hałasu."
+      "text": "Obrona zaspała, bramkarz poszedł po kebaba, a tu dziura!"
     },
     {
       "id": "hit_016",
@@ -348,7 +348,7 @@
     },
     {
       "id": "hit_017",
-      "text": "Kapitan każe sprawdzić, czy to jeszcze gwarancja."
+      "text": "Cóż za precyzja! Chirurg by się poryczał!"
     },
     {
       "id": "hit_018",
@@ -356,7 +356,7 @@
     },
     {
       "id": "hit_019",
-      "text": "Pralnia pokładowa przeszła na płukanie."
+      "text": "Mamy to! Mamy dziurę! Mamy przeciek!"
     },
     {
       "id": "hit_020",
@@ -364,7 +364,7 @@
     },
     {
       "id": "hit_021",
-      "text": "Widać środek. Brzydko tam mają."
+      "text": "Piękna akcja, proszę państwa, od działa prosto w kibel!"
     },
     {
       "id": "hit_022",
@@ -372,7 +372,7 @@
     },
     {
       "id": "hit_023",
-      "text": "Trafiony! Jeszcze oddycha przez komin."
+      "text": "Trafienie! VAR sprawdza i tak, kurwa, weszło!"
     },
     {
       "id": "hit_024",
@@ -380,7 +380,7 @@
     },
     {
       "id": "hit_025",
-      "text": "Tak się kurwa robi wentylację!"
+      "text": "On to zrobił! Ten człowiek naprawdę w coś trafił!"
     },
     {
       "id": "hit_026",
@@ -388,7 +388,7 @@
     },
     {
       "id": "hit_027",
-      "text": "Jebło aż w radiu zamilkli."
+      "text": "Huk, dym, wrzask! Tak się gra na Bałtyku!"
     },
     {
       "id": "hit_028",
@@ -396,7 +396,7 @@
     },
     {
       "id": "hit_029",
-      "text": "Ktoś przez dziurę zamówił dwie zapiekanki."
+      "text": "Prosto w okienko! Okienko kajuty, ale się liczy!"
     },
     {
       "id": "hit_030",
@@ -404,7 +404,7 @@
     },
     {
       "id": "hit_031",
-      "text": "Koniec suchej wachty, panowie!"
+      "text": "Atak skrzydłem i przeciwnik szuka korka od wanny!"
     },
     {
       "id": "hit_032",
@@ -526,7 +526,7 @@
   "sink": [
     {
       "id": "sink_001",
-      "text": "Bul bul, skurwysynu!"
+      "text": "KOOONIEC! Idzie na dno! Proszę państwa, co za wieczór!"
     },
     {
       "id": "sink_002",
@@ -534,7 +534,7 @@
     },
     {
       "id": "sink_003",
-      "text": "Titanic pozdrawia."
+      "text": "Zatopiony! Stadion wyje, a kapitan bulgocze!"
     },
     {
       "id": "sink_004",
@@ -542,7 +542,7 @@
     },
     {
       "id": "sink_005",
-      "text": "Kolejna atrakcja dla nurków."
+      "text": "Jest! Jest! Jeeeest! I już go nie ma!"
     },
     {
       "id": "sink_006",
@@ -550,7 +550,7 @@
     },
     {
       "id": "sink_007",
-      "text": "Na OLX wystawiony jako lekko używany."
+      "text": "Kapitalne wykończenie! Z naciskiem na wykończenie!"
     },
     {
       "id": "sink_008",
@@ -562,7 +562,7 @@
     },
     {
       "id": "sink_010",
-      "text": "Załoga zmieniła branżę na nurkowanie."
+      "text": "Czerwona kartka od morza! Schodzi pod prysznic razem z okrętem!"
     },
     {
       "id": "sink_011",
@@ -570,7 +570,7 @@
     },
     {
       "id": "sink_012",
-      "text": "Kolejna jednostka przeszła na własność dorsza."
+      "text": "Co za gol! To znaczy wrak! Jeden chuj, piękne!"
     },
     {
       "id": "sink_013",
@@ -578,7 +578,7 @@
     },
     {
       "id": "sink_014",
-      "text": "Sztandar złożony. Kadłub też."
+      "text": "Żegnamy zawodnika. Zmiana nastąpi na dnie."
     },
     {
       "id": "sink_015",
@@ -586,7 +586,7 @@
     },
     {
       "id": "sink_016",
-      "text": "Płynął na Hel, dopłynął do mułu."
+      "text": "Tego się nie da obronić! Tego się nie da nawet wyłowić!"
     },
     {
       "id": "sink_017",
@@ -594,7 +594,7 @@
     },
     {
       "id": "sink_018",
-      "text": "Wrak do odbioru osobistego. Głębokość czterdzieści metrów."
+      "text": "Nokaut! Liczę do dziesięciu i tylko bąbelki!"
     },
     {
       "id": "sink_019",
@@ -602,7 +602,7 @@
     },
     {
       "id": "sink_020",
-      "text": "Na powierzchni został sam VAT."
+      "text": "Historyczna chwila! Dziadkowie będą kłamać, że to widzieli!"
     },
     {
       "id": "sink_021",
@@ -610,7 +610,7 @@
     },
     {
       "id": "sink_022",
-      "text": "Został po nim tłusty ślad i trzy raty."
+      "text": "Poszedł w dół szybciej niż nasza reprezentacja w tabeli!"
     },
     {
       "id": "sink_023",
@@ -618,7 +618,7 @@
     },
     {
       "id": "sink_024",
-      "text": "Kapitan już negocjuje powrót na materacu."
+      "text": "Owacja na stojąco! Na tamtym okręcie już się stać nie da!"
     },
     {
       "id": "sink_025",
@@ -728,7 +728,7 @@
   "streak_miss_5": [
     {
       "id": "streak_miss_5_001",
-      "text": "Może spróbuj otworzyć oczy?"
+      "text": "Pięć pudeł! To już nie pech, to jest styl gry."
     },
     {
       "id": "streak_miss_5_002",
@@ -736,7 +736,7 @@
     },
     {
       "id": "streak_miss_5_003",
-      "text": "Rozważamy przyznanie ci obywatelstwa wroga."
+      "text": "Piąty raz w wodę. Federacja wszczyna postępowanie."
     },
     {
       "id": "streak_miss_5_004",
@@ -744,7 +744,7 @@
     },
     {
       "id": "streak_miss_5_005",
-      "text": "Piąty raz! Zdejmij parawan z radaru."
+      "text": "Kibice wychodzą. Jeden zabrał ze sobą flądrę."
     },
     {
       "id": "streak_miss_5_006",
@@ -752,7 +752,7 @@
     },
     {
       "id": "streak_miss_5_007",
-      "text": "Celowniczy właśnie dostał zakaz zbliżania się do działa."
+      "text": "Seria bez trafienia godna naszych najlepszych eliminacji."
     },
     {
       "id": "streak_miss_5_008",
@@ -760,7 +760,7 @@
     },
     {
       "id": "streak_miss_5_009",
-      "text": "Sztab pyta, po czyjej kurwa jesteś stronie."
+      "text": "Proszę państwa, ja już tylko opisuję fale."
     },
     {
       "id": "streak_miss_5_010",
@@ -810,7 +810,7 @@
   "streak_hit_3": [
     {
       "id": "streak_hit_3_001",
-      "text": "Kto ci, kurwa, dał satelitę?"
+      "text": "HAT TRICK! Proszę państwa, hat trick na słonej wodzie!"
     },
     {
       "id": "streak_hit_3_002",
@@ -818,7 +818,7 @@
     },
     {
       "id": "streak_hit_3_003",
-      "text": "Podglądałeś, jak szedłem po piwo?"
+      "text": "Trzeci! On jest w takim gazie, że trzeba wietrzyć!"
     },
     {
       "id": "streak_hit_3_004",
@@ -826,7 +826,7 @@
     },
     {
       "id": "streak_hit_3_005",
-      "text": "Skąd masz ich rozkład dnia?"
+      "text": "Nie do zatrzymania! Ktoś mu musi, kurwa, zabrać palec!"
     },
     {
       "id": "streak_hit_3_006",
@@ -834,7 +834,7 @@
     },
     {
       "id": "streak_hit_3_007",
-      "text": "Nawet na weselu tak nie wchodziło."
+      "text": "Seria trwa! Komentator traci głos i godność!"
     },
     {
       "id": "streak_hit_3_008",
@@ -842,7 +842,7 @@
     },
     {
       "id": "streak_hit_3_009",
-      "text": "Proszę oddychać między trafieniami."
+      "text": "Maszyna! Kombajn! Admirał z Ligi Mistrzów!"
     },
     {
       "id": "streak_hit_3_010",
@@ -1036,7 +1036,7 @@
   "victory": [
     {
       "id": "victory_001",
-      "text": "Rozjebał przeciwnika jak parawan przy silnym wietrze."
+      "text": "Koniec meczu! Mistrz Bałtyku! Płaczę i nie wstydzę się!"
     },
     {
       "id": "victory_002",
@@ -1044,7 +1044,7 @@
     },
     {
       "id": "victory_003",
-      "text": "Wygrał wojnę, zanim wystygła mu karkówka."
+      "text": "Gwizdek! Puchar jest jego, parawan też!"
     },
     {
       "id": "victory_004",
@@ -1052,7 +1052,7 @@
     },
     {
       "id": "victory_005",
-      "text": "Wymiótł Bałtyk. Nawet Niemcy zwijają leżaki."
+      "text": "Co za finał! Ludzie, co za popierdolony, piękny finał!"
     },
     {
       "id": "victory_006",

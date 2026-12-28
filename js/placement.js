@@ -1,4 +1,4 @@
-import { scatter, line, valid, complete } from "./game-engine.js";
+import { scatter, line, valid, complete, near } from "./game-engine.js";
 import { app, $, grid, top, button, art, escape, show } from "./ui.js";
 
 export function placement(ships, player, done, beep) {
@@ -27,6 +27,10 @@ export function placement(ships, player, done, beep) {
       "setup",
     );
     feedback = "";
+    const taken = Object.values(board).flat();
+    for (let i = 0; i < 100; i++)
+      if (!taken.includes(i) && taken.some((k) => near(i, k)))
+        cell(i).classList.add("halo");
     for (const i of board[chosen.id] || []) cell(i).classList.add("good");
     const container = $(".rack");
     for (const el of [container, $("#grid")]) {

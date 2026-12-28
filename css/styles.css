@@ -1523,3 +1523,64 @@ img {
     width: min(170px, 48vw);
   }
 }
+
+/* Powiadomienia zostają, dopóki nie miną lub nie zostaną dotknięte */
+.push {
+  animation: push-in 0.3s both;
+  pointer-events: auto;
+  cursor: pointer;
+}
+@keyframes push-in {
+  from {
+    transform: translate(-50%, -160%);
+  }
+}
+
+/* Czytelne oznaczenia planszy */
+.cell.miss {
+  background: #4fb6ff38;
+}
+.cell.miss:after {
+  width: 34%;
+  height: 34%;
+  background: none;
+  border: 3px solid #e3f5ff;
+  opacity: 1;
+}
+.cell.water {
+  background: repeating-linear-gradient(45deg, #8fd8ff4d 0 3px, #2a78a833 3px 7px);
+}
+.cell.water:after {
+  width: 22%;
+  height: 22%;
+  background: #e3f5ff;
+  opacity: 0.9;
+}
+.cell.hit {
+  background: #ff9d2e66;
+  box-shadow: inset 0 0 0 2px #ffb02e;
+}
+.cell.sink {
+  background: #ff302870;
+  box-shadow: inset 0 0 0 2px #ff5a4a;
+}
+.hull:not(.wreck) {
+  background: #56e6d533;
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-radius: 6px;
+}
+.wreck {
+  opacity: 0.8;
+  outline: 2px dashed #ff6a5a;
+  outline-offset: -1px;
+}
+.setup .cell.halo {
+  background: repeating-linear-gradient(-45deg, #ffbf4a40 0 3px, transparent 3px 7px);
+}
+.setup .cell.halo.good {
+  background: #54ffc275;
+}
+.setup .cell.halo.bad {
+  background: #ff383886;
+}

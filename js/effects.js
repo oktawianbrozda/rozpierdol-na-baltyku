@@ -2,11 +2,17 @@ import { $, escape, portrait } from "./ui.js";
 import { beep, shipSound } from "./audio.js";
 const fx = $("#fx");
 let generation = 0,
-  queue = [];
-export function clearFx() {
+  queue = [],
+  pushTimer;
+// keepNews: zasłona czyści planszę, ale nie kasuje nieprzeczytanych powiadomień.
+export function clearFx(keepNews = false) {
   generation++;
-  queue = [];
-  fx.replaceChildren();
+  const news = keepNews && fx.querySelector(".push");
+  if (!keepNews) {
+    queue = [];
+    clearTimeout(pushTimer);
+  }
+  fx.replaceChildren(...(news ? [news] : []));
 }
 function overlay(cls, body, ms) {
   const el = document.createElement("div");
@@ -16,30 +22,45 @@ function overlay(cls, body, ms) {
   setTimeout(() => el.remove(), ms);
   return el;
 }
+const readingTime = (text, min, max) =>
+  Math.min(max, Math.max(min, 2500 + text.length * 80));
 export function toast(text, p) {
   fx.querySelector(".toast")?.remove();
-  overlay("toast", (p ? portrait(p) : "") + escape(text), 2400);
+  overlay(
+    "toast",
+    (p ? portrait(p) : "") + escape(text),
+    readingTime(text, 3500, 7000),
+  );
+}
+function counter() {
+  const el = fx.querySelector(".push small");
+  if (el)
+    el.textContent =
+      queue.length > 1 ? "+" + (queue.length - 1) + " • dotknij" : "dotknij";
+}
+function nextPush() {
+  const { push: item, audible } = queue[0];
+  if (audible) beep("push");
+  const el = document.createElement("div");
+  el.className = "push";
+  el.setAttribute("role", "status");
+  el.innerHTML =
+    "<small></small><strong>" + item.title + "</strong>" + item.text;
+  const done = () => {
+    clearTimeout(pushTimer);
+    el.remove();
+    queue.shift();
+    if (queue.length) nextPush();
+  };
+  el.onclick = done;
+  fx.append(el);
+  counter();
+  pushTimer = setTimeout(done, readingTime(item.title + item.text, 8000, 12000));
 }
 function notify(push, audible) {
   queue.push({ push, audible });
-  if (queue.length > 1) return;
-  const token = generation;
-  function next() {
-    const { push: item, audible } = queue[0];
-    if (audible) beep("push");
-    overlay(
-      "push",
-      "<small>teraz</small><strong>" + item.title + "</strong>" + item.text,
-      3000,
-    );
-    setTimeout(() => {
-      if (token === generation) {
-        queue.shift();
-        if (queue.length) next();
-      }
-    }, 3050);
-  }
-  next();
+  if (queue.length === 1) nextPush();
+  else counter();
 }
 function buzz(pattern) {
   try {
