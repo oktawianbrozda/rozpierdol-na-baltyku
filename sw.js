@@ -1,4 +1,4 @@
-const version = "rnb-ed565ecf36", files = [
+const version = "rnb-d2a36ef654", files = [
   "./",
   "assets/admirals/bobr.svg",
   "assets/admirals/grazyna.svg",
