@@ -1,3 +1,6 @@
+import { bulletin, markup, openMail } from "./bulletins.js";
+let archive = [];
+export const inbox = () => openMail(archive);
 import { $, escape, portrait } from "./ui.js";
 import { beep, shipSound } from "./audio.js";
 const fx = $("#fx");
@@ -7,12 +10,13 @@ let generation = 0,
 // keepNews: zasłona czyści planszę, ale nie kasuje nieprzeczytanych powiadomień.
 export function clearFx(keepNews = false) {
   generation++;
-  const news = keepNews && fx.querySelector(".push");
+  const news = keepNews ? [...fx.querySelectorAll(".push,.review")] : [];
   if (!keepNews) {
+    archive = [];
     queue = [];
     clearTimeout(pushTimer);
   }
-  fx.replaceChildren(...(news ? [news] : []));
+  fx.replaceChildren(...news);
 }
 function overlay(cls, body, ms) {
   const el = document.createElement("div");
@@ -43,21 +47,44 @@ function nextPush() {
   if (audible) beep("push");
   const el = document.createElement("div");
   el.className = "push";
-  el.setAttribute("role", "status");
-  el.innerHTML =
-    "<small></small><strong>" + item.title + "</strong>" + item.text;
+  el.setAttribute("aria-live", "polite");
+  el.innerHTML = "<small></small>" + markup(item);
   const done = () => {
+    if (!el.isConnected) return;
     clearTimeout(pushTimer);
     el.remove();
     queue.shift();
     if (queue.length) nextPush();
   };
-  el.onclick = done;
+  el.setAttribute("role", "button");
+  el.tabIndex = 0;
+  let hold = 0,
+    skip = false;
+  el.onpointerdown = (e) => {
+    hold = performance.now();
+    el.setPointerCapture(e.pointerId);
+    clearTimeout(pushTimer);
+  };
+  el.onpointerup = el.onpointercancel = () => {
+    skip = performance.now() - hold > 350;
+    pushTimer = setTimeout(done, 5000);
+  };
+  el.onkeydown = (e) => {
+    if (e.key === "Enter" || e.key === " ") done();
+  };
+  el.onclick = () => {
+    if (!skip) done();
+    skip = false;
+  };
   fx.append(el);
   counter();
-  pushTimer = setTimeout(done, readingTime(item.title + item.text, 8000, 12000));
+  pushTimer = setTimeout(
+    done,
+    readingTime(item.title + item.text, 8000, 12000),
+  );
 }
 function notify(push, audible) {
+  archive.push(push);
   queue.push({ push, audible });
   if (queue.length === 1) nextPush();
   else counter();
@@ -147,7 +174,7 @@ export function impact(view, r, ship, final, drunk, mix) {
       }
       if (mix.impact) beep(miss ? "splash" : "boom", 0, ship ? 0.36 : 1);
       if (ship) {
-        notify(ship.push, mix.impact);
+        notify(bulletin(ship), mix.impact);
         if (mix.impact) beep("siren", 0.48);
       }
     },

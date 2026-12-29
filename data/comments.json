@@ -279,6 +279,1342 @@
     {
       "id": "miss_070",
       "text": "Podajcie mu mapę bez reklam kebaba."
+    },
+    {
+      "id": "miss_071",
+      "text": "Strzelał z biodra. Cudzego."
+    },
+    {
+      "id": "miss_072",
+      "text": "Dorsz wypierdala stąd na piechotę."
+    },
+    {
+      "id": "miss_073",
+      "text": "Kurwa, to już węgierskie wody."
+    },
+    {
+      "id": "miss_074",
+      "text": "Oddaj lunetę. To jest termos."
+    },
+    {
+      "id": "miss_075",
+      "text": "Pocisk wrócił. Nikogo nie zastał."
+    },
+    {
+      "id": "miss_076",
+      "text": "I cały kuter klaszcze. Wrogi."
+    },
+    {
+      "id": "miss_077",
+      "text": "Ryba po grecku. Od razu."
+    },
+    {
+      "id": "miss_078",
+      "text": "Piękna parabola. Chujowe zakończenie."
+    },
+    {
+      "id": "miss_079",
+      "text": "Słup wody zawodnikiem spotkania."
+    },
+    {
+      "id": "miss_080",
+      "text": "Bramka pusta. Stadion też."
+    },
+    {
+      "id": "miss_081",
+      "text": "Trafiłeś w odbicie księżyca."
+    },
+    {
+      "id": "miss_082",
+      "text": "Ponton nawet nie przestał pierdzieć."
+    },
+    {
+      "id": "miss_083",
+      "text": "Przeciwnik zdążył umyć zęby."
+    },
+    {
+      "id": "miss_084",
+      "text": "Celownik chyba ma astygmatyzm."
+    },
+    {
+      "id": "miss_085",
+      "text": "Kto obrócił Bałtyk, kurwa?!"
+    },
+    {
+      "id": "miss_086",
+      "text": "No i poszła zaliczka na wesele."
+    },
+    {
+      "id": "miss_087",
+      "text": "Kompas pokazuje wstyd."
+    },
+    {
+      "id": "miss_088",
+      "text": "Strzał kontrolny. Nic nie kontrolujemy."
+    },
+    {
+      "id": "miss_089",
+      "text": "Minąłeś wroga o województwo."
+    },
+    {
+      "id": "miss_090",
+      "text": "Jeszcze metr i kopnąłbyś w wiadro."
+    },
+    {
+      "id": "miss_091",
+      "text": "Zatoka znowu dostała po mordzie."
+    },
+    {
+      "id": "miss_092",
+      "text": "Gówno z oczyszczalni rozproszone."
+    },
+    {
+      "id": "miss_093",
+      "text": "Ładny gejzer. Teraz poprosimy statek."
+    },
+    {
+      "id": "miss_094",
+      "text": "Molo dziękuje za nowy otwór."
+    },
+    {
+      "id": "miss_095",
+      "text": "Kolega ostrzelał własny cień."
+    },
+    {
+      "id": "miss_096",
+      "text": "Niestety fal nie da się zabić."
+    },
+    {
+      "id": "miss_097",
+      "text": "Rozgrzewka trwa od chrztu."
+    },
+    {
+      "id": "miss_098",
+      "text": "Przestrzelił nawet powtórkę."
+    },
+    {
+      "id": "miss_099",
+      "text": "Doleciało do działu reklamacji."
+    },
+    {
+      "id": "miss_100",
+      "text": "Kasjerka pyta, czy doliczyć torbę."
+    },
+    {
+      "id": "miss_101",
+      "text": "O, tu akurat chuja było."
+    },
+    {
+      "id": "miss_102",
+      "text": "Granat wpadł do zupy dnia."
+    },
+    {
+      "id": "miss_103",
+      "text": "Śledź zgłasza szkodę całkowitą."
+    },
+    {
+      "id": "miss_104",
+      "text": "Celujesz jak po weselu kuzyna."
+    },
+    {
+      "id": "miss_105",
+      "text": "Pod wodą radość umiarkowana."
+    },
+    {
+      "id": "miss_106",
+      "text": "Piasek dostał po jajach."
+    },
+    {
+      "id": "miss_107",
+      "text": "W tej dyscyplinie wygrywa morze."
+    },
+    {
+      "id": "miss_108",
+      "text": "Torpeda weszła na mieliznę. Pieszo."
+    },
+    {
+      "id": "miss_109",
+      "text": "Jaki zamach! Jaka kompromitacja!"
+    },
+    {
+      "id": "miss_110",
+      "text": "Nawet echo powiedziało spierdalaj."
+    },
+    {
+      "id": "miss_111",
+      "text": "Poproszę o zmianę strzelca."
+    },
+    {
+      "id": "miss_112",
+      "text": "Szkoda, bo się zapowiadało."
+    },
+    {
+      "id": "miss_113",
+      "text": "Ewidentnie piłka zeszła z lufy."
+    },
+    {
+      "id": "miss_114",
+      "text": "Kolejny pocisk na koszt mamy."
+    },
+    {
+      "id": "miss_115",
+      "text": "To za tę akcję go wypożyczyli?"
+    },
+    {
+      "id": "miss_116",
+      "text": "Znowu kurwa w środek niczego."
+    },
+    {
+      "id": "miss_117",
+      "text": "Woda dostała drugie ostrzeżenie."
+    },
+    {
+      "id": "miss_118",
+      "text": "Już nawet nie podnoszą kotwicy."
+    },
+    {
+      "id": "miss_119",
+      "text": "To było osobiste. Przeciwko flądrze."
+    },
+    {
+      "id": "miss_120",
+      "text": "Pocisk wybiera życie."
+    },
+    {
+      "id": "miss_121",
+      "text": "Udany zamach na ciszę nocną."
+    },
+    {
+      "id": "miss_122",
+      "text": "Krewetki straciły zasięg."
+    },
+    {
+      "id": "miss_123",
+      "text": "Właśnie rozbroiłeś kąpielisko dla psów."
+    },
+    {
+      "id": "miss_124",
+      "text": "Delegacja fok wyszła w trakcie."
+    },
+    {
+      "id": "miss_125",
+      "text": "Cel w innym kodzie pocztowym."
+    },
+    {
+      "id": "miss_126",
+      "text": "Ten huk to pękające ambicje."
+    },
+    {
+      "id": "miss_127",
+      "text": "Źle odczytał grę. I mapę."
+    },
+    {
+      "id": "miss_128",
+      "text": "Ujebany cały pomost. Po co?"
+    },
+    {
+      "id": "miss_129",
+      "text": "Wzruszające pożegnanie z amunicją."
+    },
+    {
+      "id": "miss_130",
+      "text": "Dorsz dostał darmowy peeling."
+    },
+    {
+      "id": "miss_131",
+      "text": "Znowu podanie do bramkarza."
+    },
+    {
+      "id": "miss_132",
+      "text": "Syrenka z Ustki dostała w cycek."
+    },
+    {
+      "id": "miss_133",
+      "text": "Meduza poszła na zwolnienie."
+    },
+    {
+      "id": "miss_134",
+      "text": "Kierowca kutra nawet nie mrugnął."
+    },
+    {
+      "id": "miss_135",
+      "text": "Ostrzelano sektor nudystów. Jaja całe."
+    },
+    {
+      "id": "miss_136",
+      "text": "Źle wprowadzony numer paczkomatu."
+    },
+    {
+      "id": "miss_137",
+      "text": "Kto ustawił celownik na Suwałki?"
+    },
+    {
+      "id": "miss_138",
+      "text": "Bardzo blisko. W skali kosmosu."
+    },
+    {
+      "id": "miss_139",
+      "text": "Rekin z plastiku traci przytomność."
+    },
+    {
+      "id": "miss_140",
+      "text": "Trafiłeś w sam środek urlopu."
+    },
+    {
+      "id": "miss_141",
+      "text": "Za głęboko. Aż w kabel."
+    },
+    {
+      "id": "miss_142",
+      "text": "Świetnie wybite na aut."
+    },
+    {
+      "id": "miss_143",
+      "text": "Pocisk miał zakaz zbliżania się."
+    },
+    {
+      "id": "miss_144",
+      "text": "Ręce opadają. Pociski obok."
+    },
+    {
+      "id": "miss_145",
+      "text": "Sztab ogląda już siatkówkę."
+    },
+    {
+      "id": "miss_146",
+      "text": "Kurwa, ja tam wczoraj pływałem!"
+    },
+    {
+      "id": "miss_147",
+      "text": "No nie, on to robi specjalnie."
+    },
+    {
+      "id": "miss_148",
+      "text": "Woda miała pierwszeństwo."
+    },
+    {
+      "id": "miss_149",
+      "text": "Stocznia przeciwnika ogłasza przestój."
+    },
+    {
+      "id": "miss_150",
+      "text": "Kapitan celował według horoskopu."
+    },
+    {
+      "id": "miss_151",
+      "text": "Amunicja zniknęła jak ojciec po fajki."
+    },
+    {
+      "id": "miss_152",
+      "text": "Rozjebaliśmy prąd. Ten morski."
+    },
+    {
+      "id": "miss_153",
+      "text": "Wrogowi zgasł grill. Tyle."
+    },
+    {
+      "id": "miss_154",
+      "text": "Nie pykło, ale jebło."
+    },
+    {
+      "id": "miss_155",
+      "text": "Cóż za pokaz siły. Bez sensu."
+    },
+    {
+      "id": "miss_156",
+      "text": "Słyszę śmiech z łodzi podwodnej."
+    },
+    {
+      "id": "miss_157",
+      "text": "Brawa za odwagę przy tym wzroku."
+    },
+    {
+      "id": "miss_158",
+      "text": "Komisja szuka związku strzału z celem."
+    },
+    {
+      "id": "miss_159",
+      "text": "Zatopiono resztki mojego optymizmu."
+    },
+    {
+      "id": "miss_160",
+      "text": "Strzał zupełnie bez znajomości tematu."
+    },
+    {
+      "id": "miss_161",
+      "text": "Bocian ominął. Gratulujemy bocianowi."
+    },
+    {
+      "id": "miss_162",
+      "text": "Kto dał temu chłopu moździerz?"
+    },
+    {
+      "id": "miss_163",
+      "text": "Spławik drgnął. Wędkarz zesrany."
+    },
+    {
+      "id": "miss_164",
+      "text": "Obrona przez nieschodzenie z ręcznika."
+    },
+    {
+      "id": "miss_165",
+      "text": "Ciekawa próba odwodnienia Bałtyku."
+    },
+    {
+      "id": "miss_166",
+      "text": "Ewidentnie zawiniła krzywizna ziemi."
+    },
+    {
+      "id": "miss_167",
+      "text": "Tego nawet nie ma na mapie."
+    },
+    {
+      "id": "miss_168",
+      "text": "Będzie dogrywka. Do emerytury."
+    },
+    {
+      "id": "miss_169",
+      "text": "Lufa ma okres wypowiedzenia."
+    },
+    {
+      "id": "miss_170",
+      "text": "Woda przyjęła jak swoją."
+    },
+    {
+      "id": "miss_171",
+      "text": "Świadkowie mówią, że celował gdzie indziej."
+    },
+    {
+      "id": "miss_172",
+      "text": "Jedna szprotka ma teraz przedziałek."
+    },
+    {
+      "id": "miss_173",
+      "text": "Ten okręt tu tylko przejeżdżał. Wczoraj."
+    },
+    {
+      "id": "miss_174",
+      "text": "Szczęście sprzyja przytomnym."
+    },
+    {
+      "id": "miss_175",
+      "text": "Boja zaczęła się bać."
+    },
+    {
+      "id": "miss_176",
+      "text": "Po chuj nam były te współrzędne?"
+    },
+    {
+      "id": "miss_177",
+      "text": "Trafiłeś w strefę komfortu dorsza."
+    },
+    {
+      "id": "miss_178",
+      "text": "O, trysnęło. Na tym koniec."
+    },
+    {
+      "id": "miss_179",
+      "text": "Pocisk jest już w sortowni."
+    },
+    {
+      "id": "miss_180",
+      "text": "Morze dostało mandat za chlapanie."
+    },
+    {
+      "id": "miss_181",
+      "text": "Przeciwnik zamiast uciekać, nagrywa."
+    },
+    {
+      "id": "miss_182",
+      "text": "Rozkurwiłeś komuś kurs na patent."
+    },
+    {
+      "id": "miss_183",
+      "text": "Na trybunach głęboki wydech."
+    },
+    {
+      "id": "miss_184",
+      "text": "Bezpieczny strzał dla obu stron."
+    },
+    {
+      "id": "miss_185",
+      "text": "Tak się odgania komary na bogato."
+    },
+    {
+      "id": "miss_186",
+      "text": "Tym razem wiatr wiał w poprzek mózgu."
+    },
+    {
+      "id": "miss_187",
+      "text": "Rybak stracił grunt. I robaka."
+    },
+    {
+      "id": "miss_188",
+      "text": "Skośne podanie do nikogo."
+    },
+    {
+      "id": "miss_189",
+      "text": "Załoga wroga zdążyła zrobić paznokcie."
+    },
+    {
+      "id": "miss_190",
+      "text": "Wykryto brak jakiegokolwiek zagrożenia."
+    },
+    {
+      "id": "miss_191",
+      "text": "Kurwa, znowu będę tłumaczył ministrowi."
+    },
+    {
+      "id": "miss_192",
+      "text": "Torpeda napisała, że woli zostać koleżanką."
+    },
+    {
+      "id": "miss_193",
+      "text": "Gramy na czas czy na przypał?"
+    },
+    {
+      "id": "miss_194",
+      "text": "Huk był za trzy punkty."
+    },
+    {
+      "id": "miss_195",
+      "text": "Fala meksykańska. Z Bałtyku."
+    },
+    {
+      "id": "miss_196",
+      "text": "Pocisk poszedł w długą. Bardzo długą."
+    },
+    {
+      "id": "miss_197",
+      "text": "Plan był dobry do momentu strzału."
+    },
+    {
+      "id": "miss_198",
+      "text": "Bałtyk zablokował twój numer."
+    },
+    {
+      "id": "miss_199",
+      "text": "A teraz udajemy, że to ćwiczenia."
+    },
+    {
+      "id": "miss_200",
+      "text": "Wylądował w basenie z kulkami."
+    },
+    {
+      "id": "miss_201",
+      "text": "Wędka cała. Robak wyparował."
+    },
+    {
+      "id": "miss_202",
+      "text": "Żadna jednostka nie poczuła się urażona."
+    },
+    {
+      "id": "miss_203",
+      "text": "Trafiłeś w martwą strefę intelektu."
+    },
+    {
+      "id": "miss_204",
+      "text": "Na Helu wyskoczyły korki."
+    },
+    {
+      "id": "miss_205",
+      "text": "Mamy kontakt! Z dnem, niestety."
+    },
+    {
+      "id": "miss_206",
+      "text": "Pocisk dopłynął na zakupy do Szwecji."
+    },
+    {
+      "id": "miss_207",
+      "text": "Aż mi się odpiął order."
+    },
+    {
+      "id": "miss_208",
+      "text": "Celownik zrobiony z rolki po srajtaśmie."
+    },
+    {
+      "id": "miss_209",
+      "text": "Rybom włączyły się poduszki powietrzne."
+    },
+    {
+      "id": "miss_210",
+      "text": "Ktoś tu zdawał balistykę zdalnie."
+    },
+    {
+      "id": "miss_211",
+      "text": "Dobra. O tym w domu ani słowa."
+    },
+    {
+      "id": "miss_212",
+      "text": "Gratuluję trafienia w stan skupienia."
+    },
+    {
+      "id": "miss_213",
+      "text": "Woda na młyn przeciwnika."
+    },
+    {
+      "id": "miss_214",
+      "text": "Ten strzał ma prawo do adwokata."
+    },
+    {
+      "id": "miss_215",
+      "text": "Spokojnie, perspektywa w telewizji przekłamuje."
+    },
+    {
+      "id": "miss_216",
+      "text": "To był piękny okres bez porażek. Minął."
+    },
+    {
+      "id": "miss_217",
+      "text": "Kierunek dobry. Morze pomylone."
+    },
+    {
+      "id": "miss_218",
+      "text": "W tym sektorze jest tylko mój rozwód."
+    },
+    {
+      "id": "miss_219",
+      "text": "Płynie twój pocisk. Machaj."
+    },
+    {
+      "id": "miss_220",
+      "text": "Mewa nawet nie wyjęła frytki z dzioba."
+    },
+    {
+      "id": "miss_221",
+      "text": "Ale przysolił! Aż mniej słodka woda."
+    },
+    {
+      "id": "miss_222",
+      "text": "Flądra płaska. Teraz jeszcze bardziej."
+    },
+    {
+      "id": "miss_223",
+      "text": "Proszę oddychać i celować osobno."
+    },
+    {
+      "id": "miss_224",
+      "text": "Cel na dwunastej. Strzał w czwartek."
+    },
+    {
+      "id": "miss_225",
+      "text": "Widzę ogromny potencjał do siedzenia."
+    },
+    {
+      "id": "miss_226",
+      "text": "Czemu strzelamy w logo sponsora?"
+    },
+    {
+      "id": "miss_227",
+      "text": "W tym miejscu kończy się mapa."
+    },
+    {
+      "id": "miss_228",
+      "text": "Musiałeś akurat w moją bojkę?"
+    },
+    {
+      "id": "miss_229",
+      "text": "Nawet prąd morski stanął z wrażenia."
+    },
+    {
+      "id": "miss_230",
+      "text": "Szanowni widzowie, można już patrzeć."
+    },
+    {
+      "id": "miss_231",
+      "text": "Cysterna z wódką nadal płynie."
+    },
+    {
+      "id": "miss_232",
+      "text": "Zabiłeś klimat na plaży dla seniorów."
+    },
+    {
+      "id": "miss_233",
+      "text": "Taki strzał powinien być na receptę."
+    },
+    {
+      "id": "miss_234",
+      "text": "To nie ten kwadrat, Picasso."
+    },
+    {
+      "id": "miss_235",
+      "text": "Pocisk spotkał się z odmową."
+    },
+    {
+      "id": "miss_236",
+      "text": "Kurs kolizyjny z własną godnością."
+    },
+    {
+      "id": "miss_237",
+      "text": "Rykoszet od rzeczywistości."
+    },
+    {
+      "id": "miss_238",
+      "text": "O, i teraz jest przypływ."
+    },
+    {
+      "id": "miss_239",
+      "text": "Kormoran wypuścił śniadanie obiema stronami."
+    },
+    {
+      "id": "miss_240",
+      "text": "Wycieram okulary, bo nie dowierzam."
+    },
+    {
+      "id": "miss_241",
+      "text": "Bałtyk przyjął na klatę."
+    },
+    {
+      "id": "miss_242",
+      "text": "Ten śledź miał dzisiaj obronę."
+    },
+    {
+      "id": "miss_243",
+      "text": "To była mina. Moja, po strzale."
+    },
+    {
+      "id": "miss_244",
+      "text": "Wysyłam ekipę po twoje wyczucie."
+    },
+    {
+      "id": "miss_245",
+      "text": "Za tyle pieniędzy można było chlać."
+    },
+    {
+      "id": "miss_246",
+      "text": "Sędzia dolicza pół litra."
+    },
+    {
+      "id": "miss_247",
+      "text": "Krótkie podsumowanie. Ja pierdolę."
+    },
+    {
+      "id": "miss_248",
+      "text": "Wstyd od morza aż do Tatr."
+    },
+    {
+      "id": "miss_249",
+      "text": "Tu był okręt. W czasie wojny."
+    },
+    {
+      "id": "miss_250",
+      "text": "Warto było wstać, żeby tego nie zobaczyć."
+    },
+    {
+      "id": "miss_251",
+      "text": "Ktoś zamawiał jacuzzi na otwartym morzu?"
+    },
+    {
+      "id": "miss_252",
+      "text": "Krab już zbiera zeznania."
+    },
+    {
+      "id": "miss_253",
+      "text": "Nawet focze gówno ominąłeś."
+    },
+    {
+      "id": "miss_254",
+      "text": "Mierzył długo. Na oko widać czemu."
+    },
+    {
+      "id": "miss_255",
+      "text": "To miało być tu czy chuj wie gdzie?"
+    },
+    {
+      "id": "miss_256",
+      "text": "Pozycja spalona, torpeda niewinna."
+    },
+    {
+      "id": "miss_257",
+      "text": "Tego się nie da odwidzieć."
+    },
+    {
+      "id": "miss_258",
+      "text": "Strzał doszedł do siebie pod Bornholmem."
+    },
+    {
+      "id": "miss_259",
+      "text": "Za linią boczną płacze trener."
+    },
+    {
+      "id": "miss_260",
+      "text": "I znowu środek Bałtyku ma zawał."
+    },
+    {
+      "id": "miss_261",
+      "text": "Ostrzał celowo niecelny. Rozumiem."
+    },
+    {
+      "id": "miss_262",
+      "text": "Mocne uderzenie w lokalną gastronomię."
+    },
+    {
+      "id": "miss_263",
+      "text": "Dorsz po tym ma lęk wysokości."
+    },
+    {
+      "id": "miss_264",
+      "text": "Żadna jednostka nie odniosła wrażenia."
+    },
+    {
+      "id": "miss_265",
+      "text": "Mamy pierwszą dziurę w budżecie."
+    },
+    {
+      "id": "miss_266",
+      "text": "Ryby leżą brzuchami do góry. Ze śmiechu."
+    },
+    {
+      "id": "miss_267",
+      "text": "Nie uratuje tego nawet montaż."
+    },
+    {
+      "id": "miss_268",
+      "text": "Gdynia wycofuje patronat."
+    },
+    {
+      "id": "miss_269",
+      "text": "Tę akcję obejrzy prokurator."
+    },
+    {
+      "id": "miss_270",
+      "text": "Umiesz w ogóle w kratki?"
+    },
+    {
+      "id": "miss_271",
+      "text": "Marynarzom wroga ostygła herbata ze śmiechu."
+    },
+    {
+      "id": "miss_272",
+      "text": "Ławica wykonuje gest Kozakiewicza."
+    },
+    {
+      "id": "miss_273",
+      "text": "Kurwa mać, przecież pokazywałem palcem!"
+    },
+    {
+      "id": "miss_274",
+      "text": "Boję się zapytać, gdzie mierzyłeś."
+    },
+    {
+      "id": "miss_275",
+      "text": "Zielone światło do zmiany zawodu."
+    },
+    {
+      "id": "miss_276",
+      "text": "Za taki strzał jest darmowy alkomat."
+    },
+    {
+      "id": "miss_277",
+      "text": "Nikt nie ucierpiał oprócz kibiców."
+    },
+    {
+      "id": "miss_278",
+      "text": "W dwumeczu z wodą nadal remis."
+    },
+    {
+      "id": "miss_279",
+      "text": "Zabrakło precyzji i jakichkolwiek podstaw."
+    },
+    {
+      "id": "miss_280",
+      "text": "Nie widać dna tej formy."
+    },
+    {
+      "id": "miss_281",
+      "text": "Rzut rożny dla Mielna."
+    },
+    {
+      "id": "miss_282",
+      "text": "Centrala pyta, czy strzela już dorosły."
+    },
+    {
+      "id": "miss_283",
+      "text": "Pod powierzchnią słychać oklaski płetw."
+    },
+    {
+      "id": "miss_284",
+      "text": "Przez sekundę wierzyłem. Przeszło."
+    },
+    {
+      "id": "miss_285",
+      "text": "Ładunek wybuchł w polu karnym dorsza."
+    },
+    {
+      "id": "miss_286",
+      "text": "Matko boska, on za to bierze pensję."
+    },
+    {
+      "id": "miss_287",
+      "text": "Śmiertelnie postrzelona została cisza."
+    },
+    {
+      "id": "miss_288",
+      "text": "Tu tylko pływał rachunek za frytki."
+    },
+    {
+      "id": "miss_289",
+      "text": "Sztab zarządza przerwę na płacz."
+    },
+    {
+      "id": "miss_290",
+      "text": "Sportowo dno, geograficznie też."
+    },
+    {
+      "id": "miss_291",
+      "text": "Kula w płot. Płot w morzu."
+    },
+    {
+      "id": "miss_292",
+      "text": "Ktoś na promie dostał falą w gofra."
+    },
+    {
+      "id": "miss_293",
+      "text": "Trafiłeś w wakacje all inclusive."
+    },
+    {
+      "id": "miss_294",
+      "text": "Prędkość świetna. Adres z dupy."
+    },
+    {
+      "id": "miss_295",
+      "text": "Pocisk pojechał szukać siebie."
+    },
+    {
+      "id": "miss_296",
+      "text": "Na szczęście nikt tego nie transmituje. O, kurwa."
+    },
+    {
+      "id": "miss_297",
+      "text": "Z tej strony to ja jestem."
+    },
+    {
+      "id": "miss_298",
+      "text": "Pani w kasie źle nabiła współrzędne."
+    },
+    {
+      "id": "miss_299",
+      "text": "No to wracamy do samouczka."
+    },
+    {
+      "id": "miss_300",
+      "text": "W morzu możliwości wybrał wodę."
+    },
+    {
+      "id": "miss_301",
+      "text": "Taniec godowy szprota brutalnie przerwany."
+    },
+    {
+      "id": "miss_302",
+      "text": "Zsunął się palec czy całe życie?"
+    },
+    {
+      "id": "miss_303",
+      "text": "Trafione zejście numer czterdzieści siedem."
+    },
+    {
+      "id": "miss_304",
+      "text": "Odwołuję rezerwację na fetę."
+    },
+    {
+      "id": "miss_305",
+      "text": "Radiotelegrafista nadał właśnie iks de."
+    },
+    {
+      "id": "miss_306",
+      "text": "Ratownik zdjął gwizdek i wyszedł."
+    },
+    {
+      "id": "miss_307",
+      "text": "Tak daleko jeszcze nie byłeś od sukcesu."
+    },
+    {
+      "id": "miss_308",
+      "text": "To była sonda. Zgubiła zasięg."
+    },
+    {
+      "id": "miss_309",
+      "text": "Otworzył ogień, zamknął temat awansu."
+    },
+    {
+      "id": "miss_310",
+      "text": "Wszystkie drogi prowadzą obok."
+    },
+    {
+      "id": "miss_311",
+      "text": "Admirale, to mucha na ekranie."
+    },
+    {
+      "id": "miss_312",
+      "text": "Proszę wyjąć lufę z dupy."
+    },
+    {
+      "id": "miss_313",
+      "text": "W protokole wpiszę silny wiatr."
+    },
+    {
+      "id": "miss_314",
+      "text": "Pole trafione, boisko pomylone."
+    },
+    {
+      "id": "miss_315",
+      "text": "Trafiłeś tam, gdzie ja mam tę robotę."
+    },
+    {
+      "id": "miss_316",
+      "text": "Parę centymetrów. Na globusie."
+    },
+    {
+      "id": "miss_317",
+      "text": "Delfin musi teraz chodzić na terapię."
+    },
+    {
+      "id": "miss_318",
+      "text": "Nie tak się robi wodę gazowaną."
+    },
+    {
+      "id": "miss_319",
+      "text": "Mam ci narysować jebany statek?"
+    },
+    {
+      "id": "miss_320",
+      "text": "Morze nie przyznaje się do znajomości."
+    },
+    {
+      "id": "miss_321",
+      "text": "Ktoś w Łebie dostał w łeb."
+    },
+    {
+      "id": "miss_322",
+      "text": "Utonęła prowizja od sprzedaży."
+    },
+    {
+      "id": "miss_323",
+      "text": "Sędzia prosi, żeby nie kopać leżącej wody."
+    },
+    {
+      "id": "miss_324",
+      "text": "Oddaj stopień i weź numerek."
+    },
+    {
+      "id": "miss_325",
+      "text": "Przeciwnik pyta, kiedy będzie niebezpiecznie."
+    },
+    {
+      "id": "miss_326",
+      "text": "Nawet moja była dawała celniejsze sygnały."
+    },
+    {
+      "id": "miss_327",
+      "text": "Rozrzut jak po kebabie z dworca."
+    },
+    {
+      "id": "miss_328",
+      "text": "Torpeda wróciła z pamiątkowym magnesem."
+    },
+    {
+      "id": "miss_329",
+      "text": "Okrętu brak. Jest sinica."
+    },
+    {
+      "id": "miss_330",
+      "text": "Wynik tego badania jest ujemny."
+    },
+    {
+      "id": "miss_331",
+      "text": "Kibice wstają. Idą do domu."
+    },
+    {
+      "id": "miss_332",
+      "text": "No i poszedł przelew w błoto."
+    },
+    {
+      "id": "miss_333",
+      "text": "To teraz strzel w to drugie morze."
+    },
+    {
+      "id": "miss_334",
+      "text": "Zakwitła woda, zwiędła nadzieja."
+    },
+    {
+      "id": "miss_335",
+      "text": "Kierownik zmiany udaje, że śpi."
+    },
+    {
+      "id": "miss_336",
+      "text": "Nadano ci pseudonim Daleko."
+    },
+    {
+      "id": "miss_337",
+      "text": "Kurs na przypał utrzymany."
+    },
+    {
+      "id": "miss_338",
+      "text": "Panie, tam nawet internetu nie ma."
+    },
+    {
+      "id": "miss_339",
+      "text": "Ktoś odbezpieczył idiotę."
+    },
+    {
+      "id": "miss_340",
+      "text": "Wyślijmy następny listem poleconym."
+    },
+    {
+      "id": "miss_341",
+      "text": "Dostał krab. W dodatku sztuczny."
+    },
+    {
+      "id": "miss_342",
+      "text": "Okręt komentuje krótkim ha ha."
+    },
+    {
+      "id": "miss_343",
+      "text": "Strzał sponsorowany przez związek wędkarzy."
+    },
+    {
+      "id": "miss_344",
+      "text": "Bąbelki są. Sukcesu brak."
+    },
+    {
+      "id": "miss_345",
+      "text": "Morze cofa się z zażenowania."
+    },
+    {
+      "id": "miss_346",
+      "text": "Nikt tak pięknie nie marnuje pieniędzy."
+    },
+    {
+      "id": "miss_347",
+      "text": "Aż torpeda spytała, czy na pewno."
+    },
+    {
+      "id": "miss_348",
+      "text": "Wyłącz tryb samolotowy w głowie."
+    },
+    {
+      "id": "miss_349",
+      "text": "Przeleciało obok jak termin raty."
+    },
+    {
+      "id": "miss_350",
+      "text": "Proponuję następny strzał oddać komuś."
+    },
+    {
+      "id": "miss_351",
+      "text": "I poszło w pizdu kieszonkowe całej floty."
+    },
+    {
+      "id": "miss_352",
+      "text": "Admirale, na mapie północ jest u góry."
+    },
+    {
+      "id": "miss_353",
+      "text": "Dobra próba dla kogoś bez rąk do pracy."
+    },
+    {
+      "id": "miss_354",
+      "text": "Nie trafiłbyś w poniedziałek po niedzieli."
+    },
+    {
+      "id": "miss_355",
+      "text": "Łowiłeś coś? Oprócz wpierdolu?"
+    },
+    {
+      "id": "miss_356",
+      "text": "Znowu amunicja poszła na erasmusa."
+    },
+    {
+      "id": "miss_357",
+      "text": "Zahaczyło o strefę czasową."
+    },
+    {
+      "id": "miss_358",
+      "text": "Koniec transmisji dla ludzi o słabych nerwach."
+    },
+    {
+      "id": "miss_359",
+      "text": "Prosto do kuchni smażalni Pod Sieją."
+    },
+    {
+      "id": "miss_360",
+      "text": "To jest ostrzał czy podlewanie?"
+    },
+    {
+      "id": "miss_361",
+      "text": "Słyszeliśmy plusk. Wolelibyśmy krzyk."
+    },
+    {
+      "id": "miss_362",
+      "text": "Jak ktoś pyta, to ja nie znam."
+    },
+    {
+      "id": "miss_363",
+      "text": "Piłka nadal w grze, tylko po co?"
+    },
+    {
+      "id": "miss_364",
+      "text": "Okręt nawet nie wie, że gra."
+    },
+    {
+      "id": "miss_365",
+      "text": "Tu był cel na zdjęciach satelitarnych dziadka."
+    },
+    {
+      "id": "miss_366",
+      "text": "W kiosku zabrakło map z obrazkami."
+    },
+    {
+      "id": "miss_367",
+      "text": "Woda ubita na sztywno."
+    },
+    {
+      "id": "miss_368",
+      "text": "Po tym strzale zdejmujemy nazwiska z koszulek."
+    },
+    {
+      "id": "miss_369",
+      "text": "Pięknie wyminął wszystkich obrońców. I cel."
+    },
+    {
+      "id": "miss_370",
+      "text": "Skuteczność jak tabletki na powiększenie."
+    },
+    {
+      "id": "miss_371",
+      "text": "Gorzej już tylko z karnego."
+    },
+    {
+      "id": "miss_372",
+      "text": "Dziurę w wodzie trzeba teraz załatać."
+    },
+    {
+      "id": "miss_373",
+      "text": "Cierpliwość dobra rzecz. Moja się skończyła."
+    },
+    {
+      "id": "miss_374",
+      "text": "Pocisk minął nawet miejsce zbiórki."
+    },
+    {
+      "id": "miss_375",
+      "text": "To chyba miało być dośrodkowanie."
+    },
+    {
+      "id": "miss_376",
+      "text": "Jeden zero dla grawitacji."
+    },
+    {
+      "id": "miss_377",
+      "text": "Czyj to pomysł z lornetką do tyłu?"
+    },
+    {
+      "id": "miss_378",
+      "text": "W pobliżu jedynie zimny kebab."
+    },
+    {
+      "id": "miss_379",
+      "text": "Ja tu widzę materiał na ławkę."
+    },
+    {
+      "id": "miss_380",
+      "text": "Woda właśnie dostała niebieską kartkę."
+    },
+    {
+      "id": "miss_381",
+      "text": "Dziękuję za ten pokaz bezradności."
+    },
+    {
+      "id": "miss_382",
+      "text": "Ryba się śmieje. Dosłownie zębami."
+    },
+    {
+      "id": "miss_383",
+      "text": "Z prawej pusto, z lewej też chuj."
+    },
+    {
+      "id": "miss_384",
+      "text": "Pierwszy kontakt z celownikiem boli."
+    },
+    {
+      "id": "miss_385",
+      "text": "Strzał po ziemi. W grze morskiej."
+    },
+    {
+      "id": "miss_386",
+      "text": "Sędzia nie widział. Zazdroszczę."
+    },
+    {
+      "id": "miss_387",
+      "text": "Ktoś przedobrzył z kalibracją promili."
+    },
+    {
+      "id": "miss_388",
+      "text": "Pocisk zostanie odebrany w dni robocze."
+    },
+    {
+      "id": "miss_389",
+      "text": "Sektor dla gości pozostał suchy."
+    },
+    {
+      "id": "miss_390",
+      "text": "Chuj wie gdzie, ale z rozmachem."
+    },
+    {
+      "id": "miss_391",
+      "text": "W tej wodzie to ja nogi moczyłem."
+    },
+    {
+      "id": "miss_392",
+      "text": "Długo ćwiczyli tę stratę."
+    },
+    {
+      "id": "miss_393",
+      "text": "Pocisk wyruszył po lepsze jutro."
+    },
+    {
+      "id": "miss_394",
+      "text": "Przeciwnik ziewnął do mikrofonu."
+    },
+    {
+      "id": "miss_395",
+      "text": "Weźcie go odsunąć od guzików."
+    },
+    {
+      "id": "miss_396",
+      "text": "Tylko bez płaczu nad rozlaną wodą."
+    },
+    {
+      "id": "miss_397",
+      "text": "Tę akcję sponsoruje słowo „prawie”."
+    },
+    {
+      "id": "miss_398",
+      "text": "Osiągnięto strategiczne nic."
+    },
+    {
+      "id": "miss_399",
+      "text": "Ale poszło bokiem, jak po maślance!"
+    },
+    {
+      "id": "miss_400",
+      "text": "Daj znać, kiedy zaczniesz na serio."
+    },
+    {
+      "id": "miss_401",
+      "text": "Brawo, zajebałeś śledzia."
+    },
+    {
+      "id": "miss_402",
+      "text": "Celność polskiej reprezentacji."
+    },
+    {
+      "id": "miss_403",
+      "text": "Posejdon prosi, żebyś przestał."
+    },
+    {
+      "id": "miss_404",
+      "text": "To był strzał ostrzegawczy. Podobno."
     }
   ],
   "hit": [
@@ -521,6 +1857,858 @@
     {
       "id": "hit_060",
       "text": "Dostali po blasze. Ładuj następny!"
+    },
+    {
+      "id": "hit_061",
+      "text": "O Jezu, ale mu siadło!"
+    },
+    {
+      "id": "hit_062",
+      "text": "Za takie coś się dzwoni po ojca."
+    },
+    {
+      "id": "hit_063",
+      "text": "Weszło jak dzik w kukurydzę!"
+    },
+    {
+      "id": "hit_064",
+      "text": "Kurwa, w samą jadalnię!"
+    },
+    {
+      "id": "hit_065",
+      "text": "Na mostku zaczęli mówić prawdę."
+    },
+    {
+      "id": "hit_066",
+      "text": "I jest dziura na świat!"
+    },
+    {
+      "id": "hit_067",
+      "text": "Woda wdarła się bez pukania."
+    },
+    {
+      "id": "hit_068",
+      "text": "Słyszę bardzo drogie odgłosy."
+    },
+    {
+      "id": "hit_069",
+      "text": "Przepiękna robota! Powtórzyć!"
+    },
+    {
+      "id": "hit_070",
+      "text": "Tak się kasuje bilety na prom!"
+    },
+    {
+      "id": "hit_071",
+      "text": "Centymetr w lewo i po sraczu."
+    },
+    {
+      "id": "hit_072",
+      "text": "Pękło coś, czego nie mamy na stanie."
+    },
+    {
+      "id": "hit_073",
+      "text": "Cała burta na twarzy bosmana."
+    },
+    {
+      "id": "hit_074",
+      "text": "Panie, to się wyklepie. Pod wodą."
+    },
+    {
+      "id": "hit_075",
+      "text": "Trafił! Aż przestałem żuć!"
+    },
+    {
+      "id": "hit_076",
+      "text": "Załoga przechodzi na mokrą karmę."
+    },
+    {
+      "id": "hit_077",
+      "text": "Połowa okrętu już po drugiej stronie."
+    },
+    {
+      "id": "hit_078",
+      "text": "Ależ przykurwił z pierwszej piłki!"
+    },
+    {
+      "id": "hit_079",
+      "text": "Sprzątaczka rzuciła mopem w kapitana."
+    },
+    {
+      "id": "hit_080",
+      "text": "Chyba rozjebałeś im klimatyzację."
+    },
+    {
+      "id": "hit_081",
+      "text": "Pali się! Ktoś ma kiełbaski?"
+    },
+    {
+      "id": "hit_082",
+      "text": "Na pokładzie taniec z wiadrami."
+    },
+    {
+      "id": "hit_083",
+      "text": "Piękne wejście między żebra!"
+    },
+    {
+      "id": "hit_084",
+      "text": "Wszyscy cali? To popraw!"
+    },
+    {
+      "id": "hit_085",
+      "text": "Opadła szczęka. Razem z kotwicą."
+    },
+    {
+      "id": "hit_086",
+      "text": "Wszedł jak komornik o szóstej!"
+    },
+    {
+      "id": "hit_087",
+      "text": "Ależ on to wymacał!"
+    },
+    {
+      "id": "hit_088",
+      "text": "Wybiło im okno transferowe."
+    },
+    {
+      "id": "hit_089",
+      "text": "Woda zajmuje miejsce przy oknie."
+    },
+    {
+      "id": "hit_090",
+      "text": "Proszę państwa, to się nagrywa?!"
+    },
+    {
+      "id": "hit_091",
+      "text": "Będzie potrzebna grubsza taśma."
+    },
+    {
+      "id": "hit_092",
+      "text": "Przeciwnik zadzwonił do mamy."
+    },
+    {
+      "id": "hit_093",
+      "text": "Zrobiłeś im balkon francuski."
+    },
+    {
+      "id": "hit_094",
+      "text": "No i po remoncie, kurwa!"
+    },
+    {
+      "id": "hit_095",
+      "text": "Załoga wyciąga ryż do telefonów."
+    },
+    {
+      "id": "hit_096",
+      "text": "Tym razem zabolało nawet mnie."
+    },
+    {
+      "id": "hit_097",
+      "text": "Spod pokładu widać już niebo."
+    },
+    {
+      "id": "hit_098",
+      "text": "Rozjebana szafa z nagrodami."
+    },
+    {
+      "id": "hit_099",
+      "text": "Jest stempel na burcie!"
+    },
+    {
+      "id": "hit_100",
+      "text": "Ktoś tam właśnie poznał Boga."
+    },
+    {
+      "id": "hit_101",
+      "text": "To idzie na skrót meczu!"
+    },
+    {
+      "id": "hit_102",
+      "text": "Co za strzał, co za skurczybyk!"
+    },
+    {
+      "id": "hit_103",
+      "text": "Otwarta kuchnia, otwarta burta."
+    },
+    {
+      "id": "hit_104",
+      "text": "Po tym strzale będą nosić nazwisko panieńskie."
+    },
+    {
+      "id": "hit_105",
+      "text": "Dostali tak, że im wyskoczył język polski."
+    },
+    {
+      "id": "hit_106",
+      "text": "Wpadło między zupę a drugie."
+    },
+    {
+      "id": "hit_107",
+      "text": "Sprawdźcie, czy bosman ma obie brwi!"
+    },
+    {
+      "id": "hit_108",
+      "text": "Zaczęło się wielkie łatanie dupą."
+    },
+    {
+      "id": "hit_109",
+      "text": "Woda wchodzi na salony!"
+    },
+    {
+      "id": "hit_110",
+      "text": "O kurwa, ale karambol!"
+    },
+    {
+      "id": "hit_111",
+      "text": "Gratulacje, masz przejście do półfinału."
+    },
+    {
+      "id": "hit_112",
+      "text": "Na pokładzie milion małych śrubek."
+    },
+    {
+      "id": "hit_113",
+      "text": "Pół masztu wyszło z kadru."
+    },
+    {
+      "id": "hit_114",
+      "text": "Czy to krzyk? Tak, to krzyk!"
+    },
+    {
+      "id": "hit_115",
+      "text": "Leci tynk z admiralskiej kajuty."
+    },
+    {
+      "id": "hit_116",
+      "text": "Uła! To będzie w wiadomościach."
+    },
+    {
+      "id": "hit_117",
+      "text": "Nie zdążyli schować bigosu."
+    },
+    {
+      "id": "hit_118",
+      "text": "Skarpetki już do wykręcenia."
+    },
+    {
+      "id": "hit_119",
+      "text": "Podał w tempo, prosto w mordę!"
+    },
+    {
+      "id": "hit_120",
+      "text": "Poszło po lakierze i godności."
+    },
+    {
+      "id": "hit_121",
+      "text": "Brakuje tylko podpisu rzeczoznawcy."
+    },
+    {
+      "id": "hit_122",
+      "text": "Nie no, za to jest czerwona!"
+    },
+    {
+      "id": "hit_123",
+      "text": "Zęby kapitana zmieniły szyk."
+    },
+    {
+      "id": "hit_124",
+      "text": "Wszyscy z kadry na basen!"
+    },
+    {
+      "id": "hit_125",
+      "text": "Ładuje w burtę na pełnej kurwie!"
+    },
+    {
+      "id": "hit_126",
+      "text": "Burta z opcją przeciągu."
+    },
+    {
+      "id": "hit_127",
+      "text": "Nikt już nie pyta o zwrot zaliczki."
+    },
+    {
+      "id": "hit_128",
+      "text": "Gwizdek utknął sędziemu w gardle."
+    },
+    {
+      "id": "hit_129",
+      "text": "Strzał w samo zaplecze sanitarne!"
+    },
+    {
+      "id": "hit_130",
+      "text": "Zawodnik uderzył ze złym zamiarem."
+    },
+    {
+      "id": "hit_131",
+      "text": "Mamy przeciek z szatni!"
+    },
+    {
+      "id": "hit_132",
+      "text": "Kurwa, przez ścianę na wylot!"
+    },
+    {
+      "id": "hit_133",
+      "text": "Zapasowe majtki do centrali!"
+    },
+    {
+      "id": "hit_134",
+      "text": "Uderzenie godne rodzinnej kłótni."
+    },
+    {
+      "id": "hit_135",
+      "text": "Szkutnik kupuje właśnie nowe audi."
+    },
+    {
+      "id": "hit_136",
+      "text": "Woda grzeje się do wejścia."
+    },
+    {
+      "id": "hit_137",
+      "text": "Dostał w dupę, jeszcze pływa!"
+    },
+    {
+      "id": "hit_138",
+      "text": "Załoga gubi hasło do pompy."
+    },
+    {
+      "id": "hit_139",
+      "text": "Pokład drugi melduje pokład pierwszy."
+    },
+    {
+      "id": "hit_140",
+      "text": "To był piękny kawał okrętu."
+    },
+    {
+      "id": "hit_141",
+      "text": "Klamkę wyrwało razem z drzwiami!"
+    },
+    {
+      "id": "hit_142",
+      "text": "Przybyło metrów kwadratowych tarasu."
+    },
+    {
+      "id": "hit_143",
+      "text": "Mam ciary aż po kalosze."
+    },
+    {
+      "id": "hit_144",
+      "text": "Ależ on ma dziś palec!"
+    },
+    {
+      "id": "hit_145",
+      "text": "Torpeda weszła do grupy rodzinnej."
+    },
+    {
+      "id": "hit_146",
+      "text": "Pękła rura z morale."
+    },
+    {
+      "id": "hit_147",
+      "text": "Dostali w najczulszy punkt regulaminu."
+    },
+    {
+      "id": "hit_148",
+      "text": "Załoga żre już na stojąco."
+    },
+    {
+      "id": "hit_149",
+      "text": "Księgowa upadła przy telefonie."
+    },
+    {
+      "id": "hit_150",
+      "text": "To było warte każdej złotówki!"
+    },
+    {
+      "id": "hit_151",
+      "text": "Kurwa, w sam środek imprezy!"
+    },
+    {
+      "id": "hit_152",
+      "text": "Na mostku poszły w ruch różańce."
+    },
+    {
+      "id": "hit_153",
+      "text": "Gasić wodą! A, już leci."
+    },
+    {
+      "id": "hit_154",
+      "text": "Woda wchodzi, szczury wychodzą."
+    },
+    {
+      "id": "hit_155",
+      "text": "Słyszeliśmy chrupnięcie. Ładne."
+    },
+    {
+      "id": "hit_156",
+      "text": "Taki strzał kończy znajomości!"
+    },
+    {
+      "id": "hit_157",
+      "text": "Rozjebał im skrzynkę z narzędziami."
+    },
+    {
+      "id": "hit_158",
+      "text": "Marynarze szukają suchego chleba."
+    },
+    {
+      "id": "hit_159",
+      "text": "Wrogi okręt wypuszcza konfetti z blachy."
+    },
+    {
+      "id": "hit_160",
+      "text": "To było z premedytacją. Pięknie!"
+    },
+    {
+      "id": "hit_161",
+      "text": "W mordę! Kto tu ma powtórkę?"
+    },
+    {
+      "id": "hit_162",
+      "text": "Załoga przytula się bez podtekstów."
+    },
+    {
+      "id": "hit_163",
+      "text": "Kawa admirała jest już na suficie."
+    },
+    {
+      "id": "hit_164",
+      "text": "Poszło w koszt stały!"
+    },
+    {
+      "id": "hit_165",
+      "text": "Dziura na miarę potrzeb narodu."
+    },
+    {
+      "id": "hit_166",
+      "text": "Aż mi się wąs wyprostował."
+    },
+    {
+      "id": "hit_167",
+      "text": "Wcześniejsza spłata wpierdolu!"
+    },
+    {
+      "id": "hit_168",
+      "text": "Leci uszczelka! Leci całe okno!"
+    },
+    {
+      "id": "hit_169",
+      "text": "Rywal przestał odpowiadać pełnym zdaniem."
+    },
+    {
+      "id": "hit_170",
+      "text": "Ptaszki śpiewają w głowie sternika."
+    },
+    {
+      "id": "hit_171",
+      "text": "Zatrzeszczało jak kolano po trzydziestce."
+    },
+    {
+      "id": "hit_172",
+      "text": "Burta wygląda jak po sylwestrze."
+    },
+    {
+      "id": "hit_173",
+      "text": "Przyjęte bez popitki!"
+    },
+    {
+      "id": "hit_174",
+      "text": "Przestrzelili kabinę do karaoke."
+    },
+    {
+      "id": "hit_175",
+      "text": "Okręt puścił farbę!"
+    },
+    {
+      "id": "hit_176",
+      "text": "Widać co mają na obiad."
+    },
+    {
+      "id": "hit_177",
+      "text": "Telefon z ławki. Napierdalaj dalej!"
+    },
+    {
+      "id": "hit_178",
+      "text": "Ktoś odruchowo zapiął pasy."
+    },
+    {
+      "id": "hit_179",
+      "text": "Kolego, zostaw coś dla złomiarzy."
+    },
+    {
+      "id": "hit_180",
+      "text": "Przeciwnik dostał zaproszenie na dno."
+    },
+    {
+      "id": "hit_181",
+      "text": "Cóż za precyzyjny wpierdol!"
+    },
+    {
+      "id": "hit_182",
+      "text": "Tam już nie działa gwarancja."
+    },
+    {
+      "id": "hit_183",
+      "text": "Wstrząs dotarł do bufetu."
+    },
+    {
+      "id": "hit_184",
+      "text": "Dywan w kajucie zaczął pływać."
+    },
+    {
+      "id": "hit_185",
+      "text": "Jest akcja! Jest panika!"
+    },
+    {
+      "id": "hit_186",
+      "text": "Kurwa, jak w masło z promocji!"
+    },
+    {
+      "id": "hit_187",
+      "text": "Szczury zamawiają dwie taksówki."
+    },
+    {
+      "id": "hit_188",
+      "text": "Na pokładzie obowiązuje czepek."
+    },
+    {
+      "id": "hit_189",
+      "text": "Trener przeciwnika zjadł długopis."
+    },
+    {
+      "id": "hit_190",
+      "text": "Pięknie wbił się między deski."
+    },
+    {
+      "id": "hit_191",
+      "text": "Remont generalny zaczyna się dzisiaj!"
+    },
+    {
+      "id": "hit_192",
+      "text": "Kapitan w trybie głośnomówiącym."
+    },
+    {
+      "id": "hit_193",
+      "text": "Żaden spawacz tego nie polubi."
+    },
+    {
+      "id": "hit_194",
+      "text": "Ależ dostał po hydraulice!"
+    },
+    {
+      "id": "hit_195",
+      "text": "Poszło z całej emerytury!"
+    },
+    {
+      "id": "hit_196",
+      "text": "Już wiemy, którędy uciekło ciepło."
+    },
+    {
+      "id": "hit_197",
+      "text": "To teraz strzel w to, co wystaje."
+    },
+    {
+      "id": "hit_198",
+      "text": "Na rufie słychać nieparlamentarne słowa."
+    },
+    {
+      "id": "hit_199",
+      "text": "Wybiła godzina. I uszczelka."
+    },
+    {
+      "id": "hit_200",
+      "text": "Sędzia pokazuje na dziurę!"
+    },
+    {
+      "id": "hit_201",
+      "text": "Prawidłowo. Zepsułeś cudzą rzecz."
+    },
+    {
+      "id": "hit_202",
+      "text": "Mamy przebicie do ligi mistrzów!"
+    },
+    {
+      "id": "hit_203",
+      "text": "Oni tam mieli świeżo malowane."
+    },
+    {
+      "id": "hit_204",
+      "text": "Załoga rozbiera szafę na opał."
+    },
+    {
+      "id": "hit_205",
+      "text": "Sąsiad zza burty właśnie wstał."
+    },
+    {
+      "id": "hit_206",
+      "text": "To nie był puk. To był jeb!"
+    },
+    {
+      "id": "hit_207",
+      "text": "Udało się przerwać zebranie zarządu."
+    },
+    {
+      "id": "hit_208",
+      "text": "Skutecznie doręczono przesyłkę."
+    },
+    {
+      "id": "hit_209",
+      "text": "Jeszcze się trzyma na słowo honoru."
+    },
+    {
+      "id": "hit_210",
+      "text": "Jak on to wcisnął, ja pierdolę!"
+    },
+    {
+      "id": "hit_211",
+      "text": "Działo mówi dobranoc załodze!"
+    },
+    {
+      "id": "hit_212",
+      "text": "W tym miejscu będzie zejście do morza."
+    },
+    {
+      "id": "hit_213",
+      "text": "To jest ten słynny mokry sen."
+    },
+    {
+      "id": "hit_214",
+      "text": "O, i teraz mają widok na wodę."
+    },
+    {
+      "id": "hit_215",
+      "text": "Kawał blachy wylądował u komentatorów."
+    },
+    {
+      "id": "hit_216",
+      "text": "Właśnie się otworzył sezon kąpielowy!"
+    },
+    {
+      "id": "hit_217",
+      "text": "Kapitan sprawdza okres próbny."
+    },
+    {
+      "id": "hit_218",
+      "text": "Chciałem powiedzieć spokojnie. Chuj z tym!"
+    },
+    {
+      "id": "hit_219",
+      "text": "Okręt zmienił geometrię kół."
+    },
+    {
+      "id": "hit_220",
+      "text": "Trafił między „o” a „kurwa”!"
+    },
+    {
+      "id": "hit_221",
+      "text": "Żagiel wleciał do sypialni!"
+    },
+    {
+      "id": "hit_222",
+      "text": "Ktoś odkręcił Bałtyk na maksa."
+    },
+    {
+      "id": "hit_223",
+      "text": "Pękł kadłub, pękły lody!"
+    },
+    {
+      "id": "hit_224",
+      "text": "Ładne zagranie na aferę."
+    },
+    {
+      "id": "hit_225",
+      "text": "Ile za taką dziurę w Warszawie?"
+    },
+    {
+      "id": "hit_226",
+      "text": "Celnie jak matka kapciem!"
+    },
+    {
+      "id": "hit_227",
+      "text": "Leci sygnał do teściowej po ręczniki."
+    },
+    {
+      "id": "hit_228",
+      "text": "W kajutach już woda po jaja."
+    },
+    {
+      "id": "hit_229",
+      "text": "Łup! I przegląd nieważny."
+    },
+    {
+      "id": "hit_230",
+      "text": "Obrona nie miała nic do gadania!"
+    },
+    {
+      "id": "hit_231",
+      "text": "Ratownik patrzy na zegarek i klnie."
+    },
+    {
+      "id": "hit_232",
+      "text": "Trafiony! Dawaj w drugi pośladek!"
+    },
+    {
+      "id": "hit_233",
+      "text": "Mokra robota w świetle dnia."
+    },
+    {
+      "id": "hit_234",
+      "text": "Ale tam poszła wiązanka!"
+    },
+    {
+      "id": "hit_235",
+      "text": "Ktoś będzie spał na balkonie."
+    },
+    {
+      "id": "hit_236",
+      "text": "Defensywa w kawałkach jak feta."
+    },
+    {
+      "id": "hit_237",
+      "text": "Wynik idzie w górę, oni w dół."
+    },
+    {
+      "id": "hit_238",
+      "text": "Zasłużone lanie po kadłubie."
+    },
+    {
+      "id": "hit_239",
+      "text": "Teraz to jest obiekt do adaptacji."
+    },
+    {
+      "id": "hit_240",
+      "text": "Drewno trzeszczy, widownia ryczy!"
+    },
+    {
+      "id": "hit_241",
+      "text": "Aż się cofnąłem z krzesłem!"
+    },
+    {
+      "id": "hit_242",
+      "text": "Wybuch obudził rezerwowych."
+    },
+    {
+      "id": "hit_243",
+      "text": "Drużyna gości prosi o suchy komplet."
+    },
+    {
+      "id": "hit_244",
+      "text": "Uderzył z taką łatwością, że aż podejrzane."
+    },
+    {
+      "id": "hit_245",
+      "text": "Pojawiły się wolne miejsca w załodze."
+    },
+    {
+      "id": "hit_246",
+      "text": "Rozwalił ścianę nośną, fachowiec!"
+    },
+    {
+      "id": "hit_247",
+      "text": "I proszę, łazienka z basenem."
+    },
+    {
+      "id": "hit_248",
+      "text": "Teraz mają wyjście awaryjne!"
+    },
+    {
+      "id": "hit_249",
+      "text": "Mocno, celnie, bez dzień dobry."
+    },
+    {
+      "id": "hit_250",
+      "text": "Przyjął na dziób i nie oddzwonił."
+    },
+    {
+      "id": "hit_251",
+      "text": "O tak, tak, TAK! Jest dziura!"
+    },
+    {
+      "id": "hit_252",
+      "text": "Kurwa, jak z procy w telewizor!"
+    },
+    {
+      "id": "hit_253",
+      "text": "Wpadło między oczy sternika."
+    },
+    {
+      "id": "hit_254",
+      "text": "Okrętem targnęło jak przy wypłacie."
+    },
+    {
+      "id": "hit_255",
+      "text": "Ależ to było nieprzyjemne dla gości!"
+    },
+    {
+      "id": "hit_256",
+      "text": "Dostał w kant! Nareszcie!"
+    },
+    {
+      "id": "hit_257",
+      "text": "Jeszcze jeden taki i po zawodach."
+    },
+    {
+      "id": "hit_258",
+      "text": "Jest kontakt z blachą!"
+    },
+    {
+      "id": "hit_259",
+      "text": "Dobrze łupnął. Popraw dla pewności."
+    },
+    {
+      "id": "hit_260",
+      "text": "Trafił go w sam środek weekendu."
+    },
+    {
+      "id": "hit_261",
+      "text": "Kurwa, aż się pies obudził!"
+    },
+    {
+      "id": "hit_262",
+      "text": "Wytrzepał go jak dywan przed świętami."
+    },
+    {
+      "id": "hit_263",
+      "text": "Ależ kapitalnie nadgryziony kadłub!"
+    },
+    {
+      "id": "hit_264",
+      "text": "Szkło poszło do zmieszanych."
+    },
+    {
+      "id": "hit_265",
+      "text": "Proszę powstać, ktoś tu umie grać!"
+    },
+    {
+      "id": "hit_266",
+      "text": "Uderzył tam, gdzie boli najbardziej."
+    },
+    {
+      "id": "hit_267",
+      "text": "Kapitan zapomniał, jak się nazywa."
+    },
+    {
+      "id": "hit_268",
+      "text": "Szybkie cięcie kosztów utrzymania floty!"
+    },
+    {
+      "id": "hit_269",
+      "text": "Taki strzał to czysta poezja rynsztoka."
+    },
+    {
+      "id": "hit_270",
+      "text": "Dopierdzielił aż zegarki stanęły!"
+    },
+    {
+      "id": "hit_271",
+      "text": "O KURWA, DOSTAŁ!"
+    },
+    {
+      "id": "hit_272",
+      "text": "Szwagier, dawaj silikon!"
+    },
+    {
+      "id": "hit_273",
+      "text": "Kapitan właśnie zesrał się ze strachu."
     }
   ],
   "sink": [
@@ -723,6 +2911,542 @@
     {
       "id": "sink_050",
       "text": "Panie admirale, absolutny rozpieroooool!"
+    },
+    {
+      "id": "sink_051",
+      "text": "Odpłynął do krainy wiecznych przeglądów."
+    },
+    {
+      "id": "sink_052",
+      "text": "I cyk, problem z parkowaniem rozwiązany!"
+    },
+    {
+      "id": "sink_053",
+      "text": "Ryby dostały mieszkanie pod klucz."
+    },
+    {
+      "id": "sink_054",
+      "text": "Ostatnie słowa kapitana? „A patrz to”."
+    },
+    {
+      "id": "sink_055",
+      "text": "Załoga już wytrzepuje glony z gaci."
+    },
+    {
+      "id": "sink_056",
+      "text": "Dojechał do parteru. Bez hamowania."
+    },
+    {
+      "id": "sink_057",
+      "text": "Cóż za piękne zejście ze sceny!"
+    },
+    {
+      "id": "sink_058",
+      "text": "Zgasło światło w całym pionie."
+    },
+    {
+      "id": "sink_059",
+      "text": "Rywal przechodzi na komunikację miejską."
+    },
+    {
+      "id": "sink_060",
+      "text": "Ostatni gasi plankton!"
+    },
+    {
+      "id": "sink_061",
+      "text": "Dno przywitało ich chlebem i solą."
+    },
+    {
+      "id": "sink_062",
+      "text": "Flaga wystaje jak szczypiorek z twarożku."
+    },
+    {
+      "id": "sink_063",
+      "text": "Rejs zakończony. Można odpinać jaja."
+    },
+    {
+      "id": "sink_064",
+      "text": "Zatonął z włączonym kierunkowskazem."
+    },
+    {
+      "id": "sink_065",
+      "text": "Faktura na firmę czy na dno?"
+    },
+    {
+      "id": "sink_066",
+      "text": "Chłopaki będą wracać na stopa."
+    },
+    {
+      "id": "sink_067",
+      "text": "Koniec turnusu, wypierdalać z pokładu!"
+    },
+    {
+      "id": "sink_068",
+      "text": "Potwierdzam, już go mewy obsrać nie mogą."
+    },
+    {
+      "id": "sink_069",
+      "text": "Powstała rafa z publicznych pieniędzy."
+    },
+    {
+      "id": "sink_070",
+      "text": "Pokład do wynajęcia. Wilgotny."
+    },
+    {
+      "id": "sink_071",
+      "text": "Brawo! Minus jeden problem na radarze."
+    },
+    {
+      "id": "sink_072",
+      "text": "Pływał jak umiał. Nie umiał."
+    },
+    {
+      "id": "sink_073",
+      "text": "Już po nim. I po zaliczce."
+    },
+    {
+      "id": "sink_074",
+      "text": "Pojazd wycofany z ruchu poziomego."
+    },
+    {
+      "id": "sink_075",
+      "text": "Oklaski na stojąco, bo mokre krzesła!"
+    },
+    {
+      "id": "sink_076",
+      "text": "Kapitan jeszcze trzyma kierownicę."
+    },
+    {
+      "id": "sink_077",
+      "text": "To było jego ostatnie bul."
+    },
+    {
+      "id": "sink_078",
+      "text": "Sto lat nie dociągnie."
+    },
+    {
+      "id": "sink_079",
+      "text": "Zamknięte z powodu Bałtyku w środku."
+    },
+    {
+      "id": "sink_080",
+      "text": "Sztabie, można odjąć jedną ikonę."
+    },
+    {
+      "id": "sink_081",
+      "text": "Jebnął o dno aż w radiu zabuczało."
+    },
+    {
+      "id": "sink_082",
+      "text": "Cześć jego pamięci wewnętrznej."
+    },
+    {
+      "id": "sink_083",
+      "text": "Awansował na fundament pod molo!"
+    },
+    {
+      "id": "sink_084",
+      "text": "Sędzia kończy mu karierę."
+    },
+    {
+      "id": "sink_085",
+      "text": "Tyle go widzieli, tyle go kupili."
+    },
+    {
+      "id": "sink_086",
+      "text": "Ochrona wyprowadza wrak z imprezy."
+    },
+    {
+      "id": "sink_087",
+      "text": "Poczujcie ten zapach mokrego leasingu."
+    },
+    {
+      "id": "sink_088",
+      "text": "Ratownicy dojechali na gotowe."
+    },
+    {
+      "id": "sink_089",
+      "text": "Za chwilę aukcja części zamiennych."
+    },
+    {
+      "id": "sink_090",
+      "text": "Nie żyje. Ale ładnie bąbluje."
+    },
+    {
+      "id": "sink_091",
+      "text": "Następny przystanek, muł denny!"
+    },
+    {
+      "id": "sink_092",
+      "text": "Wypisujemy go z grupy na czacie."
+    },
+    {
+      "id": "sink_093",
+      "text": "Kto miał wysiąść, ten przejebał."
+    },
+    {
+      "id": "sink_094",
+      "text": "Umarł robiąc to, czego nie umiał."
+    },
+    {
+      "id": "sink_095",
+      "text": "Przekazujemy mikrofon do studia pod wodą."
+    },
+    {
+      "id": "sink_096",
+      "text": "Pstryk! I po połączeniu z bazą."
+    },
+    {
+      "id": "sink_097",
+      "text": "Tu już nawet ryż nie pomoże."
+    },
+    {
+      "id": "sink_098",
+      "text": "Rzutem na taśmę osiągnął dno!"
+    },
+    {
+      "id": "sink_099",
+      "text": "Delegacja z wieńcami jest w drodze."
+    },
+    {
+      "id": "sink_100",
+      "text": "Podnoś kotwicę! A, nieważne."
+    },
+    {
+      "id": "sink_101",
+      "text": "Na wodzie został wyłącznie smród strachu."
+    },
+    {
+      "id": "sink_102",
+      "text": "Statek składa wypowiedzenie ze skutkiem natychmiastowym."
+    },
+    {
+      "id": "sink_103",
+      "text": "Mamy wolne miejsce przy kei!"
+    },
+    {
+      "id": "sink_104",
+      "text": "Koniec pieśni, orkiestra wpław!"
+    },
+    {
+      "id": "sink_105",
+      "text": "No i można sadzić koralowce."
+    },
+    {
+      "id": "sink_106",
+      "text": "Czarna skrzynka puściła pawia."
+    },
+    {
+      "id": "sink_107",
+      "text": "Zostawcie kwiaty na powierzchni."
+    },
+    {
+      "id": "sink_108",
+      "text": "Taki piękny był, amerykański."
+    },
+    {
+      "id": "sink_109",
+      "text": "Załoga przechodzi na styl dowolny."
+    },
+    {
+      "id": "sink_110",
+      "text": "Oficjalnie odmeldowany z powierzchni!"
+    },
+    {
+      "id": "sink_111",
+      "text": "Już go widać tylko na starych zdjęciach."
+    },
+    {
+      "id": "sink_112",
+      "text": "Dziobem w dół jak po osiemnastce."
+    },
+    {
+      "id": "sink_113",
+      "text": "Proszę wykreślić adres dostawy."
+    },
+    {
+      "id": "sink_114",
+      "text": "Rachunek zamknięty. Ryby stawiają."
+    },
+    {
+      "id": "sink_115",
+      "text": "Tonący brzydko się wyraził."
+    },
+    {
+      "id": "sink_116",
+      "text": "Za całokształt dostaje złotą kotwicę."
+    },
+    {
+      "id": "sink_117",
+      "text": "Koniec wycieczki. Plecaki zostały w środku."
+    },
+    {
+      "id": "sink_118",
+      "text": "Zszedł szybciej niż wypłata."
+    },
+    {
+      "id": "sink_119",
+      "text": "Odszedł w otoczeniu bliskich meduz."
+    },
+    {
+      "id": "sink_120",
+      "text": "Kto teraz odda kaucję, kurwa?!"
+    },
+    {
+      "id": "sink_121",
+      "text": "To jest proszę państwa piękna katastrofa!"
+    },
+    {
+      "id": "sink_122",
+      "text": "Złożony do pionu i do mułu."
+    },
+    {
+      "id": "sink_123",
+      "text": "Wszyscy do wyjścia, wyjście wszędzie!"
+    },
+    {
+      "id": "sink_124",
+      "text": "Zatańczył ostatniego poloneza na fali."
+    },
+    {
+      "id": "sink_125",
+      "text": "Szukajcie go w dziale nieruchomości."
+    },
+    {
+      "id": "sink_126",
+      "text": "Sędzia pokazuje dno boiska."
+    },
+    {
+      "id": "sink_127",
+      "text": "Morze właśnie dostało napiwek."
+    },
+    {
+      "id": "sink_128",
+      "text": "Koniec przygód na koszt podatnika!"
+    },
+    {
+      "id": "sink_129",
+      "text": "Drogie dzieci, tak powstaje złom."
+    },
+    {
+      "id": "sink_130",
+      "text": "Na mapie zostawimy pinezkę."
+    },
+    {
+      "id": "sink_131",
+      "text": "Kapitan ostatni wychodzi z grupy."
+    },
+    {
+      "id": "sink_132",
+      "text": "Dziękujemy za udział w eksperymencie."
+    },
+    {
+      "id": "sink_133",
+      "text": "Woda wygrała postępowanie przetargowe."
+    },
+    {
+      "id": "sink_134",
+      "text": "Bezpowrotnie stał się punktem nurkowym."
+    },
+    {
+      "id": "sink_135",
+      "text": "Okręt usunięto z koszyka."
+    },
+    {
+      "id": "sink_136",
+      "text": "Tutaj już potrzeba księdza z płetwami."
+    },
+    {
+      "id": "sink_137",
+      "text": "Mamy eksmisję z poziomu morza!"
+    },
+    {
+      "id": "sink_138",
+      "text": "Załoga pozdrawia z innego wymiaru."
+    },
+    {
+      "id": "sink_139",
+      "text": "Wypierdolony z ligi nadmorskiej."
+    },
+    {
+      "id": "sink_140",
+      "text": "Chwała bohaterom tanich wakacji!"
+    },
+    {
+      "id": "sink_141",
+      "text": "Jeszcze trąbi, a już leży."
+    },
+    {
+      "id": "sink_142",
+      "text": "Właśnie się zwolnił stolik na marinie."
+    },
+    {
+      "id": "sink_143",
+      "text": "Dorsz przejmuje stery bez walki."
+    },
+    {
+      "id": "sink_144",
+      "text": "Ten kadłub już tylko do odbioru osobistego."
+    },
+    {
+      "id": "sink_145",
+      "text": "Dobra robota! Resztę rozkradną."
+    },
+    {
+      "id": "sink_146",
+      "text": "Zatonął zgodnie z oczekiwaniami zarządu."
+    },
+    {
+      "id": "sink_147",
+      "text": "Mamy pierwsze nagrania z dna dupy!"
+    },
+    {
+      "id": "sink_148",
+      "text": "Kolejny klient dla pomocy podwodnej."
+    },
+    {
+      "id": "sink_149",
+      "text": "Będzie co opowiadać na komisariacie."
+    },
+    {
+      "id": "sink_150",
+      "text": "Piękne zanurzenie bez opcji powrotu!"
+    },
+    {
+      "id": "sink_151",
+      "text": "Wszelkie pytania proszę kierować do ryb."
+    },
+    {
+      "id": "sink_152",
+      "text": "Koniec pływania na dziś i na zawsze."
+    },
+    {
+      "id": "sink_153",
+      "text": "Ta załoga wraca kurierem."
+    },
+    {
+      "id": "sink_154",
+      "text": "Podwodny apartament znalazł właściciela."
+    },
+    {
+      "id": "sink_155",
+      "text": "Trafił do archiwum marynarki."
+    },
+    {
+      "id": "sink_156",
+      "text": "Z tego rejsu wróci tylko paragon."
+    },
+    {
+      "id": "sink_157",
+      "text": "Jeszcze się kurzy pod wodą!"
+    },
+    {
+      "id": "sink_158",
+      "text": "Do odbioru w najbliższym porcie. W częściach."
+    },
+    {
+      "id": "sink_159",
+      "text": "Przyklepać łopatką i po sprawie."
+    },
+    {
+      "id": "sink_160",
+      "text": "Zrzutka na powrót już ruszyła!"
+    },
+    {
+      "id": "sink_161",
+      "text": "Okręt poszedł w dół jak portki na randce."
+    },
+    {
+      "id": "sink_162",
+      "text": "Wybaczcie, nie umiem grać na trąbce."
+    },
+    {
+      "id": "sink_163",
+      "text": "Wzruszenie ściska mnie poniżej pleców."
+    },
+    {
+      "id": "sink_164",
+      "text": "Skończyła się przyczepność do wody."
+    },
+    {
+      "id": "sink_165",
+      "text": "Proszę nie dokarmiać wraku."
+    },
+    {
+      "id": "sink_166",
+      "text": "Do brzegu już tylko kraulem!"
+    },
+    {
+      "id": "sink_167",
+      "text": "Na pomniku zmieści się słowo „ups”."
+    },
+    {
+      "id": "sink_168",
+      "text": "Wynurzy się przy rozbiórce Bałtyku."
+    },
+    {
+      "id": "sink_169",
+      "text": "Kurwa, nawet plamy nie zostawili!"
+    },
+    {
+      "id": "sink_170",
+      "text": "Ten okręt przeszedł do legendy. Tej na mapie."
+    },
+    {
+      "id": "sink_171",
+      "text": "Ładne bąble. Dam dziewięć na dziesięć."
+    },
+    {
+      "id": "sink_172",
+      "text": "Ostatnie połączenie z załogą przerwane przez dorsza."
+    },
+    {
+      "id": "sink_173",
+      "text": "Zapisujemy jako koszt reprezentacyjny."
+    },
+    {
+      "id": "sink_174",
+      "text": "Zwycięzca bierze wszystko, nurek resztę."
+    },
+    {
+      "id": "sink_175",
+      "text": "Wrak sam zaparkował, brawo!"
+    },
+    {
+      "id": "sink_176",
+      "text": "Zimna woda hartuje. Sprawdzimy."
+    },
+    {
+      "id": "sink_177",
+      "text": "To już jest temat dla archeologów."
+    },
+    {
+      "id": "sink_178",
+      "text": "Pływa tu tylko wspomnienie sukcesu."
+    },
+    {
+      "id": "sink_179",
+      "text": "Admirał melduje stan ciekły."
+    },
+    {
+      "id": "sink_180",
+      "text": "Okręt spóźniony bezterminowo!"
+    },
+    {
+      "id": "sink_181",
+      "text": "Bul bul, skurwysynu!"
+    },
+    {
+      "id": "sink_182",
+      "text": "Titanic pozdrawia."
+    },
+    {
+      "id": "sink_183",
+      "text": "Kolejna atrakcja dla nurków."
+    },
+    {
+      "id": "sink_184",
+      "text": "Na OLX wystawiony jako lekko używany."
     }
   ],
   "streak_miss_5": [
@@ -805,6 +3529,130 @@
     {
       "id": "streak_miss_5_020",
       "text": "Pięć pudeł. Kurier już nie ma gdzie stawiać."
+    },
+    {
+      "id": "streak_miss_5_021",
+      "text": "Piąty raz. Daj mi potrzymać, ty odpocznij."
+    },
+    {
+      "id": "streak_miss_5_022",
+      "text": "Trener prosi o zmianę dyscypliny."
+    },
+    {
+      "id": "streak_miss_5_023",
+      "text": "Oddaj działo. Masz tu kredki."
+    },
+    {
+      "id": "streak_miss_5_024",
+      "text": "Piąta woda po kisielu. Dosłownie."
+    },
+    {
+      "id": "streak_miss_5_025",
+      "text": "Przeciwnik powoli zaczyna ci kibicować."
+    },
+    {
+      "id": "streak_miss_5_026",
+      "text": "Idę do okulisty. Z tobą."
+    },
+    {
+      "id": "streak_miss_5_027",
+      "text": "Znam ślepego jamnika z lepszym wynikiem."
+    },
+    {
+      "id": "streak_miss_5_028",
+      "text": "Piąte pudło. Następne pakujemy gratis."
+    },
+    {
+      "id": "streak_miss_5_029",
+      "text": "Czy możemy przenieść bramkę bliżej tego pana?"
+    },
+    {
+      "id": "streak_miss_5_030",
+      "text": "Już nawet nie wiem, na kogo jestem zły."
+    },
+    {
+      "id": "streak_miss_5_031",
+      "text": "Powiedz, że to eksperyment społeczny."
+    },
+    {
+      "id": "streak_miss_5_032",
+      "text": "Pięć razy. Daj tej wodzie chwilę."
+    },
+    {
+      "id": "streak_miss_5_033",
+      "text": "Kurwa, ja przepraszam wszystkich państwa za poziom."
+    },
+    {
+      "id": "streak_miss_5_034",
+      "text": "Gramy dalej czy zamawiamy egzorcyzm?"
+    },
+    {
+      "id": "streak_miss_5_035",
+      "text": "Zaczynam rozumieć, dlaczego cię nie powołali."
+    },
+    {
+      "id": "streak_miss_5_036",
+      "text": "I piąte! W totolotku byłoby z czego żyć."
+    },
+    {
+      "id": "streak_miss_5_037",
+      "text": "Nie celuj. Zobaczymy, czy jest różnica."
+    },
+    {
+      "id": "streak_miss_5_038",
+      "text": "Sędzia proponuje strzał z ręki."
+    },
+    {
+      "id": "streak_miss_5_039",
+      "text": "W tym momencie trener zdjął okulary. Na zawsze."
+    },
+    {
+      "id": "streak_miss_5_040",
+      "text": "Oni ci przecież stoją w miejscu, do chuja!"
+    },
+    {
+      "id": "streak_miss_5_041",
+      "text": "Kamera szuka winnych. Znalazła palec."
+    },
+    {
+      "id": "streak_miss_5_042",
+      "text": "Przy piątym już przestaje być śmiesznie. Prawie."
+    },
+    {
+      "id": "streak_miss_5_043",
+      "text": "Uwaga, zawodnik przymierza się do zmiany kraju."
+    },
+    {
+      "id": "streak_miss_5_044",
+      "text": "Daj kaczce. Ona przynajmniej wie, gdzie woda."
+    },
+    {
+      "id": "streak_miss_5_045",
+      "text": "Ręce opadają. Nogi już dawno leżą."
+    },
+    {
+      "id": "streak_miss_5_046",
+      "text": "Pięć! Ruszamy ze zbiórką na lornetkę."
+    },
+    {
+      "id": "streak_miss_5_047",
+      "text": "Jak ty trafiłeś do tej aplikacji?"
+    },
+    {
+      "id": "streak_miss_5_048",
+      "text": "To jest wybitnie konsekwentny brak talentu."
+    },
+    {
+      "id": "streak_miss_5_049",
+      "text": "Na trybunach słychać ciche „ja pierdolę”."
+    },
+    {
+      "id": "streak_miss_5_050",
+      "text": "Ostatni raz tak się męczyłem przy zakładaniu prześcieradła."
+    },
+    {
+      "id": "streak_miss_5_051",
+      "text": "Może spróbuj otworzyć oczy?"
     }
   ],
   "streak_hit_3": [
@@ -887,6 +3735,130 @@
     {
       "id": "streak_hit_3_020",
       "text": "Sztab sprawdza, czy to przypadkiem nie ćwiczenia."
+    },
+    {
+      "id": "streak_hit_3_021",
+      "text": "HAT TRICK! Dajcie mu tę jebaną piłkę!"
+    },
+    {
+      "id": "streak_hit_3_022",
+      "text": "Trzy na trzy! Zaraz będzie kontrola moczu."
+    },
+    {
+      "id": "streak_hit_3_023",
+      "text": "Zdejmijcie go, zanim ktoś wezwie policję!"
+    },
+    {
+      "id": "streak_hit_3_024",
+      "text": "To nie jest forma! To jest opętanie!"
+    },
+    {
+      "id": "streak_hit_3_025",
+      "text": "Trzeci raz! Ja już stoję na stole!"
+    },
+    {
+      "id": "streak_hit_3_026",
+      "text": "Kurwa mać, co za seria!"
+    },
+    {
+      "id": "streak_hit_3_027",
+      "text": "Ależ się odpalił! Trzy bez odpowiedzi!"
+    },
+    {
+      "id": "streak_hit_3_028",
+      "text": "Ktoś mu wyłączył grawitację!"
+    },
+    {
+      "id": "streak_hit_3_029",
+      "text": "Proszę sprawdzić, czy nie gra na dwóch ekranach!"
+    },
+    {
+      "id": "streak_hit_3_030",
+      "text": "No już dobra! Oni też mają rodziny!"
+    },
+    {
+      "id": "streak_hit_3_031",
+      "text": "Trzy trafienia! Pies sąsiada zaczął klaskać!"
+    },
+    {
+      "id": "streak_hit_3_032",
+      "text": "Co za precyzja! Nawet światło zgasiłby kamieniem!"
+    },
+    {
+      "id": "streak_hit_3_033",
+      "text": "Ma dzień konia! Koń jest w szoku!"
+    },
+    {
+      "id": "streak_hit_3_034",
+      "text": "Takiej serii nie widziałem od wesela siostry!"
+    },
+    {
+      "id": "streak_hit_3_035",
+      "text": "Leje ich jak automat kawę, bez litości!"
+    },
+    {
+      "id": "streak_hit_3_036",
+      "text": "Proszę mi tu nie wyłączać mikrofonu! TRZY!"
+    },
+    {
+      "id": "streak_hit_3_037",
+      "text": "To się dzieje naprawdę! Dzwońcie po dziadka!"
+    },
+    {
+      "id": "streak_hit_3_038",
+      "text": "Chyba mamy przeciek. I to w obu znaczeniach!"
+    },
+    {
+      "id": "streak_hit_3_039",
+      "text": "Piękna seria! Aż mnie złapało w krzyżu!"
+    },
+    {
+      "id": "streak_hit_3_040",
+      "text": "Trzeci z rzędu i nawet nie poprawił gaci!"
+    },
+    {
+      "id": "streak_hit_3_041",
+      "text": "To już jest znęcanie się nad sprzętem!"
+    },
+    {
+      "id": "streak_hit_3_042",
+      "text": "Coś ty kurwa zjadł na śniadanie?!"
+    },
+    {
+      "id": "streak_hit_3_043",
+      "text": "W takim tempie to zdążymy na autobus!"
+    },
+    {
+      "id": "streak_hit_3_044",
+      "text": "Zaraz zaczną prosić o autograf na szalupie!"
+    },
+    {
+      "id": "streak_hit_3_045",
+      "text": "Mój Boże, przecież to jest demolka!"
+    },
+    {
+      "id": "streak_hit_3_046",
+      "text": "Trzy! I znowu piłka po naszej stronie!"
+    },
+    {
+      "id": "streak_hit_3_047",
+      "text": "Szalony człowiek! Nikt mu nie powie stop?!"
+    },
+    {
+      "id": "streak_hit_3_048",
+      "text": "Obrona stoi! Jak ja w kolejce po dorsza!"
+    },
+    {
+      "id": "streak_hit_3_049",
+      "text": "Kibice wstają, bo zaraz i w nich trafi!"
+    },
+    {
+      "id": "streak_hit_3_050",
+      "text": "On by teraz trafił kluczem do zamka po ciemku!"
+    },
+    {
+      "id": "streak_hit_3_051",
+      "text": "Kto ci, kurwa, dał satelitę?"
     }
   ],
   "last_ship": [
@@ -949,6 +3921,126 @@
     {
       "id": "last_ship_015",
       "text": "Ten ostatni udaje teraz wyspę."
+    },
+    {
+      "id": "last_ship_016",
+      "text": "Cały skład mieści się na ławce rezerwowych."
+    },
+    {
+      "id": "last_ship_017",
+      "text": "Jeden! Jeden zasrany pływak!"
+    },
+    {
+      "id": "last_ship_018",
+      "text": "Wszyscy do ostatniego okrętu! Pojedynczo, kurwa!"
+    },
+    {
+      "id": "last_ship_019",
+      "text": "Kapitan przejął funkcję floty."
+    },
+    {
+      "id": "last_ship_020",
+      "text": "Bez zmian na ławce. Ławka zatonęła."
+    },
+    {
+      "id": "last_ship_021",
+      "text": "Ostatnia sztuka! Prawie jak na promocji."
+    },
+    {
+      "id": "last_ship_022",
+      "text": "Cała obrona na jednym kolesiu!"
+    },
+    {
+      "id": "last_ship_023",
+      "text": "Został jeden. I coś podejrzanie cicho siedzi."
+    },
+    {
+      "id": "last_ship_024",
+      "text": "To już jest pojedynek z resztką godności."
+    },
+    {
+      "id": "last_ship_025",
+      "text": "Trener zarządził krycie indywidualne. Innego nie ma."
+    },
+    {
+      "id": "last_ship_026",
+      "text": "Flota przeszła na liczbę pojedynczą."
+    },
+    {
+      "id": "last_ship_027",
+      "text": "Ostatni zamyka Bałtyk na klucz."
+    },
+    {
+      "id": "last_ship_028",
+      "text": "Na wodzie jeden, pod wodą zjazd absolwentów."
+    },
+    {
+      "id": "last_ship_029",
+      "text": "Już tylko jeden do opierdolenia!"
+    },
+    {
+      "id": "last_ship_030",
+      "text": "Teraz albo w przyszłym sezonie."
+    },
+    {
+      "id": "last_ship_031",
+      "text": "Ostatnia jednostka udaje wyspę."
+    },
+    {
+      "id": "last_ship_032",
+      "text": "Został sam. Jak ja na wigilii firmowej."
+    },
+    {
+      "id": "last_ship_033",
+      "text": "Zaczynamy finał zabawy w chowanego!"
+    },
+    {
+      "id": "last_ship_034",
+      "text": "Cała marynarka ma jeden numer telefonu."
+    },
+    {
+      "id": "last_ship_035",
+      "text": "Ostatni statek prosi, żeby o nim nie mówić."
+    },
+    {
+      "id": "last_ship_036",
+      "text": "Została jedna sztuka. Weź ją, zanim ktoś kupi."
+    },
+    {
+      "id": "last_ship_037",
+      "text": "Do pełnego kompletu brakuje jednego nieszczęścia."
+    },
+    {
+      "id": "last_ship_038",
+      "text": "Rezerwy siedzą na dnie i kibicują."
+    },
+    {
+      "id": "last_ship_039",
+      "text": "Jeden na wodzie! Reszta robi za rafę."
+    },
+    {
+      "id": "last_ship_040",
+      "text": "Jest ostatni! Proszę nie podpowiadać z kanapy!"
+    },
+    {
+      "id": "last_ship_041",
+      "text": "Ostatnia szansa na zmianę bandery."
+    },
+    {
+      "id": "last_ship_042",
+      "text": "Wszystkie oczy na jedną łajbę!"
+    },
+    {
+      "id": "last_ship_043",
+      "text": "Samotny jak paragon po wakacjach."
+    },
+    {
+      "id": "last_ship_044",
+      "text": "Jeszcze jeden i można wyłączyć prąd!"
+    },
+    {
+      "id": "last_ship_045",
+      "text": "Żeby teraz nie spierdolić. A potrafią."
     }
   ],
   "idle": [
@@ -1031,6 +4123,126 @@
     {
       "id": "idle_020",
       "text": "Mamy czekać do następnego turnusu?"
+    },
+    {
+      "id": "idle_021",
+      "text": "Nie chcę poganiać, ale mi ser w toście wystygł."
+    },
+    {
+      "id": "idle_022",
+      "text": "Halo, poszedłeś srać z telefonem czy bez?"
+    },
+    {
+      "id": "idle_023",
+      "text": "Słyszę oddech. Czyli jednak gramy."
+    },
+    {
+      "id": "idle_024",
+      "text": "Przy tej prędkości to nas odpływ wyprzedzi."
+    },
+    {
+      "id": "idle_025",
+      "text": "Czas na krótką reklamę. Nikt nie chciał."
+    },
+    {
+      "id": "idle_026",
+      "text": "Daj znać, kiedy mogę wrócić z urlopu."
+    },
+    {
+      "id": "idle_027",
+      "text": "Wyślij chociaż kropkę, że żyjesz."
+    },
+    {
+      "id": "idle_028",
+      "text": "Rodzina prosi o jakikolwiek znak."
+    },
+    {
+      "id": "idle_029",
+      "text": "Czy obrady są transmitowane gdzie indziej?"
+    },
+    {
+      "id": "idle_030",
+      "text": "Mamy czas, Bałtyk ma dopiero kilka tysięcy lat."
+    },
+    {
+      "id": "idle_031",
+      "text": "Ktoś tu chyba odpisuje na coś ważniejszego."
+    },
+    {
+      "id": "idle_032",
+      "text": "Wybierasz pole czy imię dla dziecka?"
+    },
+    {
+      "id": "idle_033",
+      "text": "Szwagier zdążył wytrzeźwieć. I znowu zaczął."
+    },
+    {
+      "id": "idle_034",
+      "text": "Sędzia dolicza pół semestru."
+    },
+    {
+      "id": "idle_035",
+      "text": "Zaraz ci mewa odblokuje telefon dziobem."
+    },
+    {
+      "id": "idle_036",
+      "text": "Przepraszam, czy ja wciąż jestem na antenie?"
+    },
+    {
+      "id": "idle_037",
+      "text": "Myślisz? Daj głośniej."
+    },
+    {
+      "id": "idle_038",
+      "text": "Przez chwilę słyszałem, jak rośnie wydma."
+    },
+    {
+      "id": "idle_039",
+      "text": "Wybierz coś, zanim zmieni się rząd."
+    },
+    {
+      "id": "idle_040",
+      "text": "Kamera na trenera. Trener śpi."
+    },
+    {
+      "id": "idle_041",
+      "text": "Przeciwnik już sobie założył rodzinę."
+    },
+    {
+      "id": "idle_042",
+      "text": "Nawet kaczka zaczęła czytać skład szamponu."
+    },
+    {
+      "id": "idle_043",
+      "text": "Dobra, ja wstawię wodę."
+    },
+    {
+      "id": "idle_044",
+      "text": "Gra czeka na ciebie. Ja już głównie siedzę."
+    },
+    {
+      "id": "idle_045",
+      "text": "Admirale, jak skończysz oglądać rolki, to strzel."
+    },
+    {
+      "id": "idle_046",
+      "text": "W międzyczasie szukamy sponsora na kolejne pół roku."
+    },
+    {
+      "id": "idle_047",
+      "text": "Może ty mi powiedz, a ja kliknę."
+    },
+    {
+      "id": "idle_048",
+      "text": "Ktoś ci trzyma palec na zakładnika?"
+    },
+    {
+      "id": "idle_049",
+      "text": "Jest decyzja? Nie, to była czkawka."
+    },
+    {
+      "id": "idle_050",
+      "text": "Poczekamy, jeszcze tylko lodowiec stopnieje."
     }
   ],
   "victory": [
@@ -1093,6 +4305,90 @@
     {
       "id": "victory_015",
       "text": "Zrobił z Bałtyku własny jebany basen."
+    },
+    {
+      "id": "victory_016",
+      "text": "Gwizdek! Ktoś tu dzisiaj będzie chodził po wodzie!"
+    },
+    {
+      "id": "victory_017",
+      "text": "I koniec! Proszę wstać. Kto może."
+    },
+    {
+      "id": "victory_018",
+      "text": "Puchar trafia w dobre ręce. Już nalewa."
+    },
+    {
+      "id": "victory_019",
+      "text": "Zwycięzca poprosił o hymn. Mamy dzwonek z Nokii."
+    },
+    {
+      "id": "victory_020",
+      "text": "Bałtyk ma króla! Król ma paragon."
+    },
+    {
+      "id": "victory_021",
+      "text": "Po takim meczu to ja mogę umrzeć. Albo zjeść."
+    },
+    {
+      "id": "victory_022",
+      "text": "Proszę państwa, mamy mistrza obydwu telefonów!"
+    },
+    {
+      "id": "victory_023",
+      "text": "Wywalczył złoto i pięć złotych kaucji!"
+    },
+    {
+      "id": "victory_024",
+      "text": "Został sam na morzu. Nawet ryby wyszły."
+    },
+    {
+      "id": "victory_025",
+      "text": "Ten człowiek powinien dostać medal i zakaz kąpieli!"
+    },
+    {
+      "id": "victory_026",
+      "text": "Tak kończą wielcy. W gaciach, na kanapie."
+    },
+    {
+      "id": "victory_027",
+      "text": "Brawo! A teraz proszę wytłumaczyć, jakim cudem."
+    },
+    {
+      "id": "victory_028",
+      "text": "Panie trenerze, można już zdjąć defibrylator."
+    },
+    {
+      "id": "victory_029",
+      "text": "Wielki triumf! Mały ręcznik! Proszę się zasłonić."
+    },
+    {
+      "id": "victory_030",
+      "text": "Zrobił to! Ktoś mi wisi dwie dychy!"
+    },
+    {
+      "id": "victory_031",
+      "text": "Złoto dla admirała! Złom dla reszty!"
+    },
+    {
+      "id": "victory_032",
+      "text": "Wygrał! Ten mecz trafi do podręczników psychiatrii."
+    },
+    {
+      "id": "victory_033",
+      "text": "I jest korona! Z kapsli, ale jest!"
+    },
+    {
+      "id": "victory_034",
+      "text": "Przeciwnik rozłożony jak leżak w sanatorium!"
+    },
+    {
+      "id": "victory_035",
+      "text": "Jeśli to był plan, to ja jestem jebanym pingwinem."
+    },
+    {
+      "id": "victory_036",
+      "text": "Rozjebał przeciwnika jak parawan przy silnym wietrze."
     }
   ],
   "defeat_zero": [
@@ -1135,6 +4431,66 @@
     {
       "id": "defeat_zero_010",
       "text": "Przyznano ci pokojową nagrodę bosmana."
+    },
+    {
+      "id": "defeat_zero_011",
+      "text": "Nawet jedna zasrana deska nie zatonęła."
+    },
+    {
+      "id": "defeat_zero_012",
+      "text": "Twoja największa zdobycz to doświadczenie. Oby."
+    },
+    {
+      "id": "defeat_zero_013",
+      "text": "Marynarka wroga dziękuje za bezpieczną przeprawę."
+    },
+    {
+      "id": "defeat_zero_014",
+      "text": "Dziesięć celów i gówno. Szacunek za konsekwencję."
+    },
+    {
+      "id": "defeat_zero_015",
+      "text": "Na ich miejscu też bym ci wysłał napiwek."
+    },
+    {
+      "id": "defeat_zero_016",
+      "text": "Oddaj czapkę i nie mów, gdzie ją dostałeś."
+    },
+    {
+      "id": "defeat_zero_017",
+      "text": "Możesz wracać do nadmuchiwania rękawków."
+    },
+    {
+      "id": "defeat_zero_018",
+      "text": "Rywal nawet nie zdjął folii ochronnej."
+    },
+    {
+      "id": "defeat_zero_019",
+      "text": "Zrobiłeś im dzień otwarty. Wszyscy wrócili."
+    },
+    {
+      "id": "defeat_zero_020",
+      "text": "Proszę przekazać broń komuś dorosłemu."
+    },
+    {
+      "id": "defeat_zero_021",
+      "text": "Wrogie dzieci wróciły z wycieczki zachwycone."
+    },
+    {
+      "id": "defeat_zero_022",
+      "text": "Okrągłe zero! Sędzia dorysował oczy."
+    },
+    {
+      "id": "defeat_zero_023",
+      "text": "Taktyka pacyfistyczna przyniosła oczekiwane skutki."
+    },
+    {
+      "id": "defeat_zero_024",
+      "text": "Przyznaj się, pilnowałeś im tych statków?"
+    },
+    {
+      "id": "defeat_zero_025",
+      "text": "Oszczędziłeś wrogowi nawet wizyty u lakiernika."
     }
   ],
   "breaking_news": [
@@ -1217,6 +4573,1220 @@
     {
       "id": "breaking_news_020",
       "text": "Sąd uznał krzyk „trzymaj mi piwo” za formalne wypowiedzenie wojny."
+    }
+  ],
+  "start": [
+    {
+      "id": "start_001",
+      "text": "Witamy z Mielna! Na murawie dwie promile."
+    },
+    {
+      "id": "start_002",
+      "text": "Dwa telefony, jeden związek. Zobaczymy, co przetrwa."
+    },
+    {
+      "id": "start_003",
+      "text": "Stadion pełny. Wszystkich sześć osób na miejscach!"
+    },
+    {
+      "id": "start_004",
+      "text": "Oddajemy głos ekspertom. A, wyszli."
+    },
+    {
+      "id": "start_005",
+      "text": "Sędzia trzeźwy! Proszę państwa, historyczna chwila."
+    },
+    {
+      "id": "start_006",
+      "text": "Mikrofon działa? O kurwa, działa."
+    },
+    {
+      "id": "start_007",
+      "text": "Bez wyzwisk, bez oszustw. Dobra, jebać, gramy!"
+    },
+    {
+      "id": "start_008",
+      "text": "Kapitanowie podali sobie ręce. Teraz sprawdzają zegarki."
+    },
+    {
+      "id": "start_009",
+      "text": "Rozpoczynamy derby wspólnej ładowarki!"
+    },
+    {
+      "id": "start_010",
+      "text": "Niech wygra lepszy. O ile dotarł."
+    },
+    {
+      "id": "start_011",
+      "text": "Warunki idealne. Nic nie widać."
+    },
+    {
+      "id": "start_012",
+      "text": "Przed nami finał pucharu plastikowego."
+    },
+    {
+      "id": "start_013",
+      "text": "W studiu cisza. Na plaży walka o przedłużacz."
+    },
+    {
+      "id": "start_014",
+      "text": "Ostatnia szansa na pokojowy podział kołdry."
+    },
+    {
+      "id": "start_015",
+      "text": "Od strony morza nadciąga kompromitacja."
+    },
+    {
+      "id": "start_016",
+      "text": "Witam państwa z budki po lodach."
+    },
+    {
+      "id": "start_017",
+      "text": "Losowanie stron wygrał wiatr."
+    },
+    {
+      "id": "start_018",
+      "text": "Za chwilę poznamy cenę słów „tylko jedna partyjka”."
+    },
+    {
+      "id": "start_019",
+      "text": "Proszę dopić i odstawić na stabilne."
+    },
+    {
+      "id": "start_020",
+      "text": "Na mój znak! Kurwa, to był kaszel."
+    }
+  ],
+  "again": [
+    {
+      "id": "again_001",
+      "text": "Jeszcze raz? A ja już w kurtce."
+    },
+    {
+      "id": "again_002",
+      "text": "Czyli jednak to nie była ostatnia."
+    },
+    {
+      "id": "again_003",
+      "text": "Rewanż! Kanapa wraca do gry."
+    },
+    {
+      "id": "again_004",
+      "text": "Powtórzymy eksperyment z tymi samymi idiotami."
+    },
+    {
+      "id": "again_005",
+      "text": "Po przerwie obie strony nadal obrażone."
+    },
+    {
+      "id": "again_006",
+      "text": "I znów od zera! W sam raz pod nasze umiejętności."
+    },
+    {
+      "id": "again_007",
+      "text": "Zapomnijcie o poprzedniej bitwie. Błagam."
+    },
+    {
+      "id": "again_008",
+      "text": "Tym razem przegrany myje frytkownicę."
+    },
+    {
+      "id": "again_009",
+      "text": "Zmienili taktykę! Teraz będą siedzieć inaczej."
+    },
+    {
+      "id": "again_010",
+      "text": "Składy bez zmian. Pretensje również."
+    },
+    {
+      "id": "again_011",
+      "text": "Operacja „przecież teraz wiem jak”."
+    },
+    {
+      "id": "again_012",
+      "text": "Kolejna runda. Ktoś tu nie umie przegrywać."
+    },
+    {
+      "id": "again_013",
+      "text": "Zaczekajcie, muszę odkręcić korek."
+    },
+    {
+      "id": "again_014",
+      "text": "A obiecywali, że idziemy spać."
+    },
+    {
+      "id": "again_015",
+      "text": "Nowe rozdanie! Stare urazy."
+    },
+    {
+      "id": "again_016",
+      "text": "Dogrywka o stronę łóżka przy gniazdku."
+    },
+    {
+      "id": "again_017",
+      "text": "Nikt nie chciał odpuścić. Nawet morze."
+    },
+    {
+      "id": "again_018",
+      "text": "Znowu wy? Jezus Maria."
+    },
+    {
+      "id": "again_019",
+      "text": "Zaczynamy od nowa, pościel jeszcze ciepła."
+    },
+    {
+      "id": "again_020",
+      "text": "Ruszamy! Wróciłem z kibla w ostatniej chwili."
+    }
+  ],
+  "repeat": [
+    {
+      "id": "repeat_001",
+      "text": "Tam już byłeś, geniuszu."
+    },
+    {
+      "id": "repeat_002",
+      "text": "Od ostatniego kliknięcia nic tu nie wybudowali."
+    },
+    {
+      "id": "repeat_003",
+      "text": "To nie winda. Od klikania nie przypłynie."
+    },
+    {
+      "id": "repeat_004",
+      "text": "Tak, sprawdziłem. Nadal mokro."
+    },
+    {
+      "id": "repeat_005",
+      "text": "Dwa razy w tę samą kałużę?"
+    },
+    {
+      "id": "repeat_006",
+      "text": "Ładnie proszę. Inny kwadrat."
+    },
+    {
+      "id": "repeat_007",
+      "text": "Panie kolego, to powtórka czy udar?"
+    },
+    {
+      "id": "repeat_008",
+      "text": "Kurwa, to pole już ma dość."
+    },
+    {
+      "id": "repeat_009",
+      "text": "A spróbuj drugim palcem. Gdzie indziej."
+    },
+    {
+      "id": "repeat_010",
+      "text": "Tu już jest po robocie."
+    },
+    {
+      "id": "repeat_011",
+      "text": "To jest woda po wodzie."
+    },
+    {
+      "id": "repeat_012",
+      "text": "Miałeś znaleźć statek, a znalazłeś historię."
+    },
+    {
+      "id": "repeat_013",
+      "text": "Nie zesraj się na tym jednym polu."
+    },
+    {
+      "id": "repeat_014",
+      "text": "Czekasz, aż odrośnie?"
+    },
+    {
+      "id": "repeat_015",
+      "text": "Nawet pies dwa razy to samo miejsce omija."
+    },
+    {
+      "id": "repeat_016",
+      "text": "To nie dzwonek do drzwi."
+    },
+    {
+      "id": "repeat_017",
+      "text": "Pod tym adresem nikt już nie mieszka."
+    },
+    {
+      "id": "repeat_018",
+      "text": "Błąd pomiędzy fotelem a telefonem."
+    },
+    {
+      "id": "repeat_019",
+      "text": "Tu już byliśmy na wycieczce."
+    },
+    {
+      "id": "repeat_020",
+      "text": "Czy trzeba ci to kurwa ogrodzić?"
+    },
+    {
+      "id": "repeat_021",
+      "text": "Trzeci wymiar odblokujemy w grudniu."
+    },
+    {
+      "id": "repeat_022",
+      "text": "Ktoś tu lubi wracać do swoich błędów."
+    },
+    {
+      "id": "repeat_023",
+      "text": "Ma pan do tego pola jakieś prawa rodzinne?"
+    },
+    {
+      "id": "repeat_024",
+      "text": "Przepraszam, czy my się nie znamy?"
+    },
+    {
+      "id": "repeat_025",
+      "text": "Nie klikaj, bo ci odda."
+    },
+    {
+      "id": "repeat_026",
+      "text": "Tu jest morze. Pamiętasz? Odkryłeś je."
+    },
+    {
+      "id": "repeat_027",
+      "text": "Kółko oznacza pudło, a nie przycisk."
+    },
+    {
+      "id": "repeat_028",
+      "text": "Widzisz te kreski? To granica cierpliwości."
+    },
+    {
+      "id": "repeat_029",
+      "text": "Dziękuję za ponowne potwierdzenie."
+    },
+    {
+      "id": "repeat_030",
+      "text": "Fajny ten kwadrat, co?"
+    },
+    {
+      "id": "repeat_031",
+      "text": "Nic się nie zespawnowało."
+    },
+    {
+      "id": "repeat_032",
+      "text": "To samo miejsce, ten sam dramat."
+    },
+    {
+      "id": "repeat_033",
+      "text": "Nie drap tego, samo zejdzie."
+    },
+    {
+      "id": "repeat_034",
+      "text": "Znalazł ulubione pole i się kurwa przywiązał."
+    },
+    {
+      "id": "repeat_035",
+      "text": "Może je sobie dodaj do ulubionych."
+    },
+    {
+      "id": "repeat_036",
+      "text": "Klikasz jak ojciec w reklamę krzyżówki."
+    },
+    {
+      "id": "repeat_037",
+      "text": "Już wiem, skąd masz taki czas przed ekranem."
+    },
+    {
+      "id": "repeat_038",
+      "text": "Przecież sam tam przed chwilą strzelałeś!"
+    },
+    {
+      "id": "repeat_039",
+      "text": "Tu miał być statek, ale wymeldowany."
+    },
+    {
+      "id": "repeat_040",
+      "text": "Przestań macać Bałtyk."
+    },
+    {
+      "id": "repeat_041",
+      "text": "Odświeżasz wodę?"
+    },
+    {
+      "id": "repeat_042",
+      "text": "Puk, puk! Kto tam? Kurwa nikt."
+    },
+    {
+      "id": "repeat_043",
+      "text": "Pole przyjęło reklamację i ma ją w dupie."
+    },
+    {
+      "id": "repeat_044",
+      "text": "Ten fragment morza znasz już osobiście."
+    },
+    {
+      "id": "repeat_045",
+      "text": "Czy to jest jakaś forma protestu?"
+    },
+    {
+      "id": "repeat_046",
+      "text": "Mogę ci to kółko wydrukować."
+    },
+    {
+      "id": "repeat_047",
+      "text": "Wrócił na miejsce zbrodni. Zbrodni na logice."
+    },
+    {
+      "id": "repeat_048",
+      "text": "Trzymaj tak dalej, przewiniesz Bałtyk."
+    },
+    {
+      "id": "repeat_049",
+      "text": "To nie jest zdrapka, do cholery."
+    },
+    {
+      "id": "repeat_050",
+      "text": "Jeszcze chwila i naliczą czynsz."
+    }
+  ],
+  "var": [
+    {
+      "id": "var_001",
+      "text": "Realizator prosi, żeby więcej tego nie puszczać."
+    },
+    {
+      "id": "var_002",
+      "text": "Sędzia był w kiblu. Decyzja słuszna."
+    },
+    {
+      "id": "var_003",
+      "text": "Po obejrzeniu powtórki boli mnie drugie oko."
+    },
+    {
+      "id": "var_004",
+      "text": "Przybliż to. Dobra, kurwa, oddal."
+    },
+    {
+      "id": "var_005",
+      "text": "Nawet na stopklatce spierdala obok."
+    },
+    {
+      "id": "var_006",
+      "text": "Technologia potwierdza to, co wiedział rybak."
+    },
+    {
+      "id": "var_007",
+      "text": "Pięć kamer. Żadna nie znalazła sensu."
+    },
+    {
+      "id": "var_008",
+      "text": "Sędzia podchodzi do monitora i go wyłącza."
+    },
+    {
+      "id": "var_009",
+      "text": "W zwolnionym tempie wstyd trwa dłużej."
+    },
+    {
+      "id": "var_010",
+      "text": "Na chuj nam był ten monitor?"
+    },
+    {
+      "id": "var_011",
+      "text": "Linia spalonego przebiega przez twój salon."
+    },
+    {
+      "id": "var_012",
+      "text": "Realizator pokazał powtórkę. Widzowie żądają odszkodowań."
+    },
+    {
+      "id": "var_013",
+      "text": "Sędzia ma jedno pytanie. Po co?"
+    },
+    {
+      "id": "var_014",
+      "text": "Sztab ogląda z trzech stron i z każdej źle."
+    },
+    {
+      "id": "var_015",
+      "text": "Wyrok jednogłośny. Nawet twoja mama."
+    },
+    {
+      "id": "var_016",
+      "text": "Kamera z drona też ma to w dupie."
+    },
+    {
+      "id": "var_017",
+      "text": "Sprawdzamy kontakt z rzeczywistością. Brak."
+    },
+    {
+      "id": "var_018",
+      "text": "Zbliżenie na twarz trenera. O kurwa."
+    },
+    {
+      "id": "var_019",
+      "text": "Decyzja ostateczna. Oddajcie telewizor."
+    },
+    {
+      "id": "var_020",
+      "text": "Z tej perspektywy jeszcze gorzej."
+    }
+  ],
+  "sabotage": [
+    {
+      "id": "sabotage_001",
+      "text": "Sędzia udaje, że nie widział. Ja też bym chciał."
+    },
+    {
+      "id": "sabotage_002",
+      "text": "Proszę zabrać to z transmisji."
+    },
+    {
+      "id": "sabotage_003",
+      "text": "Mamy incydent sanitarny!"
+    },
+    {
+      "id": "sabotage_004",
+      "text": "Przepraszamy za usterki. One są specjalnie."
+    },
+    {
+      "id": "sabotage_005",
+      "text": "To chyba podpada pod konwencję genewską."
+    },
+    {
+      "id": "sabotage_006",
+      "text": "Skandal! Proszę powtórzyć."
+    },
+    {
+      "id": "sabotage_007",
+      "text": "Wyjątkowo chamskie. Szanuję."
+    },
+    {
+      "id": "sabotage_008",
+      "text": "Kto wpuścił kibiców na murawę?"
+    },
+    {
+      "id": "sabotage_009",
+      "text": "Na boisku pojawiło się coś z trybun."
+    },
+    {
+      "id": "sabotage_010",
+      "text": "Jest wniosek o zmianę partnera."
+    },
+    {
+      "id": "sabotage_011",
+      "text": "To miał być mecz towarzyski."
+    },
+    {
+      "id": "sabotage_012",
+      "text": "Proszę odkażać telefon na bieżąco."
+    },
+    {
+      "id": "sabotage_013",
+      "text": "Przeciwnik gra brudno i jest z siebie dumny."
+    },
+    {
+      "id": "sabotage_014",
+      "text": "A matka mówiła, żeby nie zaczepiać."
+    },
+    {
+      "id": "sabotage_015",
+      "text": "To idzie na żywo, debile!"
+    },
+    {
+      "id": "sabotage_016",
+      "text": "Ochrona! Nie, już poszło."
+    },
+    {
+      "id": "sabotage_017",
+      "text": "Mamy atak na układ nerwowy."
+    },
+    {
+      "id": "sabotage_018",
+      "text": "Trener zarządził pressing na psychikę."
+    },
+    {
+      "id": "sabotage_019",
+      "text": "No i puściły hamulce."
+    },
+    {
+      "id": "sabotage_020",
+      "text": "Czy realizator może to jakoś odpiknąć?"
+    },
+    {
+      "id": "sabotage_021",
+      "text": "Proszę nie przeszkadzać, on sam przegrywa."
+    },
+    {
+      "id": "sabotage_022",
+      "text": "Sztab stanowczo potępia. Puść jeszcze raz."
+    },
+    {
+      "id": "sabotage_023",
+      "text": "Sędzia dławi się gwizdkiem ze śmiechu."
+    },
+    {
+      "id": "sabotage_024",
+      "text": "Ten mecz ogląda moja matka, debile."
+    },
+    {
+      "id": "sabotage_025",
+      "text": "Czy my jesteśmy w przedszkolu? Zajebiście!"
+    }
+  ],
+  "couple": [
+    {
+      "id": "couple_001",
+      "text": "Ten strzał był za coś z marca."
+    },
+    {
+      "id": "couple_002",
+      "text": "Przypominam, że po meczu śpicie razem."
+    },
+    {
+      "id": "couple_003",
+      "text": "Oho. Dzisiaj ktoś dostanie małą kołdrę."
+    },
+    {
+      "id": "couple_004",
+      "text": "Nagle „graj jak chcesz” nabrało znaczenia."
+    },
+    {
+      "id": "couple_005",
+      "text": "To spojrzenie nie wróży wspólnej kąpieli."
+    },
+    {
+      "id": "couple_006",
+      "text": "I już wiadomo, kto pójdzie zgasić światło."
+    },
+    {
+      "id": "couple_007",
+      "text": "Temperatura w związku spadła poniżej temperatury wody."
+    },
+    {
+      "id": "couple_008",
+      "text": "Słyszę z ławki „spoko”. Nie jest spoko."
+    },
+    {
+      "id": "couple_009",
+      "text": "Jest pierwszy wniosek o rozdzielność majątkową."
+    },
+    {
+      "id": "couple_010",
+      "text": "Zaraz padnie pytanie, czy w ogóle ci zależy."
+    },
+    {
+      "id": "couple_011",
+      "text": "Podobno razem do końca. Ale czyjego?"
+    },
+    {
+      "id": "couple_012",
+      "text": "Szykuje się długa rozmowa pod tytułem „nic”."
+    },
+    {
+      "id": "couple_013",
+      "text": "Ten ruch będzie cytowany przy następnej kłótni."
+    },
+    {
+      "id": "couple_014",
+      "text": "Miłość jest ślepa. Tu mamy dowód."
+    },
+    {
+      "id": "couple_015",
+      "text": "Przed meczem było „kochanie”. Teraz jest pełne imię."
+    },
+    {
+      "id": "couple_016",
+      "text": "Czuję, że komuś zaraz zniknie profil na Netfliksie."
+    },
+    {
+      "id": "couple_017",
+      "text": "Wygrana wygraną, ale do domu jednym autem."
+    },
+    {
+      "id": "couple_018",
+      "text": "Teraz nawet oddychasz za głośno."
+    },
+    {
+      "id": "couple_019",
+      "text": "Przypominam, że frytki były wspólne."
+    },
+    {
+      "id": "couple_020",
+      "text": "Ktoś właśnie stracił dostęp do ciepłej strony łóżka."
+    },
+    {
+      "id": "couple_021",
+      "text": "Następny mecz rozegrają u mediatora."
+    },
+    {
+      "id": "couple_022",
+      "text": "Proszę państwa, już nie ma serduszka przy kontakcie."
+    },
+    {
+      "id": "couple_023",
+      "text": "Wspólny kredyt nadal trzyma drużynę razem."
+    },
+    {
+      "id": "couple_024",
+      "text": "Pytanie z trybun. Lubisz mnie jeszcze?"
+    },
+    {
+      "id": "couple_025",
+      "text": "Dotychczasowe ustalenia w sprawie masażu są nieważne."
+    },
+    {
+      "id": "couple_026",
+      "text": "Na powtórce widać, kto pierwszy zaczął."
+    },
+    {
+      "id": "couple_027",
+      "text": "Pierwszy raz widzę focha w czasie rzeczywistym."
+    },
+    {
+      "id": "couple_028",
+      "text": "Miło było razem mieć plany na weekend."
+    },
+    {
+      "id": "couple_029",
+      "text": "Ten wieczór miał wyglądać zupełnie inaczej."
+    },
+    {
+      "id": "couple_030",
+      "text": "Ktoś tu zaraz usłyszy „domyśl się”."
+    },
+    {
+      "id": "couple_031",
+      "text": "Sędzia dolicza czas za wypominanie wakacji."
+    },
+    {
+      "id": "couple_032",
+      "text": "Mamy zmianę z „myszko” na „ty”."
+    },
+    {
+      "id": "couple_033",
+      "text": "Reszta randki odbędzie się w ciszy."
+    },
+    {
+      "id": "couple_034",
+      "text": "Oho. Zaczęło się demonstracyjne poprawianie poduszki."
+    },
+    {
+      "id": "couple_035",
+      "text": "To jest chyba ten słynny wspólny czas."
+    },
+    {
+      "id": "couple_036",
+      "text": "Na boisku pojawił się były. W dyskusji."
+    },
+    {
+      "id": "couple_037",
+      "text": "Dwoje dorosłych ludzi. Aż się wierzyć nie chce."
+    },
+    {
+      "id": "couple_038",
+      "text": "Ktoś będzie spał przy ścianie. Od zewnątrz."
+    },
+    {
+      "id": "couple_039",
+      "text": "Ten gest znam z własnego rozwodu."
+    },
+    {
+      "id": "couple_040",
+      "text": "Przerwa na wyjaśnienie tonu wypowiedzi."
+    }
+  ],
+  "boat_rozpierdol": [
+    {
+      "id": "boat_rozpierdol_001",
+      "text": "Okręt flagowy przestaje być okrętem."
+    },
+    {
+      "id": "boat_rozpierdol_002",
+      "text": "Czterysta osiemdziesiąt milionów zrobiło plum."
+    },
+    {
+      "id": "boat_rozpierdol_003",
+      "text": "Rozpierdol dostał rozpierdol! Historia!"
+    },
+    {
+      "id": "boat_rozpierdol_004",
+      "text": "Panie ministrze, niech pan usiądzie."
+    },
+    {
+      "id": "boat_rozpierdol_005",
+      "text": "Straciliśmy siedem szpitali w jednej salwie."
+    },
+    {
+      "id": "boat_rozpierdol_006",
+      "text": "Flagę oddajcie, była pożyczona!"
+    },
+    {
+      "id": "boat_rozpierdol_007",
+      "text": "Taki wielki, a wszedł do dziury."
+    },
+    {
+      "id": "boat_rozpierdol_008",
+      "text": "Admirał już żre dokumentację przetargu."
+    },
+    {
+      "id": "boat_rozpierdol_009",
+      "text": "Pancernik rozebrany bez pozwolenia."
+    },
+    {
+      "id": "boat_rozpierdol_010",
+      "text": "To teraz wojsko będzie jeździć rowerem."
+    }
+  ],
+  "boat_wpierdol": [
+    {
+      "id": "boat_wpierdol_001",
+      "text": "Diesel zalał się po same świece."
+    },
+    {
+      "id": "boat_wpierdol_002",
+      "text": "Wpierdol dostał wpierdol, proszę państwa!"
+    },
+    {
+      "id": "boat_wpierdol_003",
+      "text": "Tłumik wyprzedził resztę okrętu."
+    },
+    {
+      "id": "boat_wpierdol_004",
+      "text": "Niemiec nurkował, jak sprzedawał."
+    },
+    {
+      "id": "boat_wpierdol_005",
+      "text": "Przebieg oryginalny, głębokość kręcona."
+    },
+    {
+      "id": "boat_wpierdol_006",
+      "text": "Kurwa, to był ostatni taki silnik!"
+    },
+    {
+      "id": "boat_wpierdol_007",
+      "text": "Zgasł na światłach. Podwodnych."
+    },
+    {
+      "id": "boat_wpierdol_008",
+      "text": "Wtryski poszły w chuj, turbina jeszcze kręci."
+    },
+    {
+      "id": "boat_wpierdol_009",
+      "text": "Jeden dziewięć, od dziś łódź podwodna."
+    },
+    {
+      "id": "boat_wpierdol_010",
+      "text": "Diagnosta kazał przyjechać na sucho."
+    }
+  ],
+  "boat_gruba_grazyna": [
+    {
+      "id": "boat_gruba_grazyna_001",
+      "text": "Grażyna zostawiła po sobie wir i pety."
+    },
+    {
+      "id": "boat_gruba_grazyna_002",
+      "text": "Leżak nie wytrzymał ciśnienia kibiców."
+    },
+    {
+      "id": "boat_gruba_grazyna_003",
+      "text": "Mielno ogłasza trzy dni żałoby."
+    },
+    {
+      "id": "boat_gruba_grazyna_004",
+      "text": "Grażyna, łap za wałki, może poniosą!"
+    },
+    {
+      "id": "boat_gruba_grazyna_005",
+      "text": "Słychać jeszcze „ja tu leżałam”!"
+    },
+    {
+      "id": "boat_gruba_grazyna_006",
+      "text": "Turnus przerwany w połowie masażu."
+    },
+    {
+      "id": "boat_gruba_grazyna_007",
+      "text": "Nawet sanatorium nie odbiera."
+    },
+    {
+      "id": "boat_gruba_grazyna_008",
+      "text": "Poszedł na dno cały zapas olejku."
+    },
+    {
+      "id": "boat_gruba_grazyna_009",
+      "text": "Pół Bałtyku pachnie teraz lakierem do włosów."
+    },
+    {
+      "id": "boat_gruba_grazyna_010",
+      "text": "Grażyna wyszła z wody sucha. Jak?!"
+    }
+  ],
+  "boat_parawan": [
+    {
+      "id": "boat_parawan_001",
+      "text": "Uwolniono dwanaście metrów linii brzegowej!"
+    },
+    {
+      "id": "boat_parawan_002",
+      "text": "Parawan padł! Widać morze, ja pierdolę!"
+    },
+    {
+      "id": "boat_parawan_003",
+      "text": "Granica polsko-polska właśnie runęła."
+    },
+    {
+      "id": "boat_parawan_004",
+      "text": "Janusz, suwerenność nam tonie!"
+    },
+    {
+      "id": "boat_parawan_005",
+      "text": "Rodzina obok zajęła już ten teren."
+    },
+    {
+      "id": "boat_parawan_006",
+      "text": "Flagi z gaci opuszczone do połowy."
+    },
+    {
+      "id": "boat_parawan_007",
+      "text": "Kijki wystają. Działkę można odzyskać."
+    },
+    {
+      "id": "boat_parawan_008",
+      "text": "Zniknął mur, który dzielił naród."
+    },
+    {
+      "id": "boat_parawan_009",
+      "text": "Dostęp do morza bez zgody szwagra!"
+    },
+    {
+      "id": "boat_parawan_010",
+      "text": "Materiał na majtki ocalał."
+    }
+  ],
+  "boat_kredyt_hipoteczny": [
+    {
+      "id": "boat_kredyt_hipoteczny_001",
+      "text": "Zatonął dom, hipoteka wypłynęła!"
+    },
+    {
+      "id": "boat_kredyt_hipoteczny_002",
+      "text": "Bank przejął właśnie cztery metry mułu."
+    },
+    {
+      "id": "boat_kredyt_hipoteczny_003",
+      "text": "Rata płynie dalej, kurwa mać."
+    },
+    {
+      "id": "boat_kredyt_hipoteczny_004",
+      "text": "Zostało tylko trzysta pięćdziesiąt rat."
+    },
+    {
+      "id": "boat_kredyt_hipoteczny_005",
+      "text": "Obciążenie było za duże."
+    },
+    {
+      "id": "boat_kredyt_hipoteczny_006",
+      "text": "Zdolność kredytowa właśnie dotknęła dna."
+    },
+    {
+      "id": "boat_kredyt_hipoteczny_007",
+      "text": "Doradca obiecał płynność. Jest."
+    },
+    {
+      "id": "boat_kredyt_hipoteczny_008",
+      "text": "Na hipotece zamieszkały już małże."
+    },
+    {
+      "id": "boat_kredyt_hipoteczny_009",
+      "text": "Dwa pokoje z morzem w środku."
+    },
+    {
+      "id": "boat_kredyt_hipoteczny_010",
+      "text": "Proszę o minutę ciszy dla wkładu własnego."
+    }
+  ],
+  "boat_szwagier": [
+    {
+      "id": "boat_szwagier_001",
+      "text": "Szwagier poszedł po ostatnie. Za daleko."
+    },
+    {
+      "id": "boat_szwagier_002",
+      "text": "Wypłynął sześciopak. Szwagra brak."
+    },
+    {
+      "id": "boat_szwagier_003",
+      "text": "Miał potrzymać piwo, zanurkował z nim."
+    },
+    {
+      "id": "boat_szwagier_004",
+      "text": "Chłop się zarzekał, że zna skrót."
+    },
+    {
+      "id": "boat_szwagier_005",
+      "text": "Szwagra znaleźliśmy pod stołem na dnie."
+    },
+    {
+      "id": "boat_szwagier_006",
+      "text": "Wyjebało korki od wszystkich butelek!"
+    },
+    {
+      "id": "boat_szwagier_007",
+      "text": "Prawie dopłynął na samych promilach."
+    },
+    {
+      "id": "boat_szwagier_008",
+      "text": "Ratować szwagra, jutro kładzie kafelki!"
+    },
+    {
+      "id": "boat_szwagier_009",
+      "text": "Kurwa, a kto mnie teraz odwiezie?"
+    },
+    {
+      "id": "boat_szwagier_010",
+      "text": "Na pomoc ruszyły dwie cysterny."
+    }
+  ],
+  "boat_ponton": [
+    {
+      "id": "boat_ponton_001",
+      "text": "Nic nie pompuj, poszedł szew."
+    },
+    {
+      "id": "boat_ponton_002",
+      "text": "Ponton wyzionął chińskie powietrze."
+    },
+    {
+      "id": "boat_ponton_003",
+      "text": "Gumowy sprzęt zawiódł w kluczowym momencie."
+    },
+    {
+      "id": "boat_ponton_004",
+      "text": "Z pontonu zostało chuja i wentyl."
+    },
+    {
+      "id": "boat_ponton_005",
+      "text": "Woda weszła przez napis wodoodporny."
+    },
+    {
+      "id": "boat_ponton_006",
+      "text": "Pompkę odłóż. Już po zawodach."
+    },
+    {
+      "id": "boat_ponton_007",
+      "text": "Ponton zamienił się w czepek."
+    },
+    {
+      "id": "boat_ponton_008",
+      "text": "Guma pękła. Teraz tłumacz się w domu."
+    },
+    {
+      "id": "boat_ponton_009",
+      "text": "Słychać ostatni oddech zaworka."
+    },
+    {
+      "id": "boat_ponton_010",
+      "text": "Łatka droższa niż cały okręt."
+    }
+  ],
+  "boat_kaczucha": [
+    {
+      "id": "boat_kaczucha_001",
+      "text": "Kaczka, kurwa! Ona miała dzieci w wannie!"
+    },
+    {
+      "id": "boat_kaczucha_002",
+      "text": "Gumowy drób poległ za ojczyznę."
+    },
+    {
+      "id": "boat_kaczucha_003",
+      "text": "Ostatnie kwa niosło się aż po Hel."
+    },
+    {
+      "id": "boat_kaczucha_004",
+      "text": "Kaczucha złożyła dziób na wieki."
+    },
+    {
+      "id": "boat_kaczucha_005",
+      "text": "Potwierdzam, kaczka bez pulsu i piszczałki."
+    },
+    {
+      "id": "boat_kaczucha_006",
+      "text": "To była maskotka całego pułku, ty chuju!"
+    },
+    {
+      "id": "boat_kaczucha_007",
+      "text": "Rosół zabezpieczony na całą zimę."
+    },
+    {
+      "id": "boat_kaczucha_008",
+      "text": "Żółty okręt wydusił z siebie smutne kwa."
+    },
+    {
+      "id": "boat_kaczucha_009",
+      "text": "W łazience ogłoszono żałobę narodową."
+    },
+    {
+      "id": "boat_kaczucha_010",
+      "text": "Śpij słodko, mały gumowy skurwielu."
+    }
+  ],
+  "boat_materac": [
+    {
+      "id": "boat_materac_001",
+      "text": "Z materaca zeszło powietrze i godność."
+    },
+    {
+      "id": "boat_materac_002",
+      "text": "Straciliśmy jedyne łóżko na wakacjach."
+    },
+    {
+      "id": "boat_materac_003",
+      "text": "Wylądował dupą na dnie."
+    },
+    {
+      "id": "boat_materac_004",
+      "text": "Materac pierdnął na pożegnanie!"
+    },
+    {
+      "id": "boat_materac_005",
+      "text": "Zawór uciekł z miejsca zdarzenia."
+    },
+    {
+      "id": "boat_materac_006",
+      "text": "Nadmuchiwałem to gówno pół godziny!"
+    },
+    {
+      "id": "boat_materac_007",
+      "text": "Teraz będziesz spać na szyszkach."
+    },
+    {
+      "id": "boat_materac_008",
+      "text": "Zostało prześcieradło i żal do ludzi."
+    },
+    {
+      "id": "boat_materac_009",
+      "text": "Ortopeda zaciera ręce."
+    },
+    {
+      "id": "boat_materac_010",
+      "text": "Nawet łatka zakleiła sobie oczy."
+    }
+  ],
+  "boat_wiaderko": [
+    {
+      "id": "boat_wiaderko_001",
+      "text": "Wiaderko poległo pełne mokrego piachu."
+    },
+    {
+      "id": "boat_wiaderko_002",
+      "text": "Zamek z piasku bez dostaw betonu!"
+    },
+    {
+      "id": "boat_wiaderko_003",
+      "text": "Łopatka została wdową."
+    },
+    {
+      "id": "boat_wiaderko_004",
+      "text": "Tyle huku o czternaście pięćdziesiąt!"
+    },
+    {
+      "id": "boat_wiaderko_005",
+      "text": "Rozjebał sprzęt budowlany trzylatka."
+    },
+    {
+      "id": "boat_wiaderko_006",
+      "text": "Grabki same nie udźwigną odbudowy kraju."
+    },
+    {
+      "id": "boat_wiaderko_007",
+      "text": "Wiaderko odwrócone. Babka nie wyszła."
+    },
+    {
+      "id": "boat_wiaderko_008",
+      "text": "Piasek oddano rodzinie."
+    },
+    {
+      "id": "boat_wiaderko_009",
+      "text": "Straciliśmy ostatni kibel polowy."
+    },
+    {
+      "id": "boat_wiaderko_010",
+      "text": "Uchwyt został w ręce. Reszta w historii."
+    }
+  ],
+  "crack": [
+    {
+      "id": "crack_001",
+      "text": "Spokojnie, to tylko gra. Chyba."
+    },
+    {
+      "id": "crack_002",
+      "text": "Koszt szybki dopiszemy do paragonu."
+    },
+    {
+      "id": "crack_003",
+      "text": "Gwarancja nie obejmuje wpierdolu."
+    },
+    {
+      "id": "crack_004",
+      "text": "Nie dzwoń do serwisu, wracaj na wojnę."
+    },
+    {
+      "id": "crack_005",
+      "text": "Przetrzyj ekran. Działa? Cuda."
+    },
+    {
+      "id": "crack_006",
+      "text": "To była wersja próbna ubezpieczenia."
+    },
+    {
+      "id": "crack_007",
+      "text": "Folia za pięć dych jednak się przydała."
+    },
+    {
+      "id": "crack_008",
+      "text": "Uff, nie mój telefon."
+    },
+    {
+      "id": "crack_009",
+      "text": "Za ten numer dostanę po ryju."
+    },
+    {
+      "id": "crack_010",
+      "text": "Sprawdzałem, czy ci jeszcze zależy."
+    },
+    {
+      "id": "crack_011",
+      "text": "Szkło hartowane, nerwy zwykłe."
+    },
+    {
+      "id": "crack_012",
+      "text": "Ile kosztowała ta sekunda strachu?"
+    },
+    {
+      "id": "crack_013",
+      "text": "Odłóż ryż. To był żart."
+    },
+    {
+      "id": "crack_014",
+      "text": "No, mina bezcenna."
+    },
+    {
+      "id": "crack_015",
+      "text": "Już ci się rata przypomniała?"
+    },
+    {
+      "id": "crack_016",
+      "text": "Oddychaj, matryca żyje."
+    },
+    {
+      "id": "crack_017",
+      "text": "Serce na chwilę zeszło do gaci, co?"
+    },
+    {
+      "id": "crack_018",
+      "text": "Kurwa, sam się nabrałem."
+    },
+    {
+      "id": "crack_019",
+      "text": "Widziałem, jak szukasz paragonu."
+    },
+    {
+      "id": "crack_020",
+      "text": "Halo, żyjesz tam za tą szybą?"
     }
   ]
 }

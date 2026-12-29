@@ -40,9 +40,10 @@ const counts = {
   defeat_zero: 10,
   breaking_news: 20,
 };
-for (const [key, n] of Object.entries(counts)) {
+for (const [key, entries] of Object.entries(comments)) {
+  const n = entries.length;
   const group = comments[key];
-  assert.equal(group.length, n);
+  assert(n >= (counts[key] || 1));
   group.forEach((v, i) => {
     assert.equal(v.id, key + "_" + String(i + 1).padStart(3, "0"));
     assert(v.text.trim());
@@ -56,11 +57,11 @@ for (const [key, n] of Object.entries(counts)) {
   }
 }
 const all = Object.values(comments).flat();
-assert.equal(all.length, 300);
+assert.equal(all.length, 1434);
 for (const field of ["text", "id"])
   assert.equal(
     new Set(all.map((c) => c[field].trim().toLowerCase())).size,
-    300,
+    all.length,
   );
 assert.equal(valid({ a: [0] }, "b", [11]), false);
 assert.equal(valid({}, "a", [9, 10]), false);
@@ -102,7 +103,7 @@ assert(c.tick(false).timeout);
 c.start(0);
 c.since -= 21000;
 assert(!c.tick(false).timeout);
-console.log("OK • 10 000 flot, 500 bitew, 300 tekstów, ceny, serie, timer");
+console.log("OK • 10 000 flot, 500 bitew, 1434 tekstów, ceny, serie, timer");
 
 import { routeAudio } from "../js/battle-audio.js";
 for (const shooter of [0, 1]) {
@@ -140,3 +141,69 @@ for (const name of ["shot", "glass", "boom", "print", "splash", "waves"]) {
   );
 }
 console.log("OK • podział dźwięków, zgodność meldunków, efekty MP3");
+import { radio, broadcastPool } from "../js/radio.js";
+const memory = () => ({
+  save(state) {
+    this.initial = state;
+  },
+});
+const firstStore = memory(),
+  secondStore = memory();
+const onAir = broadcastPool(comments, assets);
+const earlier = radio(onAir, secondStore);
+earlier.begin();
+const history = new Set([earlier.next("hit").id]);
+for (let game = 0; game < 20; game++) {
+  const a = radio(onAir, firstStore),
+    b = radio(onAir, secondStore);
+  const ap = a.packet(),
+    bp = b.packet();
+  assert(ap.length < 3000);
+  a.sync(bp, game + 577);
+  b.sync(ap, game + 577);
+  a.begin();
+  b.begin();
+  for (let k of Object.keys(comments)) {
+    if (k === "breaking_news") continue;
+    let used = 0;
+    for (let i = 0; i < 100; i++) {
+      const line = a.next(k);
+      if (["sabotage", "crack", "var", "idle", "repeat"].includes(k)) {
+        if (i % 2) b.next(k);
+      } else assert.equal(line?.id, b.next(k)?.id);
+      if (!line) continue;
+      assert(!history.has(line.id), line.id);
+      history.add(line.id);
+      used++;
+    }
+    if (onAir[k].length >= 20 && k !== "hit") assert(used > 0, k);
+  }
+}
+console.log(
+  "OK • pamięć po ponownym otwarciu, 2 urządzenia i 20 meczów bez duplikatów",
+  history.size,
+);
+const spoken = all.filter((x) => !x.id.startsWith("breaking_news_"));
+assert.equal(spoken.length, 1414);
+const available = new Set(assets.availableCommentAudio);
+assert.equal(available.size, assets.availableCommentAudio.length);
+assert(available.size >= 965);
+assert(assets.useExternalCommentAudio);
+assert.equal(Object.values(onAir).flat().length, available.size);
+for (const [k, min] of Object.entries(counts))
+  if (k !== "breaking_news") assert(onAir[k].length >= min);
+let bytes = 0;
+for (const id of available) {
+  const data = file(
+    new URL("../" + assets.paths.commentAudio + id + ".mp3", import.meta.url),
+  );
+  assert(data.length > 1000);
+  bytes += data.length;
+}
+assert.equal(bytes, assets.voiceBytes);
+console.log(
+  "OK • nagrania Edmunda na antenie",
+  available.size,
+  "z",
+  spoken.length,
+);

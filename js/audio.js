@@ -101,11 +101,25 @@ const funny = {
   },
   sprezyna(t) {
     for (let i = 0; i < 9; i++)
-      burst(180 + i * 25, 520 - i * 18, 0.09, t + i * 0.055, 0.22 - i * 0.02, "triangle");
+      burst(
+        180 + i * 25,
+        520 - i * 18,
+        0.09,
+        t + i * 0.055,
+        0.22 - i * 0.02,
+        "triangle",
+      );
   },
   pierd(t) {
     for (let i = 0; i < 16; i++)
-      wah(105 - i * 2.5 + Math.random() * 22, 62, 0.05, t + i * 0.033, 420, 0.75);
+      wah(
+        105 - i * 2.5 + Math.random() * 22,
+        62,
+        0.05,
+        t + i * 0.033,
+        420,
+        0.75,
+      );
     wah(70, 190, 0.18, t + 0.55, 500, 0.4);
   },
   kwak(t) {
@@ -114,14 +128,24 @@ const funny = {
   },
   kwakwakwa(t) {
     for (let i = 0; i < 4; i++)
-      wah(640 - i * 55, 360 - i * 40, i === 3 ? 0.34 : 0.1, t + i * 0.12, 1700 - i * 160, 0.85);
+      wah(
+        640 - i * 55,
+        360 - i * 40,
+        i === 3 ? 0.34 : 0.1,
+        t + i * 0.12,
+        1700 - i * 160,
+        0.85,
+      );
   },
   gwizdek(t) {
     burst(400, 1900, 0.42, t, 0.22);
     burst(1900, 300, 0.3, t + 0.4, 0.16);
   },
   klakson(t) {
-    for (const [d, len] of [[0, 0.16], [0.21, 0.42]]) {
+    for (const [d, len] of [
+      [0, 0.16],
+      [0.21, 0.42],
+    ]) {
       burst(311, 305, len, t + d, 0.14, "square");
       burst(392, 385, len, t + d, 0.14, "square");
     }
@@ -132,11 +156,24 @@ const funny = {
     wah(196, 130, 0.55, t + 0.44, 750, 0.7);
   },
 };
-let lastShot, shotBag = [];
+const extras = [
+  "bell_02",
+  "dishes_03",
+  "spring_02",
+  "spring_08",
+  "toilet_01",
+  "plop_01",
+  "pot_02",
+  "weird_03",
+];
+let lastShot,
+  shotBag = [];
 function shotName() {
   if (!shotBag.length) {
-    // Torba: wszystkie efekty i dwa zwykłe działa, potem nowe tasowanie.
-    shotBag = [...Object.keys(funny), "dzialo", "dzialo"].sort(() => Math.random() - 0.5);
+    // Torba: efekty komediowe i zwykłe działo, potem nowe tasowanie.
+    shotBag = [...Object.keys(funny), ...extras, "dzialo"].sort(
+      () => Math.random() - 0.5,
+    );
     if (shotBag.at(-1) === lastShot) shotBag.reverse();
   }
   return (lastShot = shotBag.pop());
@@ -146,7 +183,10 @@ export function beep(kind, t = 0, volume = 1) {
   if (kind === "shot") {
     const name = shotName();
     if (funny[name]) return funny[name](t);
+    if (builtins.get(name))
+      return sample(builtins.get(name), 0.68, 0.92 + Math.random() * 0.22, t);
   }
+  if (Object.hasOwn(funny, kind)) return funny[kind](t);
   if (builtins.get(kind) instanceof AudioBuffer) {
     const gain = {
       shot: 0.88,
@@ -237,7 +277,10 @@ async function clip(id, ship) {
         .catch(() => null),
     );
   }
-  return cache.get(url);
+  const req = cache.get(url);
+  const audio = await req;
+  if (!audio && cache.get(url) === req) cache.delete(url);
+  return audio;
 }
 export async function shipSound(id, final) {
   if (!ctx || !prefs.sfx || document.hidden) return;
@@ -326,9 +369,23 @@ export async function shipSound(id, final) {
       b(108, 20, 0.89, 1.52, 0.8);
   }
 }
+// Shared table mode: pass the microphone on actual playback completion.
+// An expired connection can never hold the other phone indefinitely.
+let peerTimeout,
+  notifyVoice = () => {};
+export function onVoiceState(listener) {
+  notifyVoice = listener;
+}
+export function peerVoice(active) {
+  clearTimeout(peerTimeout);
+  peerTimeout = active ? setTimeout(() => peerVoice(false), 11500) : null;
+  if (!active && !talking) drain();
+}
 export function silence() {
+  if (talking) notifyVoice(false);
   version++;
-  talking = waiting = null;
+  talking = waiting = finale = null;
+  ambience();
   clearTimeout(watchdog);
   if (window.speechSynthesis?.speaking || window.speechSynthesis?.pending)
     window.speechSynthesis.cancel();
@@ -343,8 +400,9 @@ export function silence() {
   }
 }
 // Komentator nie ucina sam siebie. Czeka tylko jedna, najnowsza kwestia;
-// zatopienie nie da się wypchnąć zwykłym pudłem, a finał przerywa wszystko.
-let talking = null,
+// zatopienie nie da się wypchnąć zwykłym pudłem, a finał ma własną puentę.
+let finale = null,
+  talking = null,
   waiting = null,
   watchdog;
 const moods = {
@@ -358,31 +416,53 @@ const moods = {
   idle: { priority: 0, rate: 0.98, pitch: 0.84 },
 };
 const mood = (c) =>
-  moods[c.id.replace(/_\d+$/, "")] || { priority: 1, rate: 1.1, pitch: 0.92 };
+  (c.id.startsWith("boat_")
+    ? moods.sink
+    : moods[c.id.replace(/_\d+$/, "")]) || {
+    priority: 1,
+    rate: 1.1,
+    pitch: 0.92,
+  };
 function finished(token) {
   if (token !== version) return;
   clearTimeout(watchdog);
   talking = voice = null;
+  ambience();
   radioNoise?.stop();
   radioNoise = null;
-  const next = waiting;
-  waiting = null;
+  drain();
+  if (!talking) notifyVoice(false);
+}
+function drain() {
+  const next = waiting,
+    closing = finale;
+  waiting = finale = null;
   if (next) speak(next);
+  if (closing) speak(closing);
 }
 export async function speak(c) {
   if (!ctx || !prefs.narrator || document.hidden) return;
   const m = mood(c);
-  if (talking && m.priority < 3) {
+  if (talking || peerTimeout) {
+    if (c.id.startsWith("defeat_zero_") && waiting?.id.startsWith("victory_")) {
+      finale = c;
+      return true;
+    }
+    clip(c.id, false);
     if (m.priority && (!waiting || m.priority >= mood(waiting).priority))
       waiting = c;
     return true;
   }
   silence();
   talking = c;
+  notifyVoice(true);
   const token = version;
   // Część przeglądarek gubi zdarzenie końca mowy. Bez tego narrator by zamilkł.
   watchdog = setTimeout(() => finished(token), 3000 + c.text.length * 110);
-  const buf = await clip(c.id, false);
+  const buf = await Promise.race([
+    clip(c.id, false),
+    new Promise((r) => setTimeout(r, 2400)),
+  ]);
   if (token !== version || document.hidden || !prefs.narrator) return;
   if (!buf) {
     const v = window.speechSynthesis
@@ -418,6 +498,8 @@ export async function speak(c) {
     finished(token);
     return false;
   }
+  clearTimeout(watchdog);
+  watchdog = setTimeout(() => finished(token), buf.duration * 1000 + 1200);
   voice = ctx.createBufferSource();
   voice.buffer = buf;
   voice.onended = () => finished(token);
@@ -450,6 +532,7 @@ export async function speak(c) {
       finished(token);
     };
   }
+  ambience();
   voice.start();
   return true;
 }
@@ -469,7 +552,13 @@ async function loadBuiltin(id) {
   if (builtins.has(id)) return;
   builtins.set(id, null);
   try {
-    const res = await fetch("./assets/audio/sea/" + id + ".mp3");
+    const res = await fetch(
+      "./assets/audio/" +
+        (extras.includes(id) ? "gags" : "sea") +
+        "/" +
+        id +
+        ".mp3",
+    );
     if (!res.ok) throw Error();
     const buf = await ctx.decodeAudioData(await res.arrayBuffer());
     builtins.set(id, buf);
@@ -483,7 +572,15 @@ async function loadBuiltin(id) {
 }
 export function warm() {
   if (!ctx || !prefs.sfx) return;
-  for (const k of ["waves", "shot", "splash", "boom", "glass", "print"])
+  for (const k of [
+    "waves",
+    "shot",
+    "splash",
+    "boom",
+    "glass",
+    "print",
+    ...extras,
+  ])
     loadBuiltin(k);
   if (scene !== "menu")
     for (const id of assets.availableShipAudio) clip(id, true);
@@ -497,7 +594,7 @@ function ambience() {
     0.25,
   );
   bus.gain.setTargetAtTime(
-    prefs.sfx && !document.hidden ? 0.78 : 0,
+    prefs.sfx && !document.hidden ? (talking ? 0.36 : 0.78) : 0,
     ctx.currentTime,
     0.02,
   );

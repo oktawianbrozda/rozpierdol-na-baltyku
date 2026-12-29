@@ -20,7 +20,10 @@ paths = ['./'] + sorted(
     for path in Path(folder).rglob('*') if offline_file(path)
 ) + ['manifest.json', 'index.html']
 
+assets=json.loads(Path('data/assets-manifest.json').read_text())
 worker = r"""
+const voicePrefix="edmund-"+new URL(self.registration.scope).pathname+"-";
+const voices=voicePrefix+"VOICE_REV";
 const url = path => new URL(path, self.registration.scope).href;
 
 self.addEventListener("install", e => e.waitUntil(
@@ -43,6 +46,7 @@ self.addEventListener("message", e => {
 
 self.addEventListener("activate", e => e.waitUntil((async () => {
   for (const k of await caches.keys()) {
+    if(k.startsWith(voicePrefix) && k!==voices) await caches.delete(k);
     if (k.startsWith("rnb-") && k !== version) await caches.delete(k);
   }
   await clients.claim();
@@ -52,12 +56,21 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET" || !req.url.startsWith(self.registration.scope)) return;
   e.respondWith((async () => {
-    const cache = await caches.open(version);
+    const clip=req.url.startsWith(url("assets/audio/comments/"));
+    const cache = await caches.open(clip ? voices : version);
     const isHome = req.mode === "navigate" &&
       [url("./"), url("index.html")].includes(req.url.split("?")[0]);
     const hit = await cache.match(isHome ? url("index.html") : req);
     if (hit) return hit;
-    const r = await fetch(req);
+    let r;
+    try {
+      r = await fetch(req);
+    } catch (error) {
+      // WebKit exposes a rejected respondWith as an uncaught page error.
+      // Let the player handle an unavailable optional track normally.
+      if(clip) return new Response(null, {status:503,statusText:"Offline"});
+      throw error;
+    }
     if (r.ok && r.status === 200 && /\.(mp3|webp)$/.test(req.url)) {
       await cache.put(req, r.clone()).catch(() => {});
     }
@@ -65,6 +78,7 @@ self.addEventListener("fetch", e => {
   })());
 });
 """
+worker=worker.replace("VOICE_REV",assets["voiceRevision"])
 listing = json.dumps(paths, indent=2)
 revision = hashlib.sha256((listing + worker).encode())
 for path in paths[1:]:

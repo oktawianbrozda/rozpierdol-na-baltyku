@@ -1,13 +1,42 @@
-const version = "rnb-ed565ecf36", files = [
+const version = "rnb-40b21caad2", files = [
   "./",
   "assets/admirals/bobr.svg",
+  "assets/admirals/bobr.webp",
   "assets/admirals/grazyna.svg",
+  "assets/admirals/grazyna.webp",
   "assets/admirals/halinka.svg",
+  "assets/admirals/halinka.webp",
   "assets/admirals/janusz.svg",
+  "assets/admirals/janusz.webp",
   "assets/admirals/mewa.svg",
+  "assets/admirals/mewa.webp",
   "assets/admirals/mietek.svg",
+  "assets/admirals/mietek.webp",
   "assets/admirals/rybak.svg",
+  "assets/admirals/rybak.webp",
   "assets/admirals/seba.svg",
+  "assets/admirals/seba.webp",
+  "assets/apps/allegro.svg",
+  "assets/apps/bank.svg",
+  "assets/apps/facebook.svg",
+  "assets/apps/gmail.svg",
+  "assets/apps/instagram.svg",
+  "assets/apps/messages.svg",
+  "assets/apps/messenger.svg",
+  "assets/apps/olx.svg",
+  "assets/apps/revolut.svg",
+  "assets/apps/spotify.svg",
+  "assets/apps/tinder.svg",
+  "assets/apps/uber.svg",
+  "assets/apps/whatsapp.svg",
+  "assets/audio/gags/bell_02.mp3",
+  "assets/audio/gags/dishes_03.mp3",
+  "assets/audio/gags/plop_01.mp3",
+  "assets/audio/gags/pot_02.mp3",
+  "assets/audio/gags/spring_02.mp3",
+  "assets/audio/gags/spring_08.mp3",
+  "assets/audio/gags/toilet_01.mp3",
+  "assets/audio/gags/weird_03.mp3",
   "assets/audio/sea/boom.mp3",
   "assets/audio/sea/glass.mp3",
   "assets/audio/sea/print.mp3",
@@ -24,6 +53,7 @@ const version = "rnb-ed565ecf36", files = [
   "assets/audio/ships/szwagier.mp3",
   "assets/audio/ships/wiaderko.mp3",
   "assets/audio/ships/wpierdol.mp3",
+  "assets/baltyk-sea.webp",
   "assets/baltyk.webp",
   "assets/fonts/Barlow-Medium.ttf",
   "assets/fonts/BarlowCondensed-ExtraBold.ttf",
@@ -33,15 +63,25 @@ const version = "rnb-ed565ecf36", files = [
   "assets/icons/icon-192.png",
   "assets/icons/icon-512.png",
   "assets/ships/gruba_grazyna.svg",
+  "assets/ships/gruba_grazyna.webp",
   "assets/ships/kaczucha.svg",
+  "assets/ships/kaczucha.webp",
   "assets/ships/kredyt_hipoteczny.svg",
+  "assets/ships/kredyt_hipoteczny.webp",
   "assets/ships/materac.svg",
+  "assets/ships/materac.webp",
   "assets/ships/parawan.svg",
+  "assets/ships/parawan.webp",
   "assets/ships/ponton.svg",
+  "assets/ships/ponton.webp",
   "assets/ships/rozpierdol.svg",
+  "assets/ships/rozpierdol.webp",
   "assets/ships/szwagier.svg",
+  "assets/ships/szwagier.webp",
   "assets/ships/wiaderko.svg",
+  "assets/ships/wiaderko.webp",
   "assets/ships/wpierdol.svg",
+  "assets/ships/wpierdol.webp",
   "css/styles.css",
   "css/themes.css",
   "data/admirals.json",
@@ -53,11 +93,15 @@ const version = "rnb-ed565ecf36", files = [
   "js/app.js",
   "js/audio.js",
   "js/battle-audio.js",
+  "js/bulletins.js",
   "js/comments.js",
   "js/effects.js",
   "js/game-engine.js",
   "js/net.js",
+  "js/offline.js",
   "js/placement.js",
+  "js/pranks.js",
+  "js/radio.js",
   "js/ui.js",
   "js/updates.js",
   "js/vendor/qr.js",
@@ -65,6 +109,8 @@ const version = "rnb-ed565ecf36", files = [
   "index.html"
 ];
 
+const voicePrefix="edmund-"+new URL(self.registration.scope).pathname+"-";
+const voices=voicePrefix+"612d70b28ab3fa";
 const url = path => new URL(path, self.registration.scope).href;
 
 self.addEventListener("install", e => e.waitUntil(
@@ -87,6 +133,7 @@ self.addEventListener("message", e => {
 
 self.addEventListener("activate", e => e.waitUntil((async () => {
   for (const k of await caches.keys()) {
+    if(k.startsWith(voicePrefix) && k!==voices) await caches.delete(k);
     if (k.startsWith("rnb-") && k !== version) await caches.delete(k);
   }
   await clients.claim();
@@ -96,12 +143,21 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET" || !req.url.startsWith(self.registration.scope)) return;
   e.respondWith((async () => {
-    const cache = await caches.open(version);
+    const clip=req.url.startsWith(url("assets/audio/comments/"));
+    const cache = await caches.open(clip ? voices : version);
     const isHome = req.mode === "navigate" &&
       [url("./"), url("index.html")].includes(req.url.split("?")[0]);
     const hit = await cache.match(isHome ? url("index.html") : req);
     if (hit) return hit;
-    const r = await fetch(req);
+    let r;
+    try {
+      r = await fetch(req);
+    } catch (error) {
+      // WebKit exposes a rejected respondWith as an uncaught page error.
+      // Let the player handle an unavailable optional track normally.
+      if(clip) return new Response(null, {status:503,statusText:"Offline"});
+      throw error;
+    }
     if (r.ok && r.status === 200 && /\.(mp3|webp)$/.test(req.url)) {
       await cache.put(req, r.clone()).catch(() => {});
     }

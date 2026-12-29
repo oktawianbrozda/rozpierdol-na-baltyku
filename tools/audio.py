@@ -1,5 +1,6 @@
 """Optional, offline helper. Only --generate contacts a paid speech API."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,7 @@ parser.add_argument('--generate', action='store_true', help='Wyślij wskazane te
 parser.add_argument('--limit', type=int, default=1, help='Maksymalna liczba nowych nagrań')
 parser.add_argument('--sync', action='store_true', help='Zapisz listy istniejących plików MP3')
 args = parser.parse_args()
-lines = [line for deck in read('comments').values() for line in deck]
+lines = [line for k,deck in read('comments').items() if k != 'breaking_news' for line in deck]
 ships = read('ships')
 manifest = read('assets-manifest')
 
@@ -48,4 +49,13 @@ for group, items in [('comment',lines),('ship',ships)]:
     manifest['available'+group.title()+'Audio']=ids
     manifest['useExternal'+group.title()+'Audio']=bool(ids)
 if args.sync:
+    revision=hashlib.sha256()
+    size=0
+    for name in sorted(manifest['availableCommentAudio']):
+        data=audio('comment',{'id':name}).read_bytes()
+        revision.update(name.encode())
+        revision.update(data)
+        size+=len(data)
+    manifest['voiceRevision']=revision.hexdigest()[:14]
+    manifest['voiceBytes']=size
     (root/'data/assets-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

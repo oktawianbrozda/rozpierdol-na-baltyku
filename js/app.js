@@ -1,3 +1,7 @@
+import { voicePack } from "./offline.js";
+import { radio, openRadioStore, broadcastPool } from "./radio.js";
+import { bell, review, tricks, prank, easter } from "./pranks.js";
+import { inbox } from "./effects.js";
 import {
   pick,
   resolve,
@@ -36,6 +40,8 @@ import { startUpdates, showUpdates } from "./updates.js";
 import qrcode from "./vendor/qr.js";
 import { routeAudio } from "./battle-audio.js";
 import {
+  onVoiceState,
+  peerVoice,
   init,
   beep,
   speak,
@@ -80,10 +86,17 @@ configure({ ships, admirals, assets });
 init(settings, assets);
 document.addEventListener("pointerdown", unlock, { passive: true });
 document.addEventListener("keydown", unlock);
+const pool = broadcastPool(comments, assets);
+const channel = radio(pool, await openRadioStore());
+const demos = Object.fromEntries(
+  ["sink", "miss", "hit", "repeat", "streak_hit_3"]
+    .map((k) => [k, pool[k]])
+    .filter(([, pool]) => pool.length),
+);
+const demoDraw = decks(demos);
 const draw = decks(comments),
   clock = new Clock();
 let nearby = false,
-  matchDraw = draw,
   sharedSeed,
   curtainPending = false,
   wobble,
@@ -126,10 +139,30 @@ const later = (fn, ms) => {
   }, ms);
 };
 const send = (type, body = {}) => net?.send({ type, round, ...body });
+onVoiceState((active) => {
+  if (online && nearby && started) send("onAir", { active });
+});
+const personal = new Set(["repeat", "sabotage", "idle", "var", "crack"]);
+function matchDraw(k, test) {
+  const line = channel.next(k, test);
+  if (online && line && personal.has(k)) send("aside", { id: line.id });
+  return line;
+}
+let varUsed = false,
+  lastMiss = [null, null],
+  sentTrick = 0,
+  receivedTrick = 0,
+  insultAt = 0,
+  easterUsed = false,
+  started = false;
 function reset() {
+  started = easterUsed = varUsed = false;
+  lastMiss = [null, null];
+  receivedTrick = sentTrick = insultAt = 0;
   stamp++;
   clearFx();
   stopSounds();
+  peerVoice(false);
   boards = [empty(), empty()];
   fleets = [null, null];
   pranks = [false, false];
@@ -147,7 +180,7 @@ function home() {
   net?.close();
   net = null;
   online = nearby = curtainPending = false;
-  matchDraw = draw;
+  channel.sync();
   audioScene("menu");
   round = 1;
   me = 0;
@@ -220,7 +253,7 @@ function curtain(i, next) {
   clearFx(true);
   show(
     `<div class="center"><h2>🫡 TAJEMNICA WOJSKOWA</h2>${portrait(players[i])}<p>Przekaż telefon graczowi <strong>${esc(players[i].nick)}</strong>.</p><p>${esc(players[1 - i].nick)}, nie podglądaj, bo cię wypierdolimy z marynarki.</p>
- ${btn("revealTurn", "MAM TELEFON", "primary", "disabled")}${btn("quit", "Wyjdź", "link")}</div>`,
+ ${btn("revealTurn", "MAM TELEFON", "primary", "disabled")}${lastMiss[me] !== null && !varUsed ? btn("var", "Sprawdź VAR", "small") : ""}${btn("quit", "Wyjdź", "link")}</div>`,
     "cover",
   );
   passNext = next;
@@ -310,7 +343,7 @@ function room(c) {
   }
   const self = players[0];
   sharedSeed = crypto.getRandomValues(new Uint32Array(1))[0];
-  if (!c) matchDraw = decks(comments, sharedSeed);
+
   audioScene("room", nearby);
 
   me = c ? 1 : 0;
@@ -344,7 +377,8 @@ function room(c) {
           timer,
           nearby,
           seed: sharedSeed,
-          protocol: 2,
+          protocol: 3,
+          heard: channel.packet(),
         });
       }
     },
@@ -366,6 +400,7 @@ function room(c) {
       ) {
         net?.close();
         net = null;
+        peerVoice(false);
         $("#lost")?.remove();
         toast(text);
         return;
@@ -377,6 +412,14 @@ function room(c) {
 }
 function receive(m) {
   if (!online || m.round !== round) return;
+  if (m.type === "onAir" && nearby && typeof m.active === "boolean")
+    peerVoice(m.active);
+  if (
+    m.type === "aside" &&
+    typeof m.id === "string" &&
+    personal.has(m.id.replace(/_\d+$/, ""))
+  )
+    channel.note(m.id);
   if (
     m.type === "hello" &&
     phase === "room" &&
@@ -386,8 +429,9 @@ function receive(m) {
   ) {
     if (me === 1) {
       nearby = m.nearby === true;
-      if (Number.isInteger(m.seed)) matchDraw = decks(comments, m.seed);
+      if (Number.isInteger(m.seed)) sharedSeed = m.seed;
     }
+    channel.sync(m.heard, sharedSeed);
     if (!m.protocol && nearby) {
       nearby = false;
       toast("Starsza wersja gry. Używam pełnego dźwięku.");
@@ -435,6 +479,34 @@ function receive(m) {
   ) {
     waitingShot = null;
     perform(m.r);
+  }
+  if (
+    m.type === "trick" &&
+    phase === "battle" &&
+    turn === me &&
+    m.moveId === moveId &&
+    Number.isInteger(m.n) &&
+    tricks[m.n] &&
+    Date.now() >= receivedTrick
+  ) {
+    receivedTrick = Date.now() + 10000;
+    prank(players[other()].nick, m.n, matchDraw("sabotage"));
+  }
+  if (phase === "battle" && !varUsed) {
+    // The host decides concurrent VAR requests.
+    if (
+      m.type === "reviewRequest" &&
+      me === 0 &&
+      boards[0].marks[m.i] === "miss"
+    )
+      awardVar(1, m.i);
+    if (
+      m.type === "reviewAward" &&
+      me === 1 &&
+      [0, 1].includes(m.player) &&
+      boards[1 - m.player].marks[m.i] === "miss"
+    )
+      awardVar(m.player, m.i);
   }
   if (
     m.type === "taunt" &&
@@ -486,9 +558,19 @@ function startTurn() {
       return;
     }
   }
+  if (!started) {
+    started = true;
+    channel.begin();
+    const intro = matchDraw(round === 1 ? "start" : "again");
+    if (intro) {
+      report = intro.text;
+      if (!nearby || me === first) speak(intro);
+    }
+  }
   phase = "battle";
   audioScene("battle", nearby);
   busy = false;
+  if ($("#cool")) dismiss();
   showMine = turn !== me;
   clock.start(timer);
   battle();
@@ -500,7 +582,8 @@ function startTurn() {
     pranks[me] = false;
     crack();
     later(() => {
-      if (phase === "battle" && !busy && turn === me) comment(draw("sink"));
+      if (phase === "battle" && !busy && turn === me)
+        comment(matchDraw("crack") || matchDraw("sabotage"));
     }, 2000);
   }
   if (queued) {
@@ -508,6 +591,13 @@ function startTurn() {
     queued = null;
     receive(m);
   }
+}
+function awardVar(player, i) {
+  varUsed = true;
+  $("[data-act=var]")?.remove();
+  if (online && me === 0) send("reviewAward", { player, i });
+  if (player === me) review(i, matchDraw("var"));
+  else toast(players[player].nick + " sprawdza VAR. Sędzia już się śmieje.");
 }
 function battle() {
   const t = tension(boards);
@@ -530,6 +620,12 @@ function battle() {
  ${online ? '<div class="row tactics">' + btn("taunts", "💬 Zaczepki", "small") + (nearby ? btn("fleetHold", "Przytrzymaj • flota", "small") : "") + btn("mix", icon(settings.sfx ? "sound" : "mute"), "small", 'aria-label="Dźwięk bitwy"') + "</div>" : ""}`,
     "battle",
   );
+  $("header > .icon").outerHTML = bell();
+  if (lastMiss[me] !== null && !varUsed)
+    $(".report").insertAdjacentHTML(
+      "beforeend",
+      btn("var", "Sprawdź VAR", "small check-var"),
+    );
   if (nearby) {
     const b = $("[data-act=fleetHold]");
     const hide = () => {
@@ -582,14 +678,16 @@ function battle() {
   };
 }
 function fire(i) {
-  if (
-    phase !== "battle" ||
-    turn !== me ||
-    busy ||
-    boards[other()].marks[i] ||
-    (online && !connected)
-  )
+  if (phase !== "battle" || turn !== me || busy || (online && !connected))
     return;
+  if (boards[other()].marks[i]) {
+    if (Date.now() > insultAt) {
+      insultAt = Date.now() + 3200;
+      beep("bad");
+      comment(matchDraw("repeat"));
+    }
+    return;
+  }
   if (online) {
     busy = true;
     waitingShot = i;
@@ -599,6 +697,7 @@ function fire(i) {
   } else perform(resolve(fleets[other()], boards[other()], i));
 }
 function comment(c, audible = true) {
+  if (!c) return;
   report = c.text;
   if ($("#report")) $("#report").textContent = report;
   if (audible) speak(c);
@@ -614,13 +713,37 @@ function perform(r) {
     final = left(b) === 0;
   const special = category(b, r.kind),
     drunk = b.misses > 0 && b.misses % 5 === 0;
-  const quote = matchDraw(special, (x) =>
-    r.ship === "kaczucha"
-      ? x.includes("kaczk")
-      : special === "last_ship"
-        ? x.includes("materac") === !b.sunk.materac
-        : !x.includes("kaczk"),
-  );
+  const wrongBoat = (x) =>
+    (/kaczk/i.test(x) && r.ship !== "kaczucha") ||
+    (special === "last_ship" && x.includes("materac") && b.sunk.materac);
+  let quote;
+  if (!final) {
+    const boatKey = ship && "boat_" + r.ship;
+    const ordinary = special === "hit" || special === "miss";
+    // Mix ten specific ship decks with general reactions through the whole season.
+    if (special === "sink" && (moveId + shooter) % 2 === 0)
+      quote = matchDraw(boatKey);
+    if (!quote && ordinary && moveId % 17 === 5) quote = matchDraw("couple");
+    if (!quote) quote = matchDraw(special, (x) => !wrongBoat(x));
+    if (!quote && ship && special === "last_ship")
+      quote = matchDraw(boatKey) || matchDraw("sink", (x) => !wrongBoat(x));
+    if (!quote && !ordinary && !ship) quote = matchDraw(r.kind);
+    if (!quote && (ship || (ordinary && moveId > 60)))
+      quote = matchDraw("couple");
+  }
+  if (r.kind === "miss" && shooter === me && !varUsed) lastMiss[me] = r.i;
+  if (
+    shooter === me &&
+    !easterUsed &&
+    !final &&
+    (drunk || r.kind === "hit") &&
+    Math.random() < (drunk ? 0.09 : 0.013)
+  ) {
+    easterUsed = true;
+    later(() => {
+      if (phase === "battle") easter();
+    }, 720);
+  }
   report =
     coord(r.i) +
     " • " +
@@ -632,6 +755,11 @@ function perform(r) {
   battle();
   const view = $(showMine ? "#mine" : "#enemy");
   $("#status").textContent = report;
+  $("#report").textContent = ship
+    ? "Załoga nadaje sygnał SOS…"
+    : r.kind === "miss"
+      ? "Zmiana warty"
+      : "Ładuj ponownie!";
   const mix = routeAudio(nearby, shooter, me);
   // During an online game the shooter has already fired locally.
   impact(view, r, ship, final, drunk, {
@@ -645,7 +773,7 @@ function perform(r) {
   moveId++;
   const thisMove = moveId;
   if (final) $("dialog").close();
-  if (!final)
+  if (!final && quote)
     later(
       () => {
         if (phase === "battle" && thisMove === moveId)
@@ -665,11 +793,11 @@ function perform(r) {
   later(
     () => {
       if (miss && !online) {
-        report = "";
+        report = "Ostatni strzał rywala • " + coord(r.i) + " • pudło";
         curtain(turn, startTurn);
       } else startTurn();
     },
-    miss ? 1350 : ship ? 1550 : 600,
+    miss ? 1350 : broken ? 2150 : ship ? 1550 : 600,
   );
 }
 function finish(w) {
@@ -681,11 +809,20 @@ function finish(w) {
   $("#lost")?.remove();
   if (online && boards.every((b) => left(b) > 0))
     send("fleet", { board: fleets[me] });
-  const win = matchDraw("victory"),
+  const win = matchDraw("victory") || { text: "Bałtyk zdobyty!" },
     mix = routeAudio(nearby, w, me);
-  if (mix.victory) later(() => speak(win), 650);
+  if (mix.victory && win.id)
+    later(() => {
+      speak(win);
+      if (zero) speak(zero);
+    }, 650);
   if (mix.receipt) beep("print", 0.25);
-  result(players, boards, w, win, () => matchDraw("defeat_zero"));
+  const zero = left(boards[w]) === 10 ? matchDraw("defeat_zero") : null;
+  result(players, boards, w, win, () => zero || { text: "Zero zatopień." });
+  $(".end .stack").insertAdjacentHTML(
+    "beforeend",
+    btn("inbox", icon("radio") + " Powiadomienia z bitwy", "link"),
+  );
 }
 function revealBoards() {
   if (!fleets.every(Boolean)) {
@@ -745,11 +882,13 @@ function options() {
    .join("")}</select>
  <div class="row">${btn("testShip", "▶ Zatop", "", 'type="button"')}${btn("testSlow", "▶ Killcam", "", 'type="button"')}${btn("testShot", "▶ Strzał", "", 'type="button"')}</div>
  ${btn("testVoice", icon("radio") + " Test radia", "", 'type="button"')}
- <p id="voiceInfo" role="status">Bez nagrań MP3 słychać lokalny polski głos telefonu, jeśli jest dostępny. Filtr pasma działa na MP3, szum i przyciski radia także na głosie systemowym.</p></details>
+ <p id="voiceInfo" role="status">Edmund • polski komentarz generowany przez ElevenLabs. Kolejne naciśnięcia odtwarzają różne reakcje.</p>
+ <button type="button" class="small" id="offlineVoice">Sprawdzam pamięć…</button></details>
  <button type="button" class="small" id="updates">Sprawdź aktualizacje</button>
  ${btn("home", "Gotowe", "primary", 'type="button"')}</form>`,
     "settings",
   );
+  voicePack($("#offlineVoice"), assets);
   showUpdates();
   $("form").onchange = ({ target: t }) => {
     if (!t.name) return;
@@ -856,12 +995,14 @@ document.addEventListener("click", (e) => {
         break;
       }
       stopSounds();
-      const line = comments.sink[7];
+      const line = Object.keys(demos).length
+        ? demoDraw(pick(Object.keys(demos)))
+        : draw("hit");
       info.textContent = line.text;
       speak(line).then((ok) => {
         if (ok === false)
           info.textContent =
-            "Brak lokalnego polskiego głosu. Gra nadal wyświetla wszystkie meldunki.";
+            "Nagranie niedostępne. Podłącz internet lub pobierz głos offline.";
       });
       break;
     }
@@ -871,7 +1012,7 @@ document.addEventListener("click", (e) => {
     case "rules":
       modal(
         "Jak rozpętać wojnę?",
-        `<p>Każdy admirał ma 10 okrętów. Jeden zajmuje 4 pola, dwa po 3, trzy po 2 i cztery po jednym. Nie mogą się stykać, nawet rogami.</p><p>Rozstaw flotę palcem albo wylosuj. Rozpoczynającego wybiera los. Dotknij pola wroga, by strzelić. Trafiasz? Popraw! Pudło oddaje turę przeciwnikowi.</p><p>Woda wokół wraku oznacza się sama. Wygrywa ten, kto zatopi całą flotę wroga. Po upływie opcjonalnego timera sztab strzela na chybił trafił.</p><p>Na jednym telefonie przekazuj go dopiero po zasłonięciu planszy. Online wyślij znajomemu kod. Nie odświeżaj strony podczas bitwy.</p>`,
+        `<p>Każdy admirał ma 10 okrętów. Jeden zajmuje 4 pola, dwa po 3, trzy po 2 i cztery po jednym. Nie mogą się stykać, nawet rogami.</p><p>Rozstaw flotę palcem albo wylosuj. Rozpoczynającego wybiera los. Dotknij pola wroga, by strzelić. Trafiasz? Popraw! Pudło oddaje turę przeciwnikowi.</p><p>Woda wokół wraku oznacza się sama. Wygrywa ten, kto zatopi całą flotę wroga. Po upływie opcjonalnego timera sztab strzela na chybił trafił.</p><p>Na jednym telefonie przekazuj go dopiero po zasłonięciu planszy. Online wyślij znajomemu kod. Nie odświeżaj strony podczas bitwy.</p><p>○ to pudło, paski to pewna woda, ogień oznacza trafienie, a czerwony krzyż wrak. Żółta ramka wskazuje ostatni strzał.</p><p>Po pudle możesz raz na mecz zażądać VAR. Gdy rywal strzela online, otwórz Zaczepki i wyślij mu sabotaż. Po użyciu odczekaj 10 sekund.</p><p>Dotknij powiadomienia, by przejść do następnego. Przytrzymaj, żeby doczytać. Dzwonek otwiera wszystkie depesze z tej bitwy.</p>`,
       );
       break;
     case "local":
@@ -944,18 +1085,58 @@ document.addEventListener("click", (e) => {
     case "dismiss":
       dismiss();
       break;
-    case "taunts":
-      if (Date.now() < sendAfter) {
-        toast("Odczekaj chwilę, admirale.");
+    case "inbox":
+      inbox();
+      break;
+    case "var":
+      if (
+        (phase === "battle" || phase === "curtain") &&
+        !varUsed &&
+        lastMiss[me] !== null
+      ) {
+        if (online && me === 1) {
+          b.disabled = true;
+          send("reviewRequest", { i: lastMiss[me] });
+        } else awardVar(me, lastMiss[me]);
+      }
+      break;
+    case "prank": {
+      if (
+        turn === me ||
+        Date.now() < sentTrick ||
+        !connected ||
+        busy ||
+        phase !== "battle"
+      ) {
+        dismiss();
+        toast("Poczekaj na ruch rywala.");
         break;
       }
+      const n = +b.dataset.n;
+      sentTrick = Date.now() + 10000;
+      send("trick", { n, moveId });
+      dismiss();
+      toast("Sabotaż wysłany!");
+      break;
+    }
+    case "taunts":
       modal(
         "Wojna psychologiczna",
         '<div class="taunts">' +
           taunts
             .map((t, i) => btn("say", t, "", 'data-n="' + i + '"'))
             .join("") +
-          "</div>",
+          "</div><h3>Sabotaż</h3>" +
+          (turn === me
+            ? "<p>Dostępny w turze rywala.</p>"
+            : '<div class="taunts">' +
+              tricks
+                .map(([emoji, name], n) =>
+                  btn("prank", emoji + " " + name, "", 'data-n="' + n + '"'),
+                )
+                .join("") +
+              "</div>") +
+          '<p id="cool"></p>',
         btn("dismiss", "Wróć"),
       );
       break;
@@ -984,12 +1165,22 @@ document.addEventListener("click", (e) => {
   }
 });
 setInterval(() => {
+  if ($("#cool")) {
+    const sec = Math.max(0, Math.ceil((sentTrick - Date.now()) / 1000));
+    $("#cool").textContent = sec ? "Sabotaż za " + sec + " s" : "";
+    document
+      .querySelectorAll("[data-act=prank]")
+      .forEach((x) => (x.disabled = !!sec || turn === me || busy));
+    document
+      .querySelectorAll("[data-act=say]")
+      .forEach((x) => (x.disabled = Date.now() < sendAfter));
+  }
   if (phase !== "battle" || busy || turn !== me) return;
   const paused = (online && !connected) || document.hidden;
   const { idle, remaining, timeout } = clock.tick(paused);
   if (paused) return;
   if (idle) {
-    comment(draw("idle"));
+    comment(matchDraw("idle"));
     gull();
   }
   if (timer && $("#timer")) {

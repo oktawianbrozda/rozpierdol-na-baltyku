@@ -1548,7 +1548,11 @@ img {
   opacity: 1;
 }
 .cell.water {
-  background: repeating-linear-gradient(45deg, #8fd8ff4d 0 3px, #2a78a833 3px 7px);
+  background: repeating-linear-gradient(
+    45deg,
+    #8fd8ff4d 0 3px,
+    #2a78a833 3px 7px
+  );
 }
 .cell.water:after {
   width: 22%;
@@ -1576,11 +1580,409 @@ img {
   outline-offset: -1px;
 }
 .setup .cell.halo {
-  background: repeating-linear-gradient(-45deg, #ffbf4a40 0 3px, transparent 3px 7px);
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffbf4a40 0 3px,
+    transparent 3px 7px
+  );
 }
 .setup .cell.halo.good {
   background: #54ffc275;
 }
 .setup .cell.halo.bad {
   background: #ff383886;
+}
+
+/* Bałtyk widziany z góry */
+.grid {
+  isolation: isolate;
+  background: var(--sea);
+  animation: none;
+}
+.grid:before,
+.grid:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(145deg, #14415a38, #00192b44),
+    url(../assets/baltyk-sea.webp) center/cover;
+}
+.grid:after {
+  opacity: 0.26;
+  background-size: 120%;
+  background-position: 0 10%;
+  mix-blend-mode: screen;
+  animation: swell 19s alternate infinite ease-in-out;
+}
+@keyframes swell {
+  to {
+    background-position: 92% 93%;
+    opacity: 0.14;
+  }
+}
+[data-theme="night"] .grid:before {
+  filter: grayscale(1);
+  mix-blend-mode: luminosity;
+}
+[data-theme="kuter"] .grid:before {
+  filter: sepia(0.67);
+}
+[data-theme="prl"] .grid:before {
+  opacity: 0.55;
+}
+.cell {
+  border: 0;
+  box-shadow: inset -1px -1px #afebff44;
+}
+.cell:nth-child(5n) {
+  border-right: 1px solid #affaff49;
+}
+.cell:nth-child(n + 41):nth-child(-n + 50) {
+  border-bottom: 1px solid #affaff49;
+}
+.cell.miss {
+  background: #339bfd42;
+}
+.cell.miss:after {
+  width: 32%;
+  height: 32%;
+  filter: drop-shadow(0 1px 2px #00213a);
+}
+.cell.water {
+  background: repeating-linear-gradient(
+    45deg,
+    #84bad93b 0 2px,
+    #001b3296 2px 6px
+  );
+}
+.cell.water:after {
+  width: 13%;
+  height: 13%;
+  background: #a7d6ef;
+}
+.hull:not(.wreck) {
+  background: #65dccc40;
+  box-shadow: 0 0 9px #0ef5;
+}
+.hull img {
+  padding: 2px;
+  object-fit: fill;
+  filter: drop-shadow(1px 3px 2px #001627) brightness(1.13);
+}
+.hull.wreck {
+  opacity: 0.9;
+  filter: saturate(0.6);
+}
+.cell.sink:after {
+  color: #ff5346;
+  font-size: clamp(19px, 5.6vw, 35px);
+  text-shadow:
+    0 1px 3px black,
+    0 0 4px #260700;
+}
+.cell.last {
+  outline: 2px solid #ffdf71;
+  outline-offset: -2px;
+}
+.cell.last.sink:after {
+  color: #ffdc7f;
+}
+.cell.splash:before {
+  content: "";
+  height: auto;
+  width: auto;
+  background: none;
+  position: absolute;
+  inset: 3%;
+  border: 2px solid white;
+  border-radius: 50%;
+  animation: ring 0.85s both ease-out;
+  pointer-events: none;
+}
+@keyframes ring {
+  from {
+    transform: scale(0.3);
+  }
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+.report {
+  line-height: 1.2;
+}
+.report #report {
+  flex: 1;
+}
+.report .check-var {
+  background: var(--gold);
+  color: #14212c;
+  font: bold 13px Body;
+  width: 71px;
+  line-height: 1.1;
+  min-height: 38px;
+  letter-spacing: 0;
+  padding: 4px;
+}
+header .bell {
+  color: var(--accent);
+  font-size: 17px;
+}
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  line-height: 1.23;
+}
+.notice > div {
+  flex: 1;
+}
+.notice > b {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: white;
+  font: bold 16px/36px Body;
+  text-align: center;
+  flex: none;
+}
+.notice img {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  object-fit: contain;
+}
+.notice strong {
+  display: block;
+  font-weight: bold;
+  margin: 0 0 4px;
+}
+.push {
+  padding: 13px 15px;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  max-height: 34svh;
+  overflow: auto;
+  background: #f0f5fafc;
+  font-size: 16px;
+}
+.push small {
+  position: absolute;
+  top: 11px;
+  right: 13px;
+  font-size: 10px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.push strong {
+  padding-right: 60px;
+  font-size: 15px;
+}
+.mail {
+  display: grid;
+  gap: 10px;
+  overflow: auto;
+  max-height: 55svh;
+}
+.mail .notice {
+  background: var(--panel);
+  padding: 10px;
+  border-radius: 10px;
+}
+.flyby {
+  position: absolute;
+  top: 31%;
+  left: -95px;
+  font-size: 66px;
+  animation: sabotage 2.1s linear both;
+  pointer-events: none;
+}
+@keyframes sabotage {
+  0% {
+    transform: rotate(-30deg);
+  }
+  50% {
+    transform: translate(55vw, 18vh) rotate(60deg);
+  }
+  100% {
+    transform: translate(calc(100vw + 140px), -9vh) rotate(330deg);
+  }
+}
+.ios-joke {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+  gap: 6px;
+  background: #f7f8fffa;
+  color: #191c22;
+  border-radius: 17px;
+  box-shadow: 0 8px 26px #0006;
+  width: min(78vw, 300px);
+  font: 15px/1.35 system-ui;
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: center;
+  padding: 18px 14px 0;
+}
+.ios-joke small {
+  font-size: 10px;
+  color: #516278;
+}
+.ios-joke b {
+  font-size: 17px;
+}
+.ios-joke strong {
+  color: #075ad2;
+  line-height: 44px;
+  border-top: 1px solid #bbb;
+  width: 100%;
+  margin-top: 5px;
+}
+.review {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.review > div {
+  width: min(90vw, 412px);
+  padding: 16px;
+  background: #051420f7;
+  box-shadow: 0 8px 40px #000c;
+  display: grid;
+  gap: 10px;
+  color: white;
+  font: 16px Code;
+  border: 1px solid #79e4fa;
+  text-align: center;
+}
+.review b {
+  color: #ff6857;
+}
+.review section {
+  border: 1px solid #a8e8ec;
+  height: 140px;
+  background:
+    linear-gradient(#07405d55, #07405d55),
+    url(../assets/baltyk-sea.webp) center/cover;
+  position: relative;
+  overflow: hidden;
+  animation: varZoom 3s ease-in-out;
+}
+.review i {
+  position: absolute;
+  top: -40%;
+  height: 180%;
+  left: 30%;
+  border-left: 3px solid #5affec;
+  transform: rotate(var(--tilt));
+  animation: varLine 2.4s both;
+}
+.review i + i {
+  left: 58%;
+  border-color: #ff5035;
+  animation-direction: reverse;
+}
+.review em {
+  position: absolute;
+  left: 54%;
+  top: 37%;
+  font: 30px Body;
+  color: #ffdd7d;
+}
+.review.offside {
+  place-items: start center;
+  padding-top: 17svh;
+}
+.review.offside > div {
+  border-color: #ff5035;
+  font: 22px Title;
+}
+@keyframes varZoom {
+  0% {
+    transform: scale(0.75);
+  }
+  60% {
+    transform: scale(1.07);
+  }
+}
+@keyframes varLine {
+  0% {
+    left: -5%;
+  }
+  55% {
+    left: 73%;
+  }
+  100% {
+    left: 50%;
+  }
+}
+
+.setup #fx .toast {
+  top: max(10px, env(safe-area-inset-top));
+  bottom: auto;
+  font-size: 14px;
+  padding: 10px 12px;
+  width: max-content;
+}
+.battle .report .check-var {
+  flex: none;
+}
+.notice > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#offlineVoice {
+  width: 100%;
+  margin-top: 5px;
+  line-height: 1.3;
+}
+#lost {
+  z-index: 5;
+}
+@media (max-width: 365px) {
+  .push {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .push strong {
+    font-size: 14px;
+  }
+  .push small {
+    font-size: 9px;
+  }
+  .notice {
+    gap: 7px;
+  }
+  .notice > b {
+    width: 31px;
+    height: 31px;
+    line-height: 31px;
+  }
+  .report .icon {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grid:after,
+  .review section,
+  .review i,
+  .flyby,
+  .grid.drunk,
+  .grid.kill,
+  .alarm {
+    animation: none;
+  }
+  .flyby {
+    left: 44%;
+    top: 33%;
+  }
 }

@@ -1,6 +1,6 @@
 # Portrety i flota
 
-Zachowaj SVG jako rezerwę. Wyeksportuj WebP o tych samych nazwach bazowych do wskazanych katalogów. Portrety powinny mieć 768 × 768 px. Okręty wymagają przezroczystego tła i po 320 px na każde pole długości, przy wysokości 320 px. Nie obracaj wersji pionowych osobno, obrót wykonuje gra. Przed publikacją obejrzyj każdą ikonę przy wysokości 32 px.
+Wydanie zawiera 8 portretów i 10 okrętów WebP. Poniższe wskazówki służą do przygotowania zamienników. Zachowaj SVG jako rezerwę. Wyeksportuj WebP o tych samych nazwach bazowych do wskazanych katalogów. Portrety powinny mieć 768 × 768 px. Okręty wymagają przezroczystego tła i po 320 px na każde pole długości, przy wysokości 320 px. Nie obracaj wersji pionowych osobno, obrót wykonuje gra. Przed publikacją obejrzyj każdą ikonę przy wysokości 32 px.
 
 W data/assets-manifest.json zmień `useWebpAdmirals` na true po dodaniu ośmiu portretów i `useWebpShips` na true po dodaniu dziesięciu okrętów. Każda grupa ma oddzielną flagę. Uruchom `python3 tools/cache.py` z katalogu gry i zatwierdź pliki razem z nowym sw.js.
 
