@@ -149,9 +149,14 @@ function firebaseTransport(code, api) {
       api.fail("Pokój wygasł lub został zamknięty.");
     };
     cleanup = async () => {
-      // If both leave together give the host first chance to close the room.
-      // Keep listening for revocation in the meantime, even after the UI exits.
-      if (guest && !gone) await new Promise((done) => setTimeout(done, 550));
+      // Stop the other client's heartbeat before revoking access to the room.
+      // Wait briefly for in-flight answers, then let the host remove it first
+      // if both phones leave at the same time.
+      const delay = (ms) => new Promise((done) => setTimeout(done, ms));
+      if (!gone && send) {
+        await Promise.race([send({ bye: true, ack: 0 }), delay(850)]);
+        await delay(guest ? 1450 : 700);
+      }
       unsub.forEach((off) => off());
       if (!gone) await D.remove(ref("")).catch(() => {});
       await dispose();
@@ -181,7 +186,9 @@ function firebaseTransport(code, api) {
             return;
           }
           try {
-            api.receive(JSON.parse(s.val()));
+            const packet = JSON.parse(s.val());
+            if (packet.bye && !closed) gone = true;
+            api.receive(packet);
           } catch {
             api.fail("Uszkodzony meldunek. Opuść pokój.");
           }
