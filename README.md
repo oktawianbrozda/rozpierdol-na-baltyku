@@ -19,7 +19,7 @@
 * Po pudle wybierz **Sprawdź VAR**. Każda bitwa ma jedną powtórkę dla obu graczy łącznie. Przy wspólnym telefonie możesz jej zażądać jeszcze na zasłonie. Powtórka nie zmienia wyniku ani zegara.
 * Podczas ruchu przeciwnika w **Zaczepkach** masz też sabotaż. Wybierz trąbkę, kaczkę, nalot, mewę, wiatr albo klauna. Odstęp wynosi 10 s dla sabotażu i 4 s dla zwykłych zaczepek. Obie funkcje działają w pokojach online.
 * Depesze wchodzą z góry pojedynczo na 8–12 s. Dotknij, żeby przejść do następnej lub przytrzymaj, żeby doczytać. Dzwonek otwiera skrzynkę z bieżącej bitwy. Po meczu znajdziesz ją pod paragonem. Znika przy rewanżu i wyjściu.
-* Pęknięcia szkła, powiadomienia aplikacji i rzadkie alerty o stanie telefonu to żarty wyświetlane tylko wewnątrz gry. Dotknij OK, by zamknąć alert. Gra nie wysyła powiadomień systemowych. Wibracje można wyłączyć. Na iOS mogą być niedostępne.
+* Pęknięcia pojawiają się od razu na całym ekranie i po chwili znikają. Plansza pod nimi pozostaje na miejscu. Pęknięcia szkła, powiadomienia aplikacji i rzadkie alerty o stanie telefonu to żarty wyświetlane tylko wewnątrz gry. Dotknij OK, by zamknąć alert. Gra nie wysyła powiadomień systemowych. Wibracje można wyłączyć. Na iOS mogą być niedostępne.
 
 ## Gramy obok siebie
 
@@ -74,9 +74,11 @@ Kod daje możliwość zajęcia drugiego miejsca. Udostępniaj go znajomemu. Dwa 
 * [Nagrania Edmunda, masowa synteza, 10 promptów SFX i obsługa MP3](docs/AUDIO-PROMPTS.md)
 * [Teksty](data/comments.json) • [Okręty i ceny w groszach](data/ships.json) • [Admirałowie](data/admirals.json)
 
-Gra ma 10 osobnych odgłosów okrętów, 6 głównych nagrań otoczenia i efektów, 8 dodatkowych komediowych sampli, syntezę Web Audio oraz portrety i jednostki WebP z zapasowymi grafikami SVG. W Ustawieniach rozwiń „Odsłuch • 10 okrętów i radio”. Wybierz „Zatop”, żeby usłyszeć efekt, albo „Killcam”, żeby sprawdzić wersję spowolnioną do 58%. Test radia odczytuje przykładowy meldunek.
+Gra ma 10 osobnych odgłosów okrętów, 6 głównych nagrań otoczenia i efektów, 8 dodatkowych komediowych sampli, syntezę Web Audio oraz portrety i jednostki WebP z zapasowymi grafikami SVG. W Ustawieniach rozwiń „Odsłuch • 10 okrętów i radio”. Wybierz „Zatop”, żeby usłyszeć efekt, albo „Killcam”, żeby sprawdzić wersję spowolnioną do 58%. „Test radia” odtwarza krótką próbkę. „Historia Edmunda” odtwarza trzy kolejne części jednej historii. Możesz ją zatrzymać w dowolnym momencie.
 
-**Edmund – Tired Old Man** to syntetyczny komentator z ElevenLabs. Baza zawiera 1 414 kwestii komentatora i 20 tekstowych wiadomości PILNE. W tym wydaniu mamy 965 plików MP3, w tym wszystkie 280 oryginalnych komentarzy. Losowanie w meczu pomija teksty czekające na nagranie. Poziom filtra wybierasz w Ustawieniach. Do gry trafiają gotowe MP3, więc rozgrywka nie zużywa kredytów. Przeglądarka pobiera poszczególne pliki na żądanie. Przy braku nagrania może użyć lokalnego głosu polskiego, a bez niego zostawia napisy i efekty.
+**Edmund – Tired Old Man** to syntetyczny komentator z ElevenLabs. Baza zawiera 1 654 kwestie komentatora i 20 tekstowych wiadomości PILNE. W tym wydaniu mamy 1 205 plików MP3, w tym wszystkie 280 oryginalnych komentarzy. 449 starszych tekstów bez nagrań pozostaje poza losowaniem. Poziom filtra wybierasz w Ustawieniach. Do gry trafiają gotowe MP3, więc rozgrywka nie zużywa kredytów. Przeglądarka pobiera poszczególne pliki na żądanie. Przy braku nagrania może użyć lokalnego głosu polskiego, a bez niego zostawia napisy i efekty.
+
+W trakcie bitwy Edmund sam wchodzi na antenę. W spokojnym meczu pierwsza opowieść zaczyna się po około 8–11 sekundach. Daje wam czas na strzały, a potem wraca do wątku. Do puli doszło 40 trzyczęściowych historii, 40 krótkich dygresji i 80 reakcji na przebieg meczu. W trybie „Gramy obok siebie” opowieści słychać u gospodarza, a tekst trafia na oba urządzenia. Dodatkowe odgłosy ze studia wyciszysz razem z efektami.
 
 Gra rozkłada żarty na 20 meczów. Nie każdy strzał ma kwestię. Przy szybkiej serii Edmund kończy zdanie, potem komentuje najważniejsze aktualne zdarzenie. Kiedy zabraknie nowych tekstów dla danej sytuacji, zostają efekty. Blokada dotyczy komentarzy meczowych. Próbki w ustawieniach, nagłówki, stały werdykt VAR i depesze działają osobno. Po skasowaniu danych, zmianie przeglądarki lub przy niedostępnej pamięci urządzenia pula może wystartować od początku.
 

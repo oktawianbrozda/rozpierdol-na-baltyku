@@ -1,4 +1,4 @@
-const version = "rnb-a7f7ad8eb4", files = [
+const version = "rnb-5bfed40f01", files = [
   "./",
   "assets/admirals/bobr.svg",
   "assets/admirals/bobr.webp",
@@ -97,11 +97,13 @@ const version = "rnb-a7f7ad8eb4", files = [
   "js/comments.js",
   "js/effects.js",
   "js/game-engine.js",
+  "js/glass.js",
   "js/net.js",
   "js/offline.js",
   "js/placement.js",
   "js/pranks.js",
   "js/radio.js",
+  "js/studio.js",
   "js/ui.js",
   "js/updates.js",
   "js/vendor/qr.js",
@@ -110,7 +112,7 @@ const version = "rnb-a7f7ad8eb4", files = [
 ];
 
 const voicePrefix="edmund-"+new URL(self.registration.scope).pathname+"-";
-const voices=voicePrefix+"612d70b28ab3fa";
+const voices=voicePrefix+"17aac9146949d2";
 const url = path => new URL(path, self.registration.scope).href;
 
 self.addEventListener("install", e => e.waitUntil(

@@ -4,7 +4,9 @@ W repozytorium jest już 10 odgłosów okrętów w `assets/audio/ships/`. Pliki 
 
 ## Aktualizacja biblioteki Edmunda
 
-Wydanie zawiera 965 nagrań. Na uzupełnienie czeka 449 kwestii. Zwykła rozgrywka nie wykonuje wywołań ElevenLabs. Instrukcja poniżej dotyczy wyłącznie dodawania nowych tekstów.
+Wydanie zawiera 1 205 nagrań. Z losowania wyłączonych jest 449 starszych tekstów bez MP3. Zwykła rozgrywka nie wykonuje wywołań ElevenLabs. Instrukcja poniżej dotyczy wyłącznie dodawania nowych tekstów.
+
+Opowieści w kategorii `plot` tworzą trójki o kolejnych numerach, zaczynając od 001–003. Dodawaj zawsze komplet trzech kwestii razem z nagraniami. Krótkie wejścia między historiami są w `air`, a reakcje na przebieg bitwy w kategoriach `live_*`. Opcjonalne pole `fx` dobiera dźwięk ze studia w funkcji `booth` w `js/audio.js`.
 
 1. Dopisz tekst w odpowiedniej kategorii w `data/comments.json`. Nie zmieniaj identyfikatorów pozostałych nagrań. Każdy tekst wymaga jednego MP3 o identycznej nazwie, np. `assets/audio/comments/miss_001.mp3`. Kategoria `breaking_news` służy wyłącznie do wyświetlania na pasku. Polecenie `python3 tools/audio.py` bez opcji sprawdza liczbę nagrań. Jeśli zmieniasz treść pod istniejącym ID, odłóż poprzedni plik poza katalog gry przed sprawdzeniem braków.
 2. Uruchom `python3 tools/elevenlabs.py` i zapisz wynik lokalnie jako plik TSV poza repozytorium. Zestawienie zawiera tylko braki i wskazówki aktorskie. Sprawdź najpierw historię wygenerowanych plików w ElevenLabs. Jeśli tekst i głos się zgadzają, pobierz istniejący klip, nadaj mu nazwę z zestawienia i uruchom skrypt ponownie.

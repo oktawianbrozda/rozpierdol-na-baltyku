@@ -1,3 +1,4 @@
+import { studio } from "./studio.js";
 import { voicePack } from "./offline.js";
 import { radio, openRadioStore, broadcastPool } from "./radio.js";
 import { bell, review, tricks, prank, easter } from "./pranks.js";
@@ -40,6 +41,7 @@ import { startUpdates, showUpdates } from "./updates.js";
 import qrcode from "./vendor/qr.js";
 import { routeAudio } from "./battle-audio.js";
 import {
+  radioFree,
   onVoiceState,
   peerVoice,
   init,
@@ -88,8 +90,22 @@ document.addEventListener("pointerdown", unlock, { passive: true });
 document.addEventListener("keydown", unlock);
 const pool = broadcastPool(comments, assets);
 const channel = radio(pool, await openRadioStore());
+const director = studio(channel);
+const broadcast = new Map(
+  [...pool.plot, ...pool.air].map((line) => [line.id, line]),
+);
+let turnStarted = 0,
+  lastTalk = 0,
+  lastEpisode = 0;
 const demos = Object.fromEntries(
-  ["sink", "miss", "hit", "repeat", "streak_hit_3"]
+  [
+    "air",
+    "live_abuse",
+    "live_relief",
+    "live_drought",
+    "live_pair",
+    "live_glass",
+  ]
     .map((k) => [k, pool[k]])
     .filter(([, pool]) => pool.length),
 );
@@ -139,10 +155,51 @@ const later = (fn, ms) => {
   }, ms);
 };
 const send = (type, body = {}) => net?.send({ type, round, ...body });
+// Preview has its own deck and never consumes match cooldowns.
+const completePlots = pool.plot.filter((line, i) => {
+  const n = Number(line.id.slice(5));
+  return (
+    n % 3 === 1 &&
+    [1, 2].every((j) => Number(pool.plot[i + j]?.id.slice(5)) === n + j)
+  );
+});
+const plotDemo = decks({ plot: completePlots });
+let demo = null;
+function cancelDemo() {
+  if (!demo) return;
+  clearTimeout(demo.timer);
+  demo.button.textContent = "▶ Historia Edmunda";
+  demo = null;
+  stopSounds();
+}
+function nextDemo() {
+  if (
+    !demo ||
+    !demo.button.isConnected ||
+    document.hidden ||
+    !settings.narrator ||
+    demo.index === 3
+  ) {
+    cancelDemo();
+    return;
+  }
+  const line = pool.plot[demo.start + demo.index++];
+  demo.button.textContent = "■ Zatrzymaj • " + demo.index + " / 3";
+  $("#voiceInfo").textContent = line.text;
+  speak(line);
+}
 onVoiceState((active) => {
+  if (!active && demo) demo.timer = setTimeout(nextDemo, 920);
   if (online && nearby && started) send("onAir", { active });
 });
-const personal = new Set(["repeat", "sabotage", "idle", "var", "crack"]);
+const personal = new Set([
+  "repeat",
+  "sabotage",
+  "idle",
+  "var",
+  "crack",
+  "live_glass",
+]);
 function matchDraw(k, test) {
   const line = channel.next(k, test);
   if (online && line && personal.has(k)) send("aside", { id: line.id });
@@ -156,7 +213,9 @@ let varUsed = false,
   easterUsed = false,
   started = false;
 function reset() {
+  cancelDemo();
   started = easterUsed = varUsed = false;
+  lastTalk = lastEpisode = 0;
   lastMiss = [null, null];
   receivedTrick = sentTrick = insultAt = 0;
   stamp++;
@@ -412,6 +471,18 @@ function room(c) {
 }
 function receive(m) {
   if (!online || m.round !== round) return;
+  if (
+    m.type === "studio" &&
+    me === 1 &&
+    phase === "battle" &&
+    boards.every((b) => left(b) > 0) &&
+    broadcast.has(m.id) &&
+    m.seq === lastEpisode + 1
+  ) {
+    lastEpisode = m.seq;
+    channel.note(m.id);
+    comment(broadcast.get(m.id), !nearby);
+  }
   if (m.type === "onAir" && nearby && typeof m.active === "boolean")
     peerVoice(m.active);
   if (
@@ -464,8 +535,9 @@ function receive(m) {
     }
     const r = resolve(fleets[me], boards[me], m.i);
     if (r) {
-      send("answer", { moveId, r });
-      perform(r);
+      const fast = m.fast === true;
+      send("answer", { moveId, r, fast });
+      perform(r, fast);
     }
   }
   if (
@@ -478,7 +550,7 @@ function receive(m) {
     waitingShot === m.r.i
   ) {
     waitingShot = null;
-    perform(m.r);
+    perform(m.r, m.fast === true);
   }
   if (
     m.type === "trick" &&
@@ -561,6 +633,7 @@ function startTurn() {
   if (!started) {
     started = true;
     channel.begin();
+    director.reset(performance.now());
     const intro = matchDraw(round === 1 ? "start" : "again");
     if (intro) {
       report = intro.text;
@@ -572,6 +645,7 @@ function startTurn() {
   busy = false;
   if ($("#cool")) dismiss();
   showMine = turn !== me;
+  turnStarted = performance.now();
   clock.start(timer);
   battle();
   if (wobble[me] && turn === me) {
@@ -583,7 +657,7 @@ function startTurn() {
     crack();
     later(() => {
       if (phase === "battle" && !busy && turn === me)
-        comment(matchDraw("crack") || matchDraw("sabotage"));
+        comment(matchDraw("live_glass") || matchDraw("sabotage"));
     }, 2000);
   }
   if (queued) {
@@ -692,20 +766,30 @@ function fire(i) {
     busy = true;
     waitingShot = i;
     beep("shot");
-    send("shot", { moveId, i });
+    send("shot", {
+      moveId,
+      i,
+      fast: moveId > 0 && performance.now() - turnStarted < 920,
+    });
     $("#status").textContent = "Pocisk w locie…";
-  } else perform(resolve(fleets[other()], boards[other()], i));
+  } else
+    perform(
+      resolve(fleets[other()], boards[other()], i),
+      moveId > 0 && performance.now() - turnStarted < 920,
+    );
 }
 function comment(c, audible = true) {
   if (!c) return;
+  lastTalk = performance.now();
   report = c.text;
   if ($("#report")) $("#report").textContent = report;
   if (audible) speak(c);
 }
-function perform(r) {
+function perform(r, fast = false) {
   const shooter = turn,
     target = 1 - turn,
     b = boards[target];
+  const previousMisses = b.misses;
   if (!r || !apply(b, r, ships)) return;
   busy = true;
   showMine = target === me;
@@ -720,16 +804,22 @@ function perform(r) {
   if (!final) {
     const boatKey = ship && "boat_" + r.ship;
     const ordinary = special === "hit" || special === "miss";
-    // Mix ten specific ship decks with general reactions through the whole season.
-    if (special === "sink" && (moveId + shooter) % 2 === 0)
-      quote = matchDraw(boatKey);
-    if (!quote && ordinary && moveId % 17 === 5) quote = matchDraw("couple");
-    if (!quote) quote = matchDraw(special, (x) => !wrongBoat(x));
+    const cue = director.reaction({
+      kind: r.kind,
+      ship: r.ship,
+      fast,
+      previousMisses,
+      lead: left(boards[shooter]) - left(b),
+    });
+    if (cue) quote = matchDraw(cue);
+    if (!quote && ordinary && moveId % 21 === 11)
+      quote = matchDraw("live_pair");
+    if (!quote && special === "sink") quote = matchDraw(boatKey);
+    if (!quote && (!ordinary || moveId % 4 === 1 || moveId === 0))
+      quote = matchDraw(special, (x) => !wrongBoat(x));
     if (!quote && ship && special === "last_ship")
-      quote = matchDraw(boatKey) || matchDraw("sink", (x) => !wrongBoat(x));
-    if (!quote && !ordinary && !ship) quote = matchDraw(r.kind);
-    if (!quote && (ship || (ordinary && moveId > 60)))
-      quote = matchDraw("couple");
+      quote = matchDraw("sink", (x) => !wrongBoat(x));
+    if (!quote && ordinary && moveId % 29 === 7) quote = matchDraw("couple");
   }
   if (r.kind === "miss" && shooter === me && !varUsed) lastMiss[me] = r.i;
   if (
@@ -769,17 +859,29 @@ function perform(r) {
   const broken = ship?.size >= 3 && !final;
   if (drunk && shooter === me) wobble[me] = true;
   if (broken && !online) pranks[target] = true;
-  if (broken && online && target === me) crack();
+  if (broken && online && target === me) {
+    crack();
+    if (!nearby || !quote) quote = matchDraw("live_glass") || quote;
+  }
   moveId++;
   const thisMove = moveId;
   if (final) $("dialog").close();
   if (!final && quote)
     later(
       () => {
-        if (phase === "battle" && thisMove === moveId)
-          comment(quote, mix.report);
+        if (phase === "battle" && thisMove === moveId) {
+          const specialLine = quote.id.startsWith("live_");
+          if (
+            !specialLine &&
+            !ship &&
+            (performance.now() - lastTalk < 4800 ||
+              ((!online || me === 0) && director.due(performance.now())))
+          )
+            return;
+          comment(quote, mix.report || quote.id.startsWith("live_glass"));
+        }
       },
-      broken && online && target === me && !nearby ? 2020 : ship ? 560 : 250,
+      broken && online && target === me ? 2020 : ship ? 560 : 250,
     );
   if (final) {
     // The last hit is final. Exchange fleets during the animation so the
@@ -881,17 +983,21 @@ function options() {
    .map((x) => '<option value="' + x.id + '">' + x.name + "</option>")
    .join("")}</select>
  <div class="row">${btn("testShip", "▶ Zatop", "", 'type="button"')}${btn("testSlow", "▶ Killcam", "", 'type="button"')}${btn("testShot", "▶ Strzał", "", 'type="button"')}</div>
- ${btn("testVoice", icon("radio") + " Test radia", "", 'type="button"')}
- <p id="voiceInfo" role="status">Edmund • polski komentarz generowany przez ElevenLabs. Kolejne naciśnięcia odtwarzają różne reakcje.</p>
+ <div class="row">${btn("testVoice", icon("radio") + " Test radia", "", 'type="button"')}${btn("testStory", "▶ Historia Edmunda", "", 'type="button"')}</div>
+ <p id="voiceInfo" role="status">Edmund na żywo • głos z ElevenLabs. W trakcie meczu sam zaczyna historie i wraca do nich po kilku akcjach.</p>
  <button type="button" class="small" id="offlineVoice">Sprawdzam pamięć…</button></details>
  <button type="button" class="small" id="updates">Sprawdź aktualizacje</button>
  ${btn("home", "Gotowe", "primary", 'type="button"')}</form>`,
     "settings",
   );
+  $(".soundcheck").ontoggle = (e) => {
+    if (!e.target.open) cancelDemo();
+  };
   voicePack($("#offlineVoice"), assets);
   showUpdates();
   $("form").onchange = ({ target: t }) => {
     if (!t.name) return;
+    if (t.name === "narrator") cancelDemo();
     settings[t.name] =
       t.type === "checkbox"
         ? t.checked
@@ -980,15 +1086,39 @@ document.addEventListener("click", (e) => {
       if (!settings.sfx) toast("Włącz efekty dźwiękowe.");
       else beep("shot");
       break;
+    case "testStory":
+      if (demo) {
+        cancelDemo();
+        break;
+      }
+      if (!settings.narrator) {
+        $("#voiceInfo").textContent =
+          "Włącz narratora, żeby usłyszeć historię.";
+        break;
+      }
+      stopSounds();
+      if (!completePlots.length) {
+        $("#voiceInfo").textContent = "Brak kompletnych historii.";
+        break;
+      }
+      demo = {
+        button: b,
+        start: pool.plot.indexOf(plotDemo("plot")),
+        index: 0,
+      };
+      nextDemo();
+      break;
     case "testShip":
     case "testSlow":
       if (!settings.sfx) {
         toast("Włącz efekty dźwiękowe.");
         break;
       }
+      cancelDemo();
       testShip($("#demoShip").value, act === "testSlow");
       break;
     case "testVoice": {
+      cancelDemo();
       const info = $("#voiceInfo");
       if (!settings.narrator) {
         info.textContent = "Włącz narratora, żeby sprawdzić radio.";
@@ -1175,12 +1305,31 @@ setInterval(() => {
       .querySelectorAll("[data-act=say]")
       .forEach((x) => (x.disabled = Date.now() < sendAfter));
   }
+  const now = performance.now();
+  if (
+    phase === "battle" &&
+    !busy &&
+    (!online || (me === 0 && connected)) &&
+    !document.hidden &&
+    !$("dialog").open &&
+    !$(".review") &&
+    !$(".cracks") &&
+    radioFree() &&
+    now - lastTalk > 3200 &&
+    director.due(now)
+  ) {
+    const line = director.tick(now);
+    if (line) {
+      if (online) send("studio", { id: line.id, seq: ++lastEpisode });
+      comment(line);
+    }
+  }
   if (phase !== "battle" || busy || turn !== me) return;
   const paused = (online && !connected) || document.hidden;
   const { idle, remaining, timeout } = clock.tick(paused);
   if (paused) return;
   if (idle) {
-    comment(matchDraw("idle"));
+    if (radioFree() && now - lastTalk > 7200) comment(matchDraw("idle"));
     gull();
   }
   if (timer && $("#timer")) {
@@ -1193,6 +1342,7 @@ setInterval(() => {
 }, 150);
 setInterval(() => newsTick(draw), 8500);
 document.addEventListener("visibilitychange", () => {
+  if (document.hidden) cancelDemo();
   $("#private-fleet")?.remove();
   if (phase === "battle") clock.tick(true);
   if (phase === "setup" || phase === "battle") {

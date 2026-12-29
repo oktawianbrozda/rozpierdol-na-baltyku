@@ -373,12 +373,91 @@ export async function shipSound(id, final) {
 // An expired connection can never hold the other phone indefinitely.
 let peerTimeout,
   notifyVoice = () => {};
+export function radioFree() {
+  return !talking && !waiting && !peerTimeout;
+}
+
+// Short Foley cues from the commentator's booth. They follow the SFX switch.
+function booth(fx, t = 0) {
+  if (!fx || !prefs.sfx || !ctx || document.hidden) return;
+  const b = (f, end, d, delay, v, type) => burst(f, end, d, t + delay, v, type);
+  switch (fx) {
+    case "phone":
+      for (let j = 0; j < 2; j++)
+        for (let i = 0; i < 5; i++) {
+          b(680, 720, 0.058, 0.5 * j + 0.07 * i, 0.092);
+          b(870, 850, 0.065, 0.5 * j + 0.07 * i, 0.06);
+        }
+      break;
+    case "chair":
+      for (let n = 0; n < 9; n++)
+        b(206 + n * 18, 133, 0.18, 0.045 * n, 0.063, "triangle");
+      b(2300, 210, 0.62, 0, 0.7, "noise");
+      break;
+    case "mic":
+      b(165, 36, 0.33, 0, 0.4);
+      b(149, 42, 0.22, 0.21, 0.23);
+      b(2800, 470, 0.35, 0.02, 0.4, "noise");
+      b(1700, 1880, 0.29, 0.12, 0.034);
+      break;
+    case "clap":
+      for (let n = 0; n < 3; n++) {
+        b(1480, 940, 0.12, n * 0.49, 0.7, "noise");
+        b(950, 410, 0.11, n * 0.49 + 0.012, 0.45, "noise");
+      }
+      break;
+    case "can":
+      b(1630, 2300, 0.09, 0, 0.11, "triangle");
+      b(8900, 5500, 0.8, 0.047, 0.55, "noise");
+      b(340, 960, 0.16, 0.055, 0.1);
+      break;
+    case "dog":
+      for (const dt of [0, 0.28]) {
+        wah(268, 129, 0.2, t + dt, 800, 0.52);
+        b(900, 390, 0.17, dt, 0.4, "noise");
+      }
+      break;
+    case "burp":
+      for (let n = 0; n < 9; n++)
+        wah(122 - n * 4, 68, 0.085, t + 0.053 * n, 480 - n * 18, 0.6);
+      break;
+    case "flush":
+      if (builtins.get("toilet_01"))
+        sample(builtins.get("toilet_01"), 0.54, 0.9, t);
+      b(960, 130, 1.9, 0, 1.1, "noise");
+      break;
+    case "laugh":
+      for (let n = 0; n < 8; n++)
+        for (let j = 0; j < 4; j++) {
+          const f = 125 + Math.random() * 180;
+          wah(
+            f,
+            f * 0.7,
+            0.135,
+            t + 0.3 * Math.random() + j * 0.146,
+            f * 3,
+            0.11,
+          );
+        }
+      break;
+    case "cough":
+      for (const dt of [0, 0.28]) {
+        b(700, 270, 0.18, dt, 0.81, "noise");
+        wah(105, 73, 0.16, t + dt, 518, 0.24);
+      }
+      break;
+    case "gull":
+      beep("gull", t);
+      break;
+  }
+}
+
 export function onVoiceState(listener) {
   notifyVoice = listener;
 }
 export function peerVoice(active) {
   clearTimeout(peerTimeout);
-  peerTimeout = active ? setTimeout(() => peerVoice(false), 11500) : null;
+  peerTimeout = active ? setTimeout(() => peerVoice(false), 22500) : null;
   if (!active && !talking) drain();
 }
 export function silence() {
@@ -406,6 +485,8 @@ let finale = null,
   waiting = null,
   watchdog;
 const moods = {
+  plot: { priority: 2.7, rate: 1, pitch: 0.91 },
+  air: { priority: 2.6, rate: 1.04, pitch: 0.93 },
   victory: { priority: 3, rate: 1.16, pitch: 1.12 },
   last_ship: { priority: 2, rate: 1.04, pitch: 0.82 },
   sink: { priority: 2, rate: 1.2, pitch: 1.1 },
@@ -416,9 +497,11 @@ const moods = {
   idle: { priority: 0, rate: 0.98, pitch: 0.84 },
 };
 const mood = (c) =>
-  (c.id.startsWith("boat_")
+  (c.id.startsWith("live_")
     ? moods.sink
-    : moods[c.id.replace(/_\d+$/, "")]) || {
+    : c.id.startsWith("boat_")
+      ? moods.sink
+      : moods[c.id.replace(/_\d+$/, "")]) || {
     priority: 1,
     rate: 1.1,
     pitch: 0.92,
@@ -444,6 +527,15 @@ export async function speak(c) {
   if (!ctx || !prefs.narrator || document.hidden) return;
   const m = mood(c);
   if (talking || peerTimeout) {
+    // A routine call is obsolete by the time a long anecdote ends.
+    if (
+      talking &&
+      /^(plot|air)_/.test(talking.id) &&
+      m.priority <= 1 &&
+      !c.id.startsWith("defeat_zero_")
+    )
+      return;
+
     if (c.id.startsWith("defeat_zero_") && waiting?.id.startsWith("victory_")) {
       finale = c;
       return true;
@@ -534,6 +626,12 @@ export async function speak(c) {
   }
   ambience();
   voice.start();
+  booth(
+    c.fx,
+    c.fx === "phone" || c.fx === "can"
+      ? 0.04
+      : Math.max(0, buf.duration - 0.32),
+  );
   return true;
 }
 

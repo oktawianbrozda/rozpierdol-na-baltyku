@@ -57,7 +57,7 @@ for (const [key, entries] of Object.entries(comments)) {
   }
 }
 const all = Object.values(comments).flat();
-assert.equal(all.length, 1434);
+assert.equal(all.length, 1674);
 for (const field of ["text", "id"])
   assert.equal(
     new Set(all.map((c) => c[field].trim().toLowerCase())).size,
@@ -103,7 +103,7 @@ assert(c.tick(false).timeout);
 c.start(0);
 c.since -= 21000;
 assert(!c.tick(false).timeout);
-console.log("OK • 10 000 flot, 500 bitew, 1434 tekstów, ceny, serie, timer");
+console.log("OK • 10 000 flot, 500 bitew, 1674 tekstów, ceny, serie, timer");
 
 import { routeAudio } from "../js/battle-audio.js";
 for (const shooter of [0, 1]) {
@@ -184,10 +184,10 @@ console.log(
   history.size,
 );
 const spoken = all.filter((x) => !x.id.startsWith("breaking_news_"));
-assert.equal(spoken.length, 1414);
+assert.equal(spoken.length, 1654);
 const available = new Set(assets.availableCommentAudio);
 assert.equal(available.size, assets.availableCommentAudio.length);
-assert(available.size >= 965);
+assert(available.size >= 1205);
 assert(assets.useExternalCommentAudio);
 assert.equal(Object.values(onAir).flat().length, available.size);
 for (const [k, min] of Object.entries(counts))
@@ -206,4 +206,59 @@ console.log(
   available.size,
   "z",
   spoken.length,
+);
+
+import { studio } from "../js/studio.js";
+import { shatteredGlass } from "../js/glass.js";
+const scripts = memory(),
+  episodeLog = new Set();
+for (let round = 0; round < 20; round++) {
+  const station = radio(onAir, scripts);
+  station.begin();
+  const presenter = studio(station, () => 0.5);
+  presenter.reset(0);
+  assert(!presenter.tick(4000));
+  const blocks = [];
+  for (let turn = 1; turn <= 8; turn++) {
+    const clip = presenter.tick(turn * 21000);
+    assert(clip && available.has(clip.id));
+    assert(!episodeLog.has(clip.id));
+    episodeLog.add(clip.id);
+    blocks.push(clip.id);
+  }
+  for (const start of [0, 4]) {
+    const first = Number(blocks[start].slice(5));
+    assert.equal(first % 3, 1);
+    for (let n = 0; n < 3; n++)
+      assert.equal(
+        blocks[start + n],
+        "plot_" + String(first + n).padStart(3, "0"),
+      );
+    assert(blocks[start + 3].startsWith("air_"));
+  }
+  assert(!presenter.tick(240000));
+  for (let n = 0; n < 3; n++) assert(!presenter.reaction({ kind: "miss" }));
+  assert.equal(presenter.reaction({ kind: "miss" }), "live_drought");
+  assert.equal(
+    presenter.reaction({ kind: "hit", previousMisses: 3 }),
+    "live_relief",
+  );
+  assert.equal(
+    presenter.reaction({ kind: "sink", ship: "kaczucha" }),
+    "live_duck",
+  );
+  assert.equal(presenter.reaction({ kind: "hit", fast: true }), "live_snap");
+  assert.equal(presenter.reaction({ kind: "sink", lead: 4 }), "live_rout");
+}
+for (const [w, h] of [
+  [320, 568],
+  [390, 844],
+  [1366, 768],
+]) {
+  const svg = shatteredGlass(w, h);
+  assert(svg.includes('viewBox="0 0 ' + w + " " + h + '"'));
+  assert(!/NaN|Infinity|scale\(/.test(svg));
+}
+console.log(
+  "OK • 40 historii w kolejności, 40 dygresji, 20 meczów i szkło bez skalowania",
 );

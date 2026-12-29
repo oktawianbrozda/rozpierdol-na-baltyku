@@ -5788,5 +5788,1005 @@
       "id": "crack_020",
       "text": "Halo, żyjesz tam za tą szybą?"
     }
+  ],
+  "plot": [
+    {
+      "id": "plot_001",
+      "text": "Proszę państwa, do studia wszedł właśnie mój ojciec. Ja go, kurwa, w maju rozsypałem nad Helem."
+    },
+    {
+      "id": "plot_002",
+      "text": "Tato, ale co ja miałem zrobić? Na urnie było twoje imię. No, i nazwisko."
+    },
+    {
+      "id": "plot_003",
+      "text": "Boże. To był jego puchar za zajęcie pierwszego miejsca w wędkarstwie. Kurwa, kogo ja wysypałem?"
+    },
+    {
+      "id": "plot_004",
+      "text": "Przepraszam państwa, musiałem wyjrzeć przez okno. Wydawało mi się, że jakiś chuj mi kradnie rower."
+    },
+    {
+      "id": "plot_005",
+      "text": "Zajebał. Teraz patrzę, wraca pieszo. Co jest?"
+    },
+    {
+      "id": "plot_006",
+      "text": "POMÓŻ MI GO KURWA WNIEŚĆ?! Ja pierdolę, on mi go sprzedał wczoraj na oliksie."
+    },
+    {
+      "id": "plot_007",
+      "text": "Realizator mówi, że mam częściej podawać wynik. Dobrze. Dodatni. Rzeżączka."
+    },
+    {
+      "id": "plot_008",
+      "text": "Andrzej, no taki żeś mi dał papier. A to jest twoje? O Jezus Maria."
+    },
+    {
+      "id": "plot_009",
+      "text": "Sprostowanie. Obie drużyny są zdrowe. Ze studia w Gdańsku żegna państwa Andrzej. No nie dotykaj mnie, kurwa!"
+    },
+    {
+      "id": "plot_010",
+      "text": "Mamy pierwszą zmianę. Z boiska schodzi mój chujowy nastrój, a wchodzi zimne piwko.",
+      "fx": "can"
+    },
+    {
+      "id": "plot_011",
+      "text": "To jest kurwa kukurydza. Kto wstawił do lodówki puszkę kukurydzy?"
+    },
+    {
+      "id": "plot_012",
+      "text": "Proszę państwa, dobrze schłodzona kukurydza... Ja chyba całe życie chlałem z przyzwyczajenia."
+    },
+    {
+      "id": "plot_013",
+      "text": "Moja żona właśnie napisała „już wszystko wiem”. Panowie, macie pojęcie, ile to obejmuje materiału?"
+    },
+    {
+      "id": "plot_014",
+      "text": "Wysłałem jej listę. Przeprosiłem za każdą rzecz z osobna. Czterdzieści minut nagrania."
+    },
+    {
+      "id": "plot_015",
+      "text": "Chodziło o to, o której po nią przyjechać. Powiedzcie mi kurwa szybko, jak się usuwa u wszystkich."
+    },
+    {
+      "id": "plot_016",
+      "text": "Z boiska połączy się z nami reporter. Krzysztofie, jak tam dół? Krzysztof?"
+    },
+    {
+      "id": "plot_017",
+      "text": "Ja słyszę tylko takie gul gul gul. Krzysiek, wyjmij chuju mikrofon z wody!"
+    },
+    {
+      "id": "plot_018",
+      "text": "Dobra. Krzysiek nie żyje od lutego. A myśmy co niedzielę łączyli się z jego akwarium."
+    },
+    {
+      "id": "plot_019",
+      "text": "Ktoś przysłał mi zdjęcie kutasa na służbowy telefon. Po pierwsze, dziękuję za aktywność."
+    },
+    {
+      "id": "plot_020",
+      "text": "Po drugie, powiększyłem sobie to zdjęcie i poznaję wykładzinę. To jest nasza kabina."
+    },
+    {
+      "id": "plot_021",
+      "text": "Aaa, to jest mój kciuk na zdjęciu stadionu. Dobra, niepotrzebnie zwolniłem chłopaka."
+    },
+    {
+      "id": "plot_022",
+      "text": "Panie doktorze, to ja oddzwonię po meczu... Aha. Nie mam tyle czasu?"
+    },
+    {
+      "id": "plot_023",
+      "text": "Do czternastej ma otwarte, o to chodziło. Ja już zdążyłem rozpierdolić oszczędności na skuter wodny."
+    },
+    {
+      "id": "plot_024",
+      "text": "Lekarz oddzwonił. Miał na myśli jedno i drugie. Czy jest tu ktoś chętny na skuter?"
+    },
+    {
+      "id": "plot_025",
+      "text": "W dolnym rogu ekranu powinien pojawić się teraz numer do studia. No. Jest. Kurwa, mój prywatny."
+    },
+    {
+      "id": "plot_026",
+      "text": "Halo? Tak, przy telefonie. Nie, nie mam już kozy. Skąd wy w ogóle wiecie o kozie?!"
+    },
+    {
+      "id": "plot_027",
+      "text": "Koza dzwoniła. Nie wiem, jak to państwu inaczej przekazać."
+    },
+    {
+      "id": "plot_028",
+      "text": "Sponsorem tej części transmisji jest zakład pogrzebowy Przedłużenie. Bo czasem dziewięćdziesiąt minut to za dużo."
+    },
+    {
+      "id": "plot_029",
+      "text": "Co? Nie taka nazwa? Ja pierdolę, złą kartkę wziąłem."
+    },
+    {
+      "id": "plot_030",
+      "text": "Sponsorem są tabletki na erekcję Przedłużenie. A zakład nazywa się... Sztywny do rana. No przecież to bez sensu!"
+    },
+    {
+      "id": "plot_031",
+      "text": "Proszę państwa, mewa wlazła przez okno. Cicho, cicho, patrzcie, jaką ma małą torebeczkę."
+    },
+    {
+      "id": "plot_032",
+      "text": "Ona mi z tej torebeczki wyciąga... Ja pierdolę. To jest nakaz eksmisji.",
+      "fx": "gull"
+    },
+    {
+      "id": "plot_033",
+      "text": "Nadajemy teraz z parapetu. W studiu uwiła sobie gniazdo. I normalnie pali moje fajki, kurwa."
+    },
+    {
+      "id": "plot_034",
+      "text": "Muszę państwa o czymś uprzedzić. Ten kebab, którego jadłem w drodze na stadion, poprosił właśnie o zmianę."
+    },
+    {
+      "id": "plot_035",
+      "text": "Andrzej, podaj mi klucz do kibla. Jak to na paragonie?! Ja go kurwa zjadłem z folią!"
+    },
+    {
+      "id": "plot_036",
+      "text": "Udało się. Dobra, skłamałem. Proszę mnie teraz pokazywać od sutków w górę.",
+      "fx": "flush"
+    },
+    {
+      "id": "plot_037",
+      "text": "Postawiłem na zwycięzcę. Tysiąc dwieście złotych. Nie powiem na którego, bo muszę być obiektywny."
+    },
+    {
+      "id": "plot_038",
+      "text": "NO TY CHUJU, TO BYŁ CZYNSZ! Przepraszam. Obiektywnie rzecz biorąc, to był czynsz."
+    },
+    {
+      "id": "plot_039",
+      "text": "Właściciel mieszkania też ogląda. Napisał tylko, że mogę jeszcze postawić kaucję. I wiecie co?"
+    },
+    {
+      "id": "plot_040",
+      "text": "Daj go na głośnik. Halo, synku. Tatuś komentuje mecz. Tak, ten na wodzie."
+    },
+    {
+      "id": "plot_041",
+      "text": "Nie, synku, nie możesz tak mówić o zawodnikach. No tak, tata mówił. Ale tata ma za to pieniądze.",
+      "fx": "phone"
+    },
+    {
+      "id": "plot_042",
+      "text": "Mój syn poprosił właśnie, żebym w szkole mówił, że pracuję w żabce. Ma trzydzieści osiem lat."
+    },
+    {
+      "id": "plot_043",
+      "text": "W studiu witamy profesora hydrologii. Panie profesorze, dlaczego to wszystko pływa? Pan się nie śmieje, ja serio pytam."
+    },
+    {
+      "id": "plot_044",
+      "text": "Pan profesor twierdzi, że wyparcie. Ja mam wyparcie od rozwodu i kurwa tonę jak kamień."
+    },
+    {
+      "id": "plot_045",
+      "text": "Dobra, wyszedł. Wielki mi, kurwa, profesor. Andrzej, wlej trochę wody do popielniczki, coś ci pokażę."
+    },
+    {
+      "id": "plot_046",
+      "text": "Od pięciu minut ktoś puka od spodu w podłogę. Przypominam państwu, że komentujemy z pontonu."
+    },
+    {
+      "id": "plot_047",
+      "text": "Otwieram. Dzień dobry. Tak, to ja. Skąd pan tu, do chuja, wziął naklejkę, że mnie nie było?!"
+    },
+    {
+      "id": "plot_048",
+      "text": "Listonosz. Zostawił awizo. Najbliższa placówka jest na jebanym dnie. Czynne do piętnastej."
+    },
+    {
+      "id": "plot_049",
+      "text": "Mamy na trybunach pierwsze oświadczyny! O Jezus, jak się trzęsie chłopak. Dawaj, młody!"
+    },
+    {
+      "id": "plot_050",
+      "text": "Ona powiedziała nie. Realizator idiota puścił to na telebimie w pętli."
+    },
+    {
+      "id": "plot_051",
+      "text": "Proszę państwa, po siedemnastym razie powiedziała tak. Do realizatora. Żeby to kurwa wyłączył."
+    },
+    {
+      "id": "plot_052",
+      "text": "Andrzej, wyłącz mi mikrofon na chwilkę. Boże, jak ja nienawidzę tych dwóch pierdolonych błaznów."
+    },
+    {
+      "id": "plot_053",
+      "text": "Szanowni państwo, pewne słowa mogły wyrwać się z kontekstu. Ja mówiłem o swoich jądrach."
+    },
+    {
+      "id": "plot_054",
+      "text": "Nie będę przepraszał jąder na antenie! Dobrze. Przepraszam, panie Robercie. Przepraszam, panie Michale."
+    },
+    {
+      "id": "plot_055",
+      "text": "W związku z cięciami w redakcji dzisiejszy mecz komentuję ja oraz ja z opóźnieniem sześciu sekund."
+    },
+    {
+      "id": "plot_056",
+      "text": "W związku z cięciami w redakcji... Zaraz, kurwa, ja tego drugiego zdania jeszcze nie powiedziałem."
+    },
+    {
+      "id": "plot_057",
+      "text": "Ten drugi ja właśnie wstał. Ja nadal siedzę. Nie wpuszczajcie go do mojej żony."
+    },
+    {
+      "id": "plot_058",
+      "text": "Dostaliśmy od widza zagadkę. Co ma cztery nogi i jedną rękę? Hm. Zostawię państwa z tym."
+    },
+    {
+      "id": "plot_059",
+      "text": "Już chyba wiem. Mój pies. BOŻE ŚWIĘTY, AZOR, PUŚĆ TO! DO MNIE!"
+    },
+    {
+      "id": "plot_060",
+      "text": "Ręka wróciła do właściciela. Właściciel jeszcze nie wrócił do ręki."
+    },
+    {
+      "id": "plot_061",
+      "text": "Otrzymałem zakaz używania słowa „kurwa”. Za każde następne potrącają mi pięćdziesiąt złotych."
+    },
+    {
+      "id": "plot_062",
+      "text": "Kurwa... Kurwa! No i kurwa sto! Sto pięćdziesiąt."
+    },
+    {
+      "id": "plot_063",
+      "text": "Dzwonił księgowy. Przeszedłem na abonament. Kurwa, kurwa, kurwa! Aż mi lżej."
+    },
+    {
+      "id": "plot_064",
+      "text": "Za szybą jakiś pan pokazuje mi dwa palce. Dwie minuty? Druga połowa? Co on, kurwa, chce?"
+    },
+    {
+      "id": "plot_065",
+      "text": "Trzy palce. Cztery. Drodzy państwo, chyba zaczynam rozumieć."
+    },
+    {
+      "id": "plot_066",
+      "text": "To jest tłumacz języka migowego. Od początku meczu pokazuje mi, żebym się pierdolił."
+    },
+    {
+      "id": "plot_067",
+      "text": "Trwa losowanie nagrody dla najwierniejszego widza. Do wygrania jest mój ojciec z zapewnionym dojazdem."
+    },
+    {
+      "id": "plot_068",
+      "text": "Gratulacje dla pani Marii z Tczewa! Pani Mario, tata bierze żółtą tabletkę rano i ma zakaz wchodzenia na dach."
+    },
+    {
+      "id": "plot_069",
+      "text": "Pani Maria nie otworzyła. Tata wszedł przez dach. Ile razy ja mam, kurwa, tłumaczyć."
+    },
+    {
+      "id": "plot_070",
+      "text": "Halo, tak, proszę zostawić pod drzwiami. Pan się nie boi, on tylko tak wygląda."
+    },
+    {
+      "id": "plot_071",
+      "text": "Stefan! Wypluj pana! Nie, nie mam psa, proszę państwa. To jest praktykant."
+    },
+    {
+      "id": "plot_072",
+      "text": "No tak, ugryzł. Ale chłopak jest na bezpłatnym stażu. Ktoś go musi kurwa karmić."
+    },
+    {
+      "id": "plot_073",
+      "text": "Słyszę w słuchawce, że na antenie jestem za sztywny. No to co? Mam wyjąć chuja?"
+    },
+    {
+      "id": "plot_074",
+      "text": "Długo nie odpowiadają. Widzę, że się naradzają."
+    },
+    {
+      "id": "plot_075",
+      "text": "Decyzją zarządu zostajemy przy dotychczasowej formule. Pięć do czterech! Kurwa, kto był za?"
+    },
+    {
+      "id": "plot_076",
+      "text": "Dostajemy dużo pytań, czemu nie ma dziś ze mną Darka. Darek się obraził o chrzest."
+    },
+    {
+      "id": "plot_077",
+      "text": "Nie wiedziałem, że jak pytają, czy wyrzekam się szatana, to nie można spojrzeć na jego żonę."
+    },
+    {
+      "id": "plot_078",
+      "text": "Dobra, spojrzeć można. Niepotrzebnie pokazałem palcem i powiedziałem „tej konkretnie czy ogólnie?”.",
+      "fx": "chair"
+    },
+    {
+      "id": "plot_079",
+      "text": "Komunikat dla właściciela srebrnej skody. Zostawił pan włączone światła. Pod wodą."
+    },
+    {
+      "id": "plot_080",
+      "text": "Przepraszam. To nie skoda. To jest szczupak w czołówce. Ma też kamizelkę odblaskową."
+    },
+    {
+      "id": "plot_081",
+      "text": "Stefan, po jakiego chuja ty zatrudniłeś szczupaka na ochronę?! A, ma uprawnienia. Przepraszam."
+    },
+    {
+      "id": "plot_082",
+      "text": "Panie władzo, ja cały czas jestem w pracy. Przecież można sprawdzić. Który bank?"
+    },
+    {
+      "id": "plot_083",
+      "text": "Dobra, mam alibi. Podobno ktoś w kominiarce z moim głosem obrabował bank w Pucku."
+    },
+    {
+      "id": "plot_084",
+      "text": "Andrzej, jak wyciąć z transmisji dziewięć minut i odgłos liczenia pieniędzy?"
+    },
+    {
+      "id": "plot_085",
+      "text": "Na prośbę widzów spróbuję przez chwilę komentować bez emocji. Woda. Kwadrat."
+    },
+    {
+      "id": "plot_086",
+      "text": "Drugi kwadrat. W nim również, kurwa, woda. Zaczyna mi się podobać."
+    },
+    {
+      "id": "plot_087",
+      "text": "TRZECI KWADRAT! JEZUS MARIA, TRZECI! Przepraszam, poniosło mnie. Myślałem, że prostokąt."
+    },
+    {
+      "id": "plot_088",
+      "text": "Dodzwonił się do nas pan Zbigniew. Co pan sądzi o meczu? Aha. Mhm."
+    },
+    {
+      "id": "plot_089",
+      "text": "Pan Zbigniew mówi już czwartą minutę. Dopiero teraz zauważyłem, że mam telefon przy uchu odwrotnie."
+    },
+    {
+      "id": "plot_090",
+      "text": "To był pilot od klimatyzacji. W kabinie jest pięć stopni. Kto, kurwa, ze mną rozmawiał?"
+    },
+    {
+      "id": "plot_091",
+      "text": "Słuchajcie, przed studiem stoi facet przebrany za penisa. I ma moją walizkę."
+    },
+    {
+      "id": "plot_092",
+      "text": "Pan z wieczoru kawalerskiego? Z jakiego sądu? Pan jest komornikiem?!"
+    },
+    {
+      "id": "plot_093",
+      "text": "Wyjaśniam. Strój był prywatny. Czynności służbowe pan podjął, bo mnie przypadkiem rozpoznał."
+    },
+    {
+      "id": "plot_094",
+      "text": "W przerwie odpowiem na pytanie, które często zadają mi młodzi ludzie. „Co się gapisz, kurwa?”"
+    },
+    {
+      "id": "plot_095",
+      "text": "Otóż mam szklane oko. Patrzę prosto, ale drugie mi się czasem obraca na dupy.",
+      "fx": "mic"
+    },
+    {
+      "id": "plot_096",
+      "text": "Właśnie dostałem wypowiedzenie od okulisty. Napisał, że to jest, cytuję, technicznie możliwe."
+    },
+    {
+      "id": "plot_097",
+      "text": "Jest z nami sędzia międzynarodowy. Pan sędzia przyjechał specjalnie, żeby ocenić poziom rozgrywki."
+    },
+    {
+      "id": "plot_098",
+      "text": "Pan sędzia leży teraz na dywanie i prosi, żebyśmy go przykryli kurtką. Oddycha."
+    },
+    {
+      "id": "plot_099",
+      "text": "Przyjechała żona sędziego. Mówi, żebyśmy go zostawili. On tak, kurwa, robi, jak mu wstyd."
+    },
+    {
+      "id": "plot_100",
+      "text": "Andrzej, w lewej słuchawce słyszę mecz, a w prawej jakaś kobieta pyta, co mam na sobie."
+    },
+    {
+      "id": "plot_101",
+      "text": "No... marynarkę. Tak, wojenną. Jak to „zdejmij powoli”? Przecież to jest czterdzieści okrętów."
+    },
+    {
+      "id": "plot_102",
+      "text": "Połączenia zostały rozdzielone. Pani chce jednak zostać na linii. Podobno pierwszy raz ktoś ją rozśmieszył."
+    },
+    {
+      "id": "plot_103",
+      "text": "Proszę państwa, mamy tu psa, który przewiduje wyniki. Przed nim dwie miski z nazwiskami zawodników."
+    },
+    {
+      "id": "plot_104",
+      "text": "Pies nasrał pomiędzy miski. No i co ja mam z tym zrobić, panie ekspercie?"
+    },
+    {
+      "id": "plot_105",
+      "text": "Bukmacher wypłacił. Był taki zakład?! Kto wytypował, że się kurwa zesra pomiędzy?!"
+    },
+    {
+      "id": "plot_106",
+      "text": "Mam dziś urodziny. Chłopaki udają, że nie pamiętają. Ale widziałem, że wnosili taki ogromny tort."
+    },
+    {
+      "id": "plot_107",
+      "text": "Na torcie jest napis „wypierdalaj”. No, u nas w redakcji zawsze był specyficzny humor."
+    },
+    {
+      "id": "plot_108",
+      "text": "Zabrali mi kartę wejściową. Tort jest z wypowiedzeniem w środku. Zajebisty krem."
+    },
+    {
+      "id": "plot_109",
+      "text": "Urząd skarbowy pyta, skąd mam jacht. Ja też bym się, kurwa, chętnie dowiedział, gdzie on jest."
+    },
+    {
+      "id": "plot_110",
+      "text": "Znalazłem. Była żona kupiła na moją firmę. Nazywa się Alimenty."
+    },
+    {
+      "id": "plot_111",
+      "text": "Właśnie mi wysłała zdjęcie. ZUS prowadzi ten jacht, a mój księgowy siedzi goły na dziobie."
+    },
+    {
+      "id": "plot_112",
+      "text": "Dzisiaj w ramach eksperymentu do komentowania zaprosiliśmy osobę trzeźwą. Już do nas idzie."
+    },
+    {
+      "id": "plot_113",
+      "text": "Zajrzała przez drzwi. Widziała planszę. Poszła."
+    },
+    {
+      "id": "plot_114",
+      "text": "Spotkaliśmy się przy barze. Już się, niestety, kurwa, nie kwalifikuje do eksperymentu."
+    },
+    {
+      "id": "plot_115",
+      "text": "Zgodnie z regulaminem w przypadku remisu zawodnicy muszą się pocałować. Nic na to nie poradzę."
+    },
+    {
+      "id": "plot_116",
+      "text": "Dostaję informację, że w statkach nie ma remisów. No to po chuj ja się tak odświętnie ubrałem?"
+    },
+    {
+      "id": "plot_117",
+      "text": "Zostawcie chociaż włączoną kamerę. Nie, Jezu, to zabrzmiało, jakbym był jakimś zbokiem. Dźwięk wystarczy."
+    },
+    {
+      "id": "plot_118",
+      "text": "Halina, wyjmij kurczaka z zamrażarki. Wiem, że słuchasz. Nie mogę teraz dzwonić."
+    },
+    {
+      "id": "plot_119",
+      "text": "NIE TEGO, KURWA! Tego drugiego. W reklamówce z napisem „tata”."
+    },
+    {
+      "id": "plot_120",
+      "text": "Pierdolę, zamówimy kebaba. I odłóż tatę. Pogrzeb jest dopiero w piątek."
+    }
+  ],
+  "air": [
+    {
+      "id": "air_001",
+      "text": "Jest dziewiąta rano, jestem już po trzech piwach i wreszcie rozumiem ustawienie obu drużyn."
+    },
+    {
+      "id": "air_002",
+      "text": "Ewa, zasłoń szybę, bo ten debil z prognozy pogody przyłożył chuja do mapy i mówi, że idzie ciepły front."
+    },
+    {
+      "id": "air_003",
+      "text": "Wiecie, co jest najgorsze w pracy zdalnej? Jak ci zwalniają kolegę i on ci nadal siedzi w kuchni."
+    },
+    {
+      "id": "air_004",
+      "text": "Przypominamy, że zakaz wprowadzania psów na stadion obowiązuje również, jeżeli pies jest przebrany za księdza."
+    },
+    {
+      "id": "air_005",
+      "text": "Czy ja sobie przed chwilą włożyłem peta do kawy, czy zamieszałem niedopałkiem? O, mam. Obie rzeczy."
+    },
+    {
+      "id": "air_006",
+      "text": "Jak ktoś z państwa ma teraz rękę w gaciach, to proszę mi powiedzieć, czy u was też tak z lewej coś przeskakuje?"
+    },
+    {
+      "id": "air_007",
+      "text": "Kurwa, czytam wiadomość od widza. „Panie Edmundzie, czy w razie wojny można być na zdalnym?” Siedź kurwa, ja dopytam."
+    },
+    {
+      "id": "air_008",
+      "text": "Przerywamy transmisję, żeby połączyć się z naszym studiem w Paryżu. Nie mamy studia w Paryżu. Chciałem się napić."
+    },
+    {
+      "id": "air_009",
+      "text": "Na pogrzebie teścia puścili mi przez pomyłkę na głośnik wiadomość „już cię kurwa nie będę woził w niedzielę”. Nikt się nie zdziwił.",
+      "fx": "cough"
+    },
+    {
+      "id": "air_010",
+      "text": "Proszę popatrzeć na tę parę na trybunach. Całują się już szóstą minutę! A, to reanimacja. To przepraszam."
+    },
+    {
+      "id": "air_011",
+      "text": "Ty mi tu nie machaj kartką z napisem „więcej emocji”. WYPIERDALAJ! Wystarczy?",
+      "fx": "mic"
+    },
+    {
+      "id": "air_012",
+      "text": "A ja mogłem sobie teraz siedzieć w domu, goły, w samych skarpetkach. Zresztą tutaj też mogę. Poczekajcie.",
+      "fx": "chair"
+    },
+    {
+      "id": "air_013",
+      "text": "Pamiętacie, jak w szkole mówili, że będziecie pracować z ludźmi na swoim poziomie? To ja musiałem coś strasznego odpierdolić."
+    },
+    {
+      "id": "air_014",
+      "text": "Z szacunku dla poległych uczcimy ich pamięć minutą ciszy. Dobra, chuj, nie wytrzymam.",
+      "fx": "clap"
+    },
+    {
+      "id": "air_015",
+      "text": "Najbardziej mi się podoba, jak oboje pochylacie się nad telefonem, jakby tam na dole ktoś wam miał, kurwa, podpowiedzieć."
+    },
+    {
+      "id": "air_016",
+      "text": "Po co komu w kiblu monitoring? Aha. To jest lustro. Ja się chyba położę.",
+      "fx": "flush"
+    },
+    {
+      "id": "air_017",
+      "text": "W imieniu redakcji zapewniam, że żaden bóbr nie ucierpiał w trakcie tej transmisji. Jeden jest wkurwiony, ale to sprawa prywatna."
+    },
+    {
+      "id": "air_018",
+      "text": "Właśnie bez powodu przypomniało mi się, że w dwa tysiące siódmym powiedziałem kelnerowi „nawzajem”, jak mi życzył smacznego. No i chuj, nie zasnę."
+    },
+    {
+      "id": "air_019",
+      "text": "Wczoraj lekarz mi powiedział „zero stresu”. To mu dzisiaj wysłałem link do meczu. Wypisał mi kurwa rentę."
+    },
+    {
+      "id": "air_020",
+      "text": "Zwracam się teraz bezpośrednio do osoby, która zeżarła mój jogurt. Ty nie pytaj, co w nim było. Ty pytaj, ile ci zostało."
+    },
+    {
+      "id": "air_021",
+      "text": "Od przyszłego sezonu proszę przynosić własny Bałtyk. Organizator zapewnia tylko sól i jedną, kurwa, przedłużkę."
+    },
+    {
+      "id": "air_022",
+      "text": "Właśnie dostałem wypłatę! Właśnie mi zeszła rata."
+    },
+    {
+      "id": "air_023",
+      "text": "Jakby ktoś pytał, tego konia tutaj nie było. Andrzej, wytrzyj kopyta z sufitu."
+    },
+    {
+      "id": "air_024",
+      "text": "W sektorze dla rodzin znaleziono wibrator. Prosimy już nie dzwonić, bo chodzi po stole i płoszy psa.",
+      "fx": "phone"
+    },
+    {
+      "id": "air_025",
+      "text": "Drugi raz w życiu widzę dwie osoby tak skupione na czymś tak głupim. Za pierwszym razem byłem na swoim ślubie."
+    },
+    {
+      "id": "air_026",
+      "text": "WYŁĄCZ TĘ WIERTARKĘ! Nie do państwa mówiłem. Sąsiad próbuje mi się przewiercić do żony."
+    },
+    {
+      "id": "air_027",
+      "text": "Panie kierowniku, czy jak ja sobie teraz puszczę bąka, to oni to słyszą w słuchawkach? A w tych tańszych?",
+      "fx": "burp"
+    },
+    {
+      "id": "air_028",
+      "text": "Nie wiem, co państwo widzą na ekranie. Mnie się od dwunastu minut aktualizuje drukarka. Nie mam drukarki."
+    },
+    {
+      "id": "air_029",
+      "text": "Chciałbym pozdrowić moją byłą. Ale nie pozdrowię. Chuj jej w ten śmieszny elektryczny rower."
+    },
+    {
+      "id": "air_030",
+      "text": "Spójrzcie na te mewy, jak one pięknie lecą w kluczu. No i jedna się zesrała przez szyberdach. Zajebiście."
+    },
+    {
+      "id": "air_031",
+      "text": "Prowadziłem kiedyś transmisję z narodzin cielaka. Więcej taktyki. Mniej śluzu. Tyle z ciekawostek."
+    },
+    {
+      "id": "air_032",
+      "text": "Punkt gastronomiczny informuje, że od teraz kiełbasa jest po dwanaście złotych. Kto pytał po kim, ma zakaz wstępu."
+    },
+    {
+      "id": "air_033",
+      "text": "Ktoś napisał, że brzmię, jakbym komentował z trumny. Panie Łukaszu, na większą kawalerkę w Gdańsku mnie nie stać."
+    },
+    {
+      "id": "air_034",
+      "text": "Tak między nami, jak skończycie grać, to ja tu dalej siedzę. Tylko, kurwa, robi się ciemno.",
+      "fx": "dog"
+    },
+    {
+      "id": "air_035",
+      "text": "Na życzenie widzów podajemy skład reprezentacji. Woda, sól, dwie parówki i nierozwiązane problemy z dzieciństwa."
+    },
+    {
+      "id": "air_036",
+      "text": "Kto narysował na mapie takiego olbrzymiego chuja? A, to jest półwysep. A te żyły? Drogi. Rozumiem."
+    },
+    {
+      "id": "air_037",
+      "text": "Informacja dla pasażerów promu do Szwecji. Ktoś zjadł kapitanowi grzyby z lodówki. Proszę się kurwa trzymać poręczy."
+    },
+    {
+      "id": "air_038",
+      "text": "A co, jeżeli ci ludzie z powiadomień też mają po dwa telefony i właśnie oglądają, jak my siedzimy? Ja pierdolę, odstawiam te żelki."
+    },
+    {
+      "id": "air_039",
+      "text": "Pani z recepcji pyta, czy ten, co teraz strzela, to jest ten lepszy. Jak ja mam tej kobiecie odpowiedzieć?"
+    },
+    {
+      "id": "air_040",
+      "text": "Kiedyś na stadionie krzyczeli moje nazwisko. Zostawiłem samochód na wyjeździe dla karetek."
+    }
+  ],
+  "live_drought": [
+    {
+      "id": "live_drought_001",
+      "text": "Czy wy się, kurwa, umówiliście, że dzisiaj nikt nie zginie?!"
+    },
+    {
+      "id": "live_drought_002",
+      "text": "Jezu, dwóch debili, a ja mam tylko jedno zwolnienie lekarskie.",
+      "fx": "laugh"
+    },
+    {
+      "id": "live_drought_003",
+      "text": "Niech jedno z was udaje, że trafiło. Przyjechała telewizja."
+    },
+    {
+      "id": "live_drought_004",
+      "text": "Wrogowie? Wy się przecież zajebiście nawzajem chronicie."
+    },
+    {
+      "id": "live_drought_005",
+      "text": "Obie drużyny wciąż walczą o ostatnie miejsce. Łeb w łeb!"
+    },
+    {
+      "id": "live_drought_006",
+      "text": "Czy to jest, kurwa, pokaz fontann? Bo ja nie wiem, jak to podpisać.",
+      "fx": "laugh"
+    },
+    {
+      "id": "live_drought_007",
+      "text": "Ty obok, on obok. Wyście się dobrali jak dwa lewe jaja."
+    },
+    {
+      "id": "live_drought_008",
+      "text": "Możecie już zdjąć prezerwatywy z palców. Tu się nic nie wydarzy."
+    },
+    {
+      "id": "live_drought_009",
+      "text": "Ani jedno, ani drugie. A ja się bałem, że będę stronniczy.",
+      "fx": "clap"
+    },
+    {
+      "id": "live_drought_010",
+      "text": "Zamieńcie się kurwa telefonami! A, chuj, to nic nie da."
+    }
+  ],
+  "live_relief": [
+    {
+      "id": "live_relief_001",
+      "text": "O KURWA! PROSZĘ WSTAĆ! DEBIL TRAFIŁ!"
+    },
+    {
+      "id": "live_relief_002",
+      "text": "JEST! Ja pierdolę, już zdążyłem zapomnieć, jak to brzmi!"
+    },
+    {
+      "id": "live_relief_003",
+      "text": "WRESZCIE! Andrzej, wyciągaj dzieci z wody, nauczył się!"
+    },
+    {
+      "id": "live_relief_004",
+      "text": "Doczekałem się. Mamo, szkoda, że tego nie widzisz."
+    },
+    {
+      "id": "live_relief_005",
+      "text": "Po tylu próbach! Człowieku, tyle to ja się nawet o dziecko nie starałem!"
+    },
+    {
+      "id": "live_relief_006",
+      "text": "Przepraszam, kto teraz trzyma telefon? Bo tamten chuj by nie trafił."
+    },
+    {
+      "id": "live_relief_007",
+      "text": "Dziękuję. Mogę wreszcie iść się wysrać."
+    },
+    {
+      "id": "live_relief_008",
+      "text": "TRAFIŁ! A ja mu, kurwa, już załatwiłem pracę w szatni!"
+    },
+    {
+      "id": "live_relief_009",
+      "text": "Nie ruszaj palcem. Jeden raz w życiu trafił, trzeba zrobić odlew."
+    },
+    {
+      "id": "live_relief_010",
+      "text": "Zdarzył się cud! Zgłosiłem do Watykanu, kazali nie pierdolić."
+    }
+  ],
+  "live_snap": [
+    {
+      "id": "live_snap_001",
+      "text": "Spokojnie, debilu, ja jeszcze mówię!"
+    },
+    {
+      "id": "live_snap_002",
+      "text": "WOLNIEJ, KURWA! Mam jedną mordę!"
+    },
+    {
+      "id": "live_snap_003",
+      "text": "Z takim tempem to ty pewnie przepraszasz też w łóżku."
+    },
+    {
+      "id": "live_snap_004",
+      "text": "Jezus, ty te palce wypożyczyłeś na minuty?"
+    },
+    {
+      "id": "live_snap_005",
+      "text": "Poczekaj, ja mam jeszcze dwie sylaby z poprzedniego, chuju!"
+    },
+    {
+      "id": "live_snap_006",
+      "text": "Zostaw trochę ekranu na jutro, pojebie."
+    },
+    {
+      "id": "live_snap_007",
+      "text": "Ty strzelasz czy odpisujesz byłej po pijaku?!"
+    },
+    {
+      "id": "live_snap_008",
+      "text": "Daj mi chociaż przełknąć, kurwa!"
+    },
+    {
+      "id": "live_snap_009",
+      "text": "Przecież ja ci tego w zwolnionym tempie nie będę komentował jutro!"
+    },
+    {
+      "id": "live_snap_010",
+      "text": "Panie kierowniku, za takie tempo to liczymy od słowa."
+    }
+  ],
+  "live_rout": [
+    {
+      "id": "live_rout_001",
+      "text": "Przewaga jest już taka, że zaczynam kibicować temu biednemu chujowi."
+    },
+    {
+      "id": "live_rout_002",
+      "text": "Ja bym już odłożył telefon i zaczął chodzić głośno po mieszkaniu."
+    },
+    {
+      "id": "live_rout_003",
+      "text": "Dobra, czy ta druga osoba wie, że może też strzelać?"
+    },
+    {
+      "id": "live_rout_004",
+      "text": "Wy się po tym jeszcze będziecie do siebie odzywać?"
+    },
+    {
+      "id": "live_rout_005",
+      "text": "Przypominam, że przegrany ma dostęp do twojej szczoteczki do zębów."
+    },
+    {
+      "id": "live_rout_006",
+      "text": "Proszę oszczędzić chociaż wiaderko. Będzie do czego, kurwa, płakać."
+    },
+    {
+      "id": "live_rout_007",
+      "text": "Dobra, zostaw już tego trupa, bo mi się zaczyna robić przykro."
+    },
+    {
+      "id": "live_rout_008",
+      "text": "Ja pierdolę, to jest eksmisja z własnego morza!"
+    },
+    {
+      "id": "live_rout_009",
+      "text": "Jak to jest gra wstępna, to ja bym ustalił słowo bezpieczeństwa."
+    },
+    {
+      "id": "live_rout_010",
+      "text": "Sędzia rzucił ręcznik. Też mu go, kurwa, zatopili."
+    }
+  ],
+  "live_duck": [
+    {
+      "id": "live_duck_001",
+      "text": "Nie... Nie ona, kurwa. Znałem jej matkę."
+    },
+    {
+      "id": "live_duck_002",
+      "text": "Wczoraj ją jeszcze ściskałem. Piszczała jak pojebana."
+    },
+    {
+      "id": "live_duck_003",
+      "text": "Proszę o ciszę. Kwa. To wszystko, co umiem po ichniemu."
+    },
+    {
+      "id": "live_duck_004",
+      "text": "CO TY ŻEŚ ZROBIŁ?! To była moja kaczka do ćwiczeń z oddechu!"
+    },
+    {
+      "id": "live_duck_005",
+      "text": "No i chuj. Teraz będę musiał się kąpać z żoną."
+    },
+    {
+      "id": "live_duck_006",
+      "text": "Płyń, maleńka. A nie, kurwa, właśnie w tym problem."
+    },
+    {
+      "id": "live_duck_007",
+      "text": "Halo, pani Kaczkowa? Niech pani lepiej usiądzie."
+    },
+    {
+      "id": "live_duck_008",
+      "text": "Za tę kaczkę ktoś pójdzie siedzieć. W wannie. Sam."
+    },
+    {
+      "id": "live_duck_009",
+      "text": "Ze wszystkich skurwysynów w tym morzu wybrałeś jedyną niewinną istotę."
+    },
+    {
+      "id": "live_duck_010",
+      "text": "Pamiętam, jak się wykluła. Taka mała... Jebana, od razu z metką."
+    }
+  ],
+  "live_glass": [
+    {
+      "id": "live_glass_001",
+      "text": "O kurwa, to był twój telefon? Pokaż minę jeszcze raz!"
+    },
+    {
+      "id": "live_glass_002",
+      "text": "Nie, gwarancja tego nie obejmuje. Jezu, jak się spinasz!"
+    },
+    {
+      "id": "live_glass_003",
+      "text": "Przez sekundę policzyłeś wszystkie raty, co?"
+    },
+    {
+      "id": "live_glass_004",
+      "text": "Ale ci się dupa zacisnęła! Słyszałem aż w słuchawkach!"
+    },
+    {
+      "id": "live_glass_005",
+      "text": "Spokojnie. Żeby cię było stać na naprawę, też bym tak nie żartował."
+    },
+    {
+      "id": "live_glass_006",
+      "text": "O kurwa! Widziałem, jak szukasz pęknięcia paznokciem!"
+    },
+    {
+      "id": "live_glass_007",
+      "text": "Teraz dotknij ekranu językiem. Nie rób tego, debilu!"
+    },
+    {
+      "id": "live_glass_008",
+      "text": "Wymiana szybki, tysiąc dwieście. Twoja mina, bezcenna."
+    },
+    {
+      "id": "live_glass_009",
+      "text": "HALINA, MAMY GO! Jak się przestraszył, ja pierdolę!"
+    },
+    {
+      "id": "live_glass_010",
+      "text": "Jakbyś słyszał taki trzask jeszcze raz, to już naprawdę wypierdoliłem telefon."
+    }
+  ],
+  "live_abuse": [
+    {
+      "id": "live_abuse_001",
+      "text": "No gdzie, kurwa, gdzie?! Ja się pytam, dokąd ty tym chujem celujesz?!"
+    },
+    {
+      "id": "live_abuse_002",
+      "text": "Ty byś się, kurwa, zgubił na bieżni.",
+      "fx": "laugh"
+    },
+    {
+      "id": "live_abuse_003",
+      "text": "Otwórz oczy, błaznie! To nie jest badanie prostaty!"
+    },
+    {
+      "id": "live_abuse_004",
+      "text": "Ja pierdolę, chłop się zamachnął i wyjebał własne gacie do morza!"
+    },
+    {
+      "id": "live_abuse_005",
+      "text": "Masz coś na brodzie. A, to twoja reputacja po jajach ci cieknie."
+    },
+    {
+      "id": "live_abuse_006",
+      "text": "TY DEBILU! Tam nie ma nic! Nawet ja tam, kurwa, nie byłem!",
+      "fx": "laugh"
+    },
+    {
+      "id": "live_abuse_007",
+      "text": "Jezu, ty byś w windzie spierdolił drogę na górę!"
+    },
+    {
+      "id": "live_abuse_008",
+      "text": "Dać ci mapę czy ci, kurwa, potrzymać głowę prosto?"
+    },
+    {
+      "id": "live_abuse_009",
+      "text": "Jak będziesz tak dalej grać, to cię matka odobserwuje.",
+      "fx": "clap"
+    },
+    {
+      "id": "live_abuse_010",
+      "text": "Ja pierdolę. Ty masz prawo jazdy?"
+    }
+  ],
+  "live_pair": [
+    {
+      "id": "live_pair_001",
+      "text": "Oho. Zaczyna się to słynne „nie, nic, graj sobie dalej”."
+    },
+    {
+      "id": "live_pair_002",
+      "text": "Zobacz, jak trzyma telefon. Tak cię będzie dusić przez sen."
+    },
+    {
+      "id": "live_pair_003",
+      "text": "Przypominam, że seks na zgodę wymaga najpierw, kurwa, zgody."
+    },
+    {
+      "id": "live_pair_004",
+      "text": "Już się robi ta atmosfera, że ładowarka przestaje być wspólna."
+    },
+    {
+      "id": "live_pair_005",
+      "text": "Właśnie za to na zdjęciach z wakacji masz uciętą głowę."
+    },
+    {
+      "id": "live_pair_006",
+      "text": "W razie rozstania ja biorę psa. Z wami to on kurwa oszaleje."
+    },
+    {
+      "id": "live_pair_007",
+      "text": "Nawet nie pytaj, co się stało. Masz się domyślić, chuju."
+    },
+    {
+      "id": "live_pair_008",
+      "text": "Wy się kłócicie, a ja potem muszę z wami grać na dwa domy."
+    },
+    {
+      "id": "live_pair_009",
+      "text": "Jak jutro usłyszysz „śniło mi się, że mnie zdradzasz”, to za to."
+    },
+    {
+      "id": "live_pair_010",
+      "text": "Dobra, przytulcie się na chwilę. Telefon ekranem do dołu, zboki."
+    }
   ]
 }

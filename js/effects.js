@@ -1,3 +1,4 @@
+import { shatteredGlass } from "./glass.js";
 import { bulletin, markup, openMail } from "./bulletins.js";
 let archive = [];
 export const inbox = () => openMail(archive);
@@ -106,40 +107,8 @@ export function gull(audible = true) {
 export function crack() {
   beep("glass");
   buzz([160, 60, 220]);
-  let paths = "";
-  for (let i = 0; i < 19; i++) {
-    const a = (i / 19) * 6.28,
-      pts = [[0, 0]];
-    let x = 0,
-      y = 0;
-    for (let j = 0; j < 14; j++) {
-      const angle = a + Math.random() * 0.48 - 0.24;
-      x += Math.cos(angle) * (j + 1) * 1.5;
-      y += Math.sin(angle) * (j + 1) * 1.5;
-      pts.push([x, y]);
-      if (Math.random() < 0.54)
-        paths +=
-          '<path d="M' +
-          x +
-          " " +
-          y +
-          "l" +
-          (Math.random() * 14 - 7) +
-          " " +
-          (Math.random() * 14 - 7) +
-          ' 3 6" opacity=".55"/>';
-    }
-    paths += '<polyline points="' + pts.join(" ") + '"/>';
-  }
-  overlay(
-    "cracks",
-    '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="white" stroke-width=".16" transform="translate(' +
-      (25 + Math.random() * 50) +
-      ' 39)">' +
-      paths +
-      "</g></svg>",
-    2050,
-  );
+  fx.querySelector(".cracks")?.remove();
+  overlay("cracks", shatteredGlass(fx.clientWidth, fx.clientHeight), 2200);
 }
 export function impact(view, r, ship, final, drunk, mix) {
   const cell = view.querySelector('[data-i="' + r.i + '"]'),

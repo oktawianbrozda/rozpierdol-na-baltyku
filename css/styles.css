@@ -969,8 +969,8 @@ img {
 .cracks {
   position: absolute;
   inset: 0;
-  animation: crack 2s both;
-  filter: drop-shadow(1px 2px 1px #000);
+  pointer-events: none;
+  animation: crack 2.2s linear both;
 }
 .cracks svg {
   width: 100%;
@@ -1150,11 +1150,8 @@ img {
   }
 }
 @keyframes crack {
-  0% {
-    transform: scale(0.3);
-  }
-  5%,
-  82% {
+  0%,
+  86% {
     opacity: 1;
   }
   100% {

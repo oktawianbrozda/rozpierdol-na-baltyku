@@ -109,6 +109,27 @@ export function radio(pool, storage) {
     if (quota[key]) quota[key]--;
     save();
   }
+  function story() {
+    if (!pool.plot?.length || quota.plot < 3) return [];
+    // Refuse to play an orphaned episode if a pack is incomplete.
+    const options = [];
+    for (let i = 0; i < pool.plot.length; i++) {
+      const group = pool.plot.slice(i, i + 3);
+      const n = Number(group[0].id.slice(5));
+      if (
+        n % 3 === 1 &&
+        group.length === 3 &&
+        group.every(
+          (line, j) =>
+            Number(line.id.slice(5)) === n + j && !shared[index.get(line.id)],
+        )
+      )
+        options.push(group);
+    }
+    const selected = options[Math.floor(Math.random() * options.length)] || [];
+    selected.forEach((c) => note(c.id));
+    return selected;
+  }
   function next(k, allowed) {
     if (!quota[k]) return;
     counts[k] = (counts[k] || 0) + 1;
@@ -137,6 +158,7 @@ export function radio(pool, storage) {
   }
   sync();
   return {
+    story,
     sync,
     begin,
     next,
